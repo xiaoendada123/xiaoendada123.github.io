@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>大陆身份实名与备案适配方案 · 抖测测</title>
+<meta name="description" content="针对中国大陆身份证、国内IP、人民币结算的 A 线国内镜像与 C 线 GitHub Pages 实名/备案适配方案，含腾讯云国际站实名驳回根因、中国站正确实名步骤、ICP 个人备案红线。">
+<style>
+:root{--ink:#1d1d1f;--gray:#6e6e73;--blue:#0071e3;--bg:#fff;--panel:#f5f5f7;--line:#e5e5ea;--red:#d70015;--amber:#b25000;--green:#1d7a45}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:0 26px 90px}
+header{background:linear-gradient(180deg,#fafafa 0%,#fff 100%);border-bottom:1px solid var(--line);padding:26px 0 22px;margin-bottom:44px}
+header .wrap{padding-bottom:0}
+.brand{font-size:13px;letter-spacing:.14em;color:var(--gray);font-weight:600;text-transform:uppercase}
+h1{font-size:40px;line-height:1.22;letter-spacing:-.02em;margin:18px 0 12px;font-weight:700}
+.sub{font-size:19px;color:var(--gray);margin:0 0 18px;font-weight:400}
+.tag{display:inline-block;font-size:12px;color:var(--blue);background:#eaf3ff;border:1px solid #cfe4ff;border-radius:100px;padding:4px 14px;margin-right:8px;font-weight:600}
+h2{font-size:27px;letter-spacing:-.01em;margin:64px 0 8px;padding-top:26px;border-top:1px solid var(--line);font-weight:700}
+h2 .no{color:var(--blue);font-size:14px;display:block;letter-spacing:.12em;margin-bottom:6px;font-weight:600}
+h3{font-size:19px;margin:34px 0 12px;font-weight:650}
+p{margin:12px 0}
+.lead{font-size:16px;color:var(--gray)}
+.card{background:var(--panel);border-radius:18px;padding:24px 26px;margin:20px 0}
+.alert{background:#fff2f2;border:1px solid #ffd0d0;border-radius:18px;padding:24px 26px;margin:20px 0}
+.okbox{background:#eefaf2;border:1px solid #c8ecd6;border-radius:18px;padding:24px 26px;margin:20px 0}
+.bluebox{background:#f0f6ff;border:1px solid #cfe4ff;border-radius:18px;padding:24px 26px;margin:20px 0}
+.big{font-size:21px;line-height:1.6;font-weight:650;letter-spacing:-.01em}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+th{background:var(--panel);text-align:left;padding:12px 14px;font-weight:650;border-bottom:1px solid var(--line);color:var(--gray);font-size:13px;letter-spacing:.02em}
+td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+th:first-child,td:first-child{width:23%}
+.yes{color:var(--green);font-weight:650}
+.no{color:var(--red);font-weight:650}
+.warn{color:var(--amber);font-weight:650}
+code{background:#ececef;padding:2px 7px;border-radius:5px;font-size:13px;color:#c0392b;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.step{display:flex;gap:16px;background:var(--panel);border-radius:16px;padding:18px 20px;margin:12px 0}
+.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.step b{display:block;margin-bottom:3px}
+.step p{margin:4px 0 0;font-size:14.5px;color:var(--gray)}
+.chk{list-style:none;padding:0;margin:14px 0}
+.chk li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+.chk li:before{content:"";position:absolute;left:4px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.chk li.dont:before{background:var(--red)}
+.q{padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.q b{color:var(--blue);margin-right:6px}
+.q span{color:var(--gray)}
+.qgrid{display:grid;grid-template-columns:1fr;gap:0}
+.src{font-size:13.5px;color:var(--gray)}
+.src li{padding:5px 0}
+footer{margin-top:70px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--gray)}
+@media(max-width:720px){h1{font-size:30px}.sub{font-size:16px}table{font-size:13px}th:first-child,td:first-child{width:32%}.wrap{padding:0 18px 60px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">抖测测 / DOUCECE · 合规适配备忘</div>
+  <h1>我是中国人，实名该怎么做</h1>
+  <p class="sub">A 线国内免费镜像 + C 线 GitHub Pages 的实名、备案与身份适配</p>
+  <span class="tag">中国大陆身份证</span><span class="tag">国内 IP</span><span class="tag">人民币结算</span><span class="tag">2026 年 12 月</span>
+</div></header>
+
+<div class="wrap">
+
+<div class="alert">
+  <div style="font-size:13px;letter-spacing:.1em;color:var(--red);font-weight:700;margin-bottom:8px">截图诊断 · 为什么被驳回</div>
+  <table style="margin-top:6px">
+    <tr><th>截图字段</th><th>看到的值</th><th>真实含义</th></tr>
+    <tr><td>注册地区</td><td><b>中国香港</b></td><td>这是<b>腾讯云国际站</b>账号（intl.cloud.tencent.com），不是中国站</td></tr>
+    <tr><td>认证类型</td><td>身份证/护照</td><td>国际站只接受「<b>账号注册地颁发</b>」的证件，且要求证件地址与注册地一致</td></tr>
+    <tr><td>证件号码</td><td>4206**********</td><td>4206 开头为<b>中国大陆居民身份证</b>（湖北），与「中国香港」注册地不匹配</td></tr>
+    <tr><td>认证时间</td><td>-</td><td>说明从未通过认证，账号目前<b>无法购买/使用中国大陆地区云服务</b></td></tr>
+    <tr><td>顶部红字</td><td>申请未能通过</td><td>审核驳回，需重新提交准确信息 —— 但换证件、改地址都救不了</td></tr>
+  </table>
+  <p style="margin-bottom:0"><b>根因一句话：</b>腾讯云官方明确「国际站面向中国大陆以外地区的用户提供服务，<b>中国大陆用户请前往腾讯云中国站注册使用</b>」。你拿大陆身份证往「中国香港」注册地的国际站提交，属于站点选错，不是材料填错。更关键的是：<b>国际站与中国站账号资源完全隔离、无法转移或合并，注册地区选定后不可更改</b> —— 所以正确解法只有一个：换中国站重新注册。</p>
+</div>
+
+<div class="okbox">
+  <div class="big">一句话结论</div>
+  <p style="font-size:17px;margin-bottom:0"><b>C 线（GitHub Pages）根本不需要实名、不需要备案</b>，你是中国人这件事完全不影响它；<b>A 线（EdgeOne Pages 国内镜像）需要实名，但用「腾讯云中国站 + 大陆身份证 + 微信扫码」即时通过，且只用平台免费二级域名时不需要 ICP 备案</b>；至于<b>备案，现阶段不要做</b> —— 理由见第三部分。</p>
+</div>
+
+<h2><span class="no">PART 01</span>A / C 两线实名与备案对照</h2>
+<p class="lead">先把「哪条线要实名」「哪条线要备案」分清楚，别把两件事混在一起。</p>
+<table>
+  <tr><th>对比项</th><th>A · 国内免费镜像（EdgeOne Pages）</th><th>C · GitHub Pages 国际版</th></tr>
+  <tr><td>当前域名</td><td>待部署，平台二级域名 <code>*.edgeone.app</code></td><td><code>xiaoendada123.github.io</code>（已上线）</td></tr>
+  <tr><td>需要实名</td><td class="warn">需要（腾讯云账号实名）</td><td class="yes">不需要，邮箱注册即可</td></tr>
+  <tr><td>用什么身份</td><td><b>中国大陆身份证 + 微信扫码 / 人脸识别</b>，走 <b>cloud.tencent.com 中国站</b></td><td>不涉及证件，与国籍/地区无关</td></tr>
+  <tr><td>需要 ICP 备案</td><td class="yes">不需要（仅用平台二级域名，免备案）</td><td class="yes">不涉及</td></tr>
+  <tr><td>什么情况下才要备案</td><td>绑定<b>自有域名</b>且加速区域选「中国大陆可用区 / 全球可用区（含中国大陆）」时</td><td>永远不涉及</td></tr>
+  <tr><td>支付体系</td><td>人民币 / 微信支付，免费版无需信用卡</td><td>免费，无支付</td></tr>
+  <tr><td>国内访问</td><td>官方及多数实测可达（上线后我会实测一遍）</td><td>作为国际收录主体，不承诺国内速度</td></tr>
+  <tr><td>当前进度</td><td>部署包已备好（21 文件 / zip），卡在账号实名</td><td>HTTP 200、无 sharecode 拦截、sitemap 18 URL、IndexNow 已推</td></tr>
+</table>
+<div class="bluebox">
+  <b>为什么 A 线仍然值得做：</b>EdgeOne Pages 有长期免费套餐（流量与请求不限量、每月定额函数调用/KV/构建次数），平台二级域名不触发备案要求，是「中国人 + 国内 IP + 零成本」条件下最合适的国内抓取节点。但<b>开通前必须完成腾讯云中国站实名认证</b> —— 这正是你截图卡住的那一环。
+</div>
+
+<h2><span class="no">PART 02</span>A 线正确实名 5 步（你本人约 10 分钟）</h2>
+<p class="lead">照着点即可，全程不用换证件、不用海外手机号、不用外币卡。身份核验类动作依法必须本人完成，我无法代持。</p>
+
+<div class="step"><div class="num">1</div><div><b>用中国站重新注册，不要在旧账号上继续试</b><p>打开 <a href="https://cloud.tencent.com" target="_blank">cloud.tencent.com</a>（<b>不是</b> intl.cloud.tencent.com，<b>不是</b> edgeone.ai），微信扫码或 +86 手机号注册新账号。旧国际站账号（中国香港）留着不用，别再提交大陆身份证，会被反复驳回。</p></div></div>
+<div class="step"><div class="num">2</div><div><b>账号中心 → 实名认证 → 个人认证 → 微信扫码</b><p>中国站个人认证支持「微信扫码」「人脸识别」「QQ 扫码」，<b>均为即时完成</b>（推荐微信扫码）。大陆身份证信息由微信实名体系直接核验，无需上传证件照、无需 2-4 个工作日人工审核。</p></div></div>
+<div class="step"><div class="num">3</div><div><b>开通 EdgeOne Pages 免费版</b><p>访问 <a href="https://console.cloud.tencent.com/edgeone/pages" target="_blank">console.cloud.tencent.com/edgeone/pages</a>，控制台一键开通长期免费套餐，无需绑卡。</p></div></div>
+<div class="step"><div class="num">4</div><div><b>创建项目 →「直接上传」→ 传部署包</b><p>把 <code>国内镜像部署包.zip</code>（21 个纯静态文件）整个上传，填一个想要的二级域名（如 <code>doucece</code>），分钟级部署完成，拿到类似 <code>https://doucece.edgeone.app</code> 的国内网址，<b>免备案</b>。（最终域名以控制台实际给出为准）</p></div></div>
+<div class="step"><div class="num">5</div><div><b>把网址发我，剩下我代办</b><p>我会批量替换 canonical / sitemap / JSON-LD 的域名、填入百度/360/搜狗/神马站长验证 code、提交 sitemap 与 IndexNow 推送、把国内网址写进官网与品牌词内容包、并实测国内访问与抓取。</p></div></div>
+
+<div class="card">
+  <b>三条容易踩的账号约束</b>
+  <ul style="margin:8px 0 0;padding-left:22px;font-size:14.5px;color:var(--gray)">
+    <li>1 个身份证最多实名 <b>3 个</b>腾讯云账号；用满后要注销旧账号或变更实名主体才能腾名额（你那个国际站账号尚未认证通过，不占名额）。</li>
+    <li>中国站与国际站<b>账号、资金、资源完全隔离，不互通、不可转移或合并</b>；人民币余额与美元余额也是两套。</li>
+    <li>中国站实名后<b>无法解除认证</b>，仅支持变更主体（个人→企业无时间限制，其他变更需完成后满 30 天）。</li>
+  </ul>
+</div>
+
+<h2><span class="no">PART 03</span>备案的「中国人专属」红线 —— 现在别备案</h2>
+<p class="lead">这是本次提醒最核心的部分：你是中国大陆居民，走的是中国大陆的备案法规，而「抖测测」当前站点内容<b>不符合个人备案的内容边界</b>。之前方案里「个人备案即可，网站是工具展示，不涉及经营」的判断已经不成立，在此更正。</p>
+
+<table>
+  <tr><th>规则（依据）</th><th>抖测测现状</th><th>判定</th></tr>
+  <tr><td>个人名义备案时，网页<b>不能涉及企业、商品、商品交易、广告</b>等信息，基本只能放个人日志、资料、经验分享等个人性质内容</td><td>官网有 <b>¥99/月会员</b>、去水印付费、企业版联系客服报价、完整定价页</td><td class="no">高危：属于经营性内容，易被驳回或事后注销</td></tr>
+  <tr><td>个人备案<b>服务名称</b>不得涉及经营性关键词（购买/买卖/交易/优惠券/电子商务），不能是姓名、域名、全英文全数字，不宜含地名，须 3 字以上且能判断开办方向</td><td>拟填「抖测测」（3 字，非姓名/域名/地名）</td><td class="warn">名称本身不违规，但搭配商业化内容会被要求整改</td></tr>
+  <tr><td>备案主体、网站负责人、<b>域名实名所有者</b>三者信息须一致；域名实名通过满 3 个自然日才可提交订单</td><td>需你本人持大陆身份证办理，域名须注册在自己名下（代持不行）</td><td class="yes">可做，但必须本人</td></tr>
+  <tr><td>须有<b>中国大陆机房服务器</b>（通常要求购买 ≥3 个月），且域名在国内注册商完成实名</td><td>当前走「平台免费二级域名」，无自有域名、无服务器</td><td class="no">要额外花钱，与「先上免费的」冲突</td></tr>
+  <tr><td>首次备案 / 新增网站期间<b>不允许上线访问</b>，须暂停域名解析；初审 1-2 工作日 + 管局 5-20 工作日，整体约 2-3 周</td><td>目标是尽快让百度/360 抓到「抖测测」官网</td><td class="no">备案关站期正好卡死收录窗口</td></tr>
+  <tr><td>国家对<b>经营性互联网信息服务实行许可制度</b>（ICP 许可证，通常要求注册资本 ≥100 万），个人只能报备个人性质网站</td><td>¥99 会员是明确的收费服务</td><td class="no">要合规收费需企业主体 + 经营性许可</td></tr>
+  <tr><td>备案号须挂网站底部并链接 <code>beian.miit.gov.cn</code>；开通之日起 30 日内完成<b>公安联网备案</b>；不挂备案号可处罚款</td><td>目前未备案</td><td class="warn">备案成功后才产生的后续义务</td></tr>
+</table>
+
+<div class="okbox">
+  <div class="big">决策：现阶段不备案，只做「中国站实名 + 平台免备案二级域名」</div>
+  <p>三条理由：① 平台二级域名<b>本来就不触发备案</b>，实名只为了解决账号开通；② 站点含 ¥99 定价与企业版报价，<b>个人备案硬提会被驳回甚至注销</b>；③ 备案期要关站 2-3 周，<b>与「先上免费的、先把品牌词收录跑起来」直接冲突</b>。</p>
+  <p style="margin-bottom:0">什么时候再做：等你有了营业执照、要绑自有域名并开中国大陆节点加速时，一次性按「<b>企业主体备案 + 内容合规整改 + 经营性 ICP 许可评估 + 底部备案号 + 公安联网备案</b>」成套做，我可以把整改清单和材料表准备好。</p>
+</div>
+
+<div class="card">
+  <b>同步更正的两处旧表述</b>
+  <p style="margin:8px 0 0;font-size:14.5px;color:var(--gray)">①《国内镜像与品牌搜索抢占方案》「个人备案即可，网站是工具展示，不涉及经营」→ 已改为「含 ¥99 会员/企业版报价，属经营性内容，个人备案不适用」；②「网站名建议填『抖测测』」→ 已改为「个人备案名称需体现个人性质内容方向，商业化站点应走企业主体」；③《_上传指引.html》的 <code>edgeone.ai</code> 国际站入口 → 已改为中国站控制台路径并加实名提示。</p>
+</div>
+
+<h2><span class="no">PART 04</span>立刻执行清单</h2>
+<h3>你本人（约 10 分钟，3 件事）</h3>
+<ul class="chk">
+  <li>用微信扫码 / +86 手机号在 <b>cloud.tencent.com 中国站</b>注册新账号，并完成「个人认证 → 微信扫码」即时实名</li>
+  <li>开通 EdgeOne Pages 免费版，上传 <code>国内镜像部署包.zip</code>，拿到 <code>*.edgeone.app</code> 网址</li>
+  <li>把网址发我（顺便确认要用的二级域名前缀，如 <code>doucece</code>）</li>
+  <li class="dont"><b>别做：</b>不要再给「中国香港」注册地的国际站提交大陆身份证；不要为备案去买域名和服务器；不要在这一步开自有域名的大陆节点加速</li>
+</ul>
+<h3>我代办（拿到网址后）</h3>
+<ul class="chk">
+  <li>批量替换部署包与官网中的 canonical / sitemap / JSON-LD / og:url 域名</li>
+  <li>生成三大（百度/360/搜狗/神马）站长验证位与验证文件、提交 sitemap 与主动推送</li>
+  <li>实测国内 HTTP 状态、爬虫可抓性、页面加载与外链资源是否含境外 CDN</li>
+  <li>把国内网址写进官网与《抖测测_品牌词内容包》6 篇文章的落地链接</li>
+  <li>重新打包部署包 zip，保证你后续「重新部署」时是同一套最新内容</li>
+</ul>
+
+<h2><span class="no">PART 05</span>三视角各 10 问（自问自答推进）</h2>
+
+<h3>用户视角 · 我照着做会不会再卡住</h3>
+<div class="qgrid">
+<div class="q"><b>1.</b> 为什么我用大陆身份证过不了？<br><span>因为账号注册地区是「中国香港」，属国际站；国际站要求证件由注册地颁发且地址与注册地一致，大陆身份证不匹配。</span></div>
+<div class="q"><b>2.</b> 能把注册地区从中国香港改成中国大陆吗？<br><span>不能。国际站注册地区选定后不可更改，且中国站与国际站账号完全隔离、资源不可转移，只能重新注册中国站账号。</span></div>
+<div class="q"><b>3.</b> 旧的国际站账号还留着吗？<br><span>留着不用即可，未认证通过不占「1 证 3 账号」名额；别再往里提交大陆身份证，会被反复驳回。</span></div>
+<div class="q"><b>4.</b> 要准备几张证件、要人工审核几天吗？<br><span>中国站个人认证用微信扫码 / 人脸识别，官方标注「即时完成」，不用上传证件照、不用等 2-4 个工作日。</span></div>
+<div class="q"><b>5.</b> 要海外手机号或外币信用卡吗？<br><span>不需要。中国站是 +86 手机号 + 微信/QQ 体系 + 人民币，EdgeOne Pages 免费版无需绑卡。</span></div>
+<div class="q"><b>6.</b> 微信扫码是不是必须我本人？<br><span>是。实名认证核验的是你本人的法律身份与微信实名，身份核验类动作依法必须本人完成。</span></div>
+<div class="q"><b>7.</b> 一个身份证能实名几个腾讯云账号？<br><span>最多 3 个；用满需注销旧账号或变更主体才能释放名额。</span></div>
+<div class="q"><b>8.</b> 国内 IP 会不会影响 GitHub Pages 那条线？<br><span>不会。C 线不需要实名、不需要备案，只依赖 GitHub 账号与邮箱，已上线可抓。</span></div>
+<div class="q"><b>9.</b> 中国站实名后能反悔改成企业主体吗？<br><span>个人认证变更为<b>企业</b>认证无 30 天限制；其他变更需上次实名完成满 30 天。</span></div>
+<div class="q"><b>10.</b> 实名又失败怎么办？<br><span>先确认登录的是 cloud.tencent.com 而非 intl；仍失败则保存错误提示截图走腾讯云在线客服，或换人脸识别认证方式重试。</span></div>
+</div>
+
+<h3>甲方 / 老板视角 · 钱、流量与风险</h3>
+<div class="qgrid">
+<div class="q"><b>1.</b> 不备案百度能搜到「抖测测」吗？<br><span>能。平台免备案二级域名可被抓取，品牌词靠站内锚点 + 站长平台提交 + 站外权威内容做排名；备案不是收录前提。</span></div>
+<div class="q"><b>2.</b> 国内访问速度有保障吗？<br><span>EdgeOne Pages 走腾讯全球边缘网络，官方宣称静态资源就近分发；我会在部署后用国内网络实测并回报。</span></div>
+<div class="q"><b>3.</b> ¥99 会员放在国内镜像站会不会违规？<br><span>不绑自有域名、不办备案时，平台二级域名站点不进入备案内容审查；一旦要备案，这段商业化内容就是驳回点，需先做合规整改。</span></div>
+<div class="q"><b>4.</b> 「抖测测」这名字能备案吗？<br><span>三个字、非姓名/域名/地名，名称规则本身不违规；但个人备案要求名称体现个人性质内容方向，配商业化内容仍易被退回，建议走企业主体。</span></div>
+<div class="q"><b>5.</b> 备案一共要花多少钱？<br><span>域名约 ¥60-80/年 + 大陆服务器（≥3 个月）约 ¥60-300/年，另加备案期间 2-3 周关站的流量损失；现在做性价比很低。</span></div>
+<div class="q"><b>6.</b> 备案期间损失多少流量？<br><span>首次备案域名必须暂停解析、不能对外访问，约 2-3 周；恰好错过品牌词冷启动的收录窗口，这是不建议现在备案的主因。</span></div>
+<div class="q"><b>7.</b> 以后要备案，站点怎么迁？<br><span>同一套静态文件可无缝迁到自有域名；我负责换 canonical/sitemap/JSON-LD、挂备案号链接工信部、重提搜索引擎。</span></div>
+<div class="q"><b>8.</b> 企业版报价页要不要从国内镜像拿掉？<br><span>现阶段不用拿掉（免备案域名不做内容审查）；若将来走企业备案，再按管局要求评估「广告/交易」类表述的整改范围。</span></div>
+<div class="q"><b>9.</b> 合规风险谁承担？<br><span>实名与备案主体是你本人/你的企业，我负责把规则讲清、把材料清单与技术适配做全，不做代持身份、不替你做法律判断。</span></div>
+<div class="q"><b>10.</b> 现在这一步钱和时间花在哪最值？<br><span>花 10 分钟做中国站实名（¥0），拿到国内网址后由我批量完成 SEO 与收录提交；备案、自有域名、服务器都往后放。</span></div>
+</div>
+
+<h3>专家 / 合规视角 · 依据与边界</h3>
+<div class="qgrid">
+<div class="q"><b>1.</b> 国际站证件规则的官方依据是什么？<br><span>国际站实名认证文档：个人用户提交「账号注册地」的 ID card/护照、驾照或工作许可证；且提示「请确认身份证件上的地址信息与您的注册地一致」，2-4 工作日人工审核。</span></div>
+<div class="q"><b>2.</b> 「中国大陆用户去中国站」的原文？<br><span>国际站常见问题明确：「腾讯云国际站面向中国大陆以外地区的用户提供服务，中国大陆用户请前往腾讯云中国站注册使用」。</span></div>
+<div class="q"><b>3.</b> 中国站支持哪些即时认证方式？<br><span>实名认证概述：个人实名认证 = 微信扫码 / QQ 扫码 / 人脸识别；个人认证支持中国大陆居民使用身份证；微信扫码即时完成（推荐）。</span></div>
+<div class="q"><b>4.</b> 两站隔离的依据？<br><span>腾讯云账号概述：「国际站与中国站账号资源完全隔离，无法转移或合并」；常见问题亦注明「两个站点之间的账号和数据不互通」。</span></div>
+<div class="q"><b>5.</b> EdgeOne Pages 什么时候强制备案？<br><span>只有绑定自定义域名且加速区域选「中国大陆可用区 / 全球可用区（含中国大陆）」时，域名必须完成 ICP 备案；平台子域不触发。</span></div>
+<div class="q"><b>6.</b> 个人备案网页内容边界的具体表述？<br><span>备案 FAQ：个人名义备案时网页不能涉及企业、商品、商品交易、广告等信息，基本只能放个人日志、资料、经验分享等个人性质内容。</span></div>
+<div class="q"><b>7.</b> 个人备案服务名称有哪些禁用？<br><span>腾讯云备案政策条款：不得含经营性内容（购买/交易/优惠券/电子商务）、不得含「某公司/俱乐部/社区」等非个人性质名称、不得含中国/国家等词、不得含个人姓名与地名，需 3 字以上且贴近内容。</span></div>
+<div class="q"><b>8.</b> 域名实名与备案主体如何比对？<br><span>备案限制说明：个人备案的负责人信息与域名所有者实名认证信息须一致（姓名、证件类型、证件号码）；域名实名通过满 3 个自然日才可提交备案订单。</span></div>
+<div class="q"><b>9.</b> 关站规则与时限？<br><span>首次备案或新增网站期间不允许上线访问，需暂停解析；初审 1-2 工作日、管局不超过 20 工作日；备案号挂底部并链接工信部，30 日内完成公安联网备案。</span></div>
+<div class="q"><b>10.</b> 收费服务的许可门槛？<br><span>《互联网信息服务管理办法》：国家对经营性互联网信息服务实行许可制度，非经营性实行备案制度；ICP 许可证通常要求注册资本 ≥100 万，个人不能报备经营性网站。</span></div>
+</div>
+
+<h2><span class="no">PART 06</span>规则来源</h2>
+<ul class="src">
+  <li><a href="https://intl.cloud.tencent.com/zh/document/product/378/3629" target="_blank">腾讯云国际站 · 实名认证常见问题（中国大陆用户请前往中国站 / 注册地证件要求）</a></li>
+  <li><a href="https://cloud.tencent.com/document/product/378/3629" target="_blank">腾讯云中国站 · 实名认证概述（微信扫码即时完成、大陆身份证）</a></li>
+  <li><a href="https://www.tencentcloud.com/zh/document/product/378/80429" target="_blank">腾讯云账号概述 · 国际站与中国站的区别（账号资源完全隔离）</a></li>
+  <li><a href="https://edgeone.cloud.tencent.com/pages/document/162936949996421120" target="_blank">EdgeOne Pages · 常见问题（长期免费套餐、自定义域名）</a></li>
+  <li><a href="https://main.qcloudimg.com/raw/document/product/pdf/243_640_cn.pdf" target="_blank">腾讯云 ICP 备案 · 备案限制说明（实名、域名实名、主体一致）</a></li>
+  <li><a href="https://main.qcloudimg.com/raw/document/product/pdf/243_9619_cn.pdf" target="_blank">腾讯云 ICP 备案 · 政策条款与公告（个人服务名称禁用经营性内容）</a></li>
+  <li><a href="https://beian.vhostgo.com/faq/list.asp?1" target="_blank">ICP 备案系统 · 个人备案网页要求与名称规则</a></li>
+  <li><a href="https://scca.miit.gov.cn/bsfw/bszn/art/2019/art_15d01ee4deae479291bb4d9998f003d4.html" target="_blank">四川省通信管理局 · 网站备案办事指南（经营性许可 / 非经营性备案法律依据）</a></li>
+  <li><a href="https://cloud.tencent.com/document/product/213/55619" target="_blank">腾讯云 · 实名认证审核不通过 / 认证方式常见问题</a></li>
+</ul>
+
+<footer>
+  抖测测 · A+C 双线免费上线计划 / 大陆身份实名与备案适配方案<br>
+  关联文件：国内镜像部署包.zip、国内镜像部署包/_上传指引.html、国内镜像与品牌搜索抢占方案.html、官网上线交付说明.html
+</footer>
+</div>
+</body>
+</html>
