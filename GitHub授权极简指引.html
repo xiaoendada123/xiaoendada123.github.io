@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>抖测测 · GitHub 授权极简指引</title>
+<style>
+:root{--blue:#0071e3;--ink:#1d1d1f;--i48:#86868b;--line:#e5e5ea;--bg:#f5f5f7;--red:#ff3b30;--ok:#34c759;--amber:#ff9f0a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:56px 24px 90px}
+h1{font-size:40px;letter-spacing:-1.2px;margin-bottom:8px}
+.lead{font-size:17px;color:var(--i48);margin-bottom:36px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 30px;margin-bottom:18px}
+.card h2{font-size:21px;letter-spacing:-.4px;margin-bottom:16px;display:flex;align-items:center;gap:11px}
+.card h2 .n{display:inline-flex;width:28px;height:28px;background:var(--blue);color:#fff;border-radius:50%;font-size:14px;align-items:center;justify-content:center;flex-shrink:0}
+.warn{background:#fff1f0;border:1px solid #ffcdc7;border-radius:12px;padding:16px 20px;color:#8a1c14;font-size:14px;margin:14px 0}
+.ok{background:#eefaf2;border:1px solid #b8e0c8;border-radius:12px;padding:16px 20px;color:#1a6b3c;font-size:14px;margin:14px 0}
+.amber{background:#fff8e6;border:1px solid #f5d98a;border-radius:12px;padding:16px 20px;color:#5a4b1f;font-size:14px;margin:14px 0}
+code{background:var(--bg);padding:2px 7px;border-radius:5px;font-size:13px;font-family:ui-monospace,monospace}
+a{color:var(--blue);word-break:break-all}
+ol,ul{margin:10px 0 0 22px}li{margin:8px 0}
+.step{border-left:3px solid var(--blue);padding:2px 0 2px 16px;margin:18px 0}
+.step b{font-size:16px}
+.step p{font-size:14px;color:#444;margin-top:5px}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:11px;background:var(--bg);color:var(--i48)}
+.copy{font-size:12px;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer;margin-left:8px}
+.val{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:ui-monospace,monospace;font-size:13px;margin:6px 0;word-break:break-all}
+.btn{display:inline-block;background:var(--blue);color:#fff;padding:10px 20px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>GitHub 授权极简指引</h1>
+  <p class="lead">一句话：<b>只需你在国内浏览器花 2 分钟生成一个 Token，发给我，后面建仓库/开 Pages/部署/提交搜索引擎全部我来做。</b></p>
+
+  <div class="card">
+    <h2><span class="n">!</span>为什么这一步必须你来做</h2>
+    <div class="warn">
+      授权的本质是"证明你是这个 GitHub 账号的主人"，必须用<b>你自己的账号登录</b>来完成。我运行在云端沙箱，既没有你的账号密码，也无法代替你登录——任何工具都绕不过这一步（这跟网速、国内 IP 无关，是身份验证的硬规则）。
+    </div>
+    <p>好消息：<b>只有这一步需要你动手</b>。拿到 Token 后，从建仓库到上线到提交谷歌/必应，我全程代办，你等着看结果即可。</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">1</span>国内 IP 打不开 GitHub？这样解决</h2>
+    <ul>
+      <li><b>先直接试</b>：<a href="https://github.com/login" target="_blank">https://github.com/login</a> — 国内大部分地区能打开，只是慢，多点几次刷新。</li>
+      <li><b>换 DNS</b>：把电脑 DNS 改成 <code>223.5.5.5</code>（阿里）或 <code>119.29.29.29</code>（腾讯），能改善解析失败。</li>
+      <li><b>用手机热点</b>：换网络出口往往立竿见影。</li>
+      <li><b>改 hosts</b>（进阶）：在 hosts 文件加 <code>140.82.114.4 github.com</code> 和 <code>140.82.114.6 api.github.com</code>。</li>
+      <li>如果以上都不行，说明你的网络环境对 GitHub 不友好——<b>告诉我，我改用不需要 GitHub 的方案</b>（如 Gitee Pages 或 Cloudflare，同样能生成可收录的公开网址）。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>生成 Token（2 分钟）</h2>
+    <div class="step"><b>① 登录 GitHub</b><p>打开 <a href="https://github.com/login" target="_blank">github.com/login</a>，登录你的账号（没有就顺手注册一个，免费）。</p></div>
+    <div class="step"><b>② 打开 Token 生成页</b><p>登录后直接访问：<a href="https://github.com/settings/tokens/new" target="_blank">https://github.com/settings/tokens/new</a><br>（如果打不开，从右上角头像 → Settings → Developer settings → Personal access tokens → Tokens(classic) → Generate new token）</p></div>
+    <div class="step"><b>③ 按这个设置填</b>
+      <p>
+        · Note（名称）：填 <code>doucece-pages</code><br>
+        · Expiration（有效期）：选 <code>No expiration</code> 或 90 days<br>
+        · 勾选权限：<b>只勾 <code>repo</code></b>（展开后勾它的全部子项）<span class="pill">够用了</span><br>
+        · 拉到最底部，点绿色按钮 <b>Generate token</b>
+      </p>
+    </div>
+    <div class="step"><b>④ 复制 Token 发给我</b>
+      <p>生成的 token 以 <code>ghp_</code> 开头，<b>只显示一次</b>，立刻复制发给我。<br>发我后我会立刻用掉并建议你回 GitHub 把它删掉（revoke），保证安全。</p>
+    </div>
+    <div class="amber"><b>安全提示：</b>Token 等于你的账号钥匙，只发给我（本次会话），别贴到任何公开地方。用完我第一时间提醒你删除。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>拿到 Token 后我会立刻做</h2>
+    <ul>
+      <li>用你的账号建公开仓库 <code>doucece</code></li>
+      <li>把官网 + sitemap + robots + SEO meta 全部推上去</li>
+      <li>开启 GitHub Pages，拿到 <code>你的用户名.github.io/doucece</code> 公开网址</li>
+      <li>把 sitemap/canonical 换成正式网址，验证爬虫可直抓</li>
+      <li>引导你 3 分钟验证并提交 Google Search Console、Bing Webmaster</li>
+      <li>提醒你删除 Token</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">✓</span>或者，走更省事的备选</h2>
+    <div class="ok">如果你觉得生成 Token 麻烦，也可以用<b>邮箱注册一个 Cloudflare 账号</b>（国内可访问、免费），把 API Token 给我，我部署到 <code>xxx.pages.dev</code>——速度更快、谷歌收录也快。<b>哪个顺手用哪个。</b></div>
+    <p style="margin-top:12px">实在都不行，告诉我，我给你 Gitee Pages 方案（国内访问快、无需翻墙）。</p>
+  </div>
+</div>
+</body>
+</html>

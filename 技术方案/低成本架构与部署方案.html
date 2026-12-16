@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<meta name="keywords" content="抖测测,抖音诊断,抖音账号体检,爆款预测,短视频分析,逐帧诊断,逐句改稿,抖音运营">
+<meta name="author" content="抖测测">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="抖测测">
+<meta property="og:title" content="抖测测 · 低成本架构与部署方案">
+<meta property="og:description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<meta property="og:url" content="https://xiaoendada123.github.io/技术方案/低成本架构与部署方案.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="抖测测 · 低成本架构与部署方案">
+<meta name="twitter:description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<!-- TODO: 正式域名确定后，取消下行注释并把域名换成自有域名 -->
+<link rel="canonical" href="https://xiaoendada123.github.io/技术方案/低成本架构与部署方案.html">
+
+<title>抖测测 · 低成本架构与部署方案</title>
+<style>
+:root{--ink:#1d1d1f;--ink48:#6e6e73;--gray:#f5f5f7;--blue:#0071e3;--line:#e5e5ea;--white:#fff;--green:#1d8a4b;--amber:#b8730a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Microsoft YaHei",sans-serif;background:var(--gray);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.hero{background:var(--white);padding:54px 0 42px;border-bottom:.5px solid var(--line)}
+.tag{font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--blue);margin-bottom:14px}
+h1{font-size:38px;letter-spacing:-1.2px;line-height:1.12;font-weight:650}
+.lead{font-size:16px;color:var(--ink48);margin-top:15px;max-width:740px}
+section{padding:46px 0}
+h2{font-size:28px;letter-spacing:-.8px;font-weight:650;margin-bottom:8px}
+h3{font-size:17px;font-weight:600;margin:26px 0 10px}
+.sub{color:var(--ink48);font-size:14px;margin-bottom:22px}
+.card{background:var(--white);border-radius:18px;padding:24px 26px;margin-bottom:16px;box-shadow:0 2px 14px rgba(0,0,0,.04)}
+.alert{background:#fff8e6;border:1px solid #f5d98a;border-radius:16px;padding:20px 22px;margin:18px 0}
+.alert .h{font-weight:700;font-size:15px;margin-bottom:7px;color:#7a5b00}
+.alert p{font-size:13.5px;color:#5a4b1f;line-height:1.7}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--ink48);font-weight:600;background:var(--gray)}
+.code{background:#1d1d1f;color:#e8e8ed;border-radius:12px;padding:16px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.75;overflow-x:auto;margin:12px 0;white-space:pre}
+.code .k{color:#ff7b72}.code .s{color:#a5d6ff}.code .c{color:#8e8e93}.code .f{color:#d2a8ff}
+ul,ol{margin:10px 0 10px 22px;font-size:14px}li{margin:7px 0}
+.pill{display:inline-block;font-size:11px;padding:3px 9px;border-radius:20px;font-weight:700}
+.g{background:#e8f5ec;color:var(--green)}.y{background:#fff4d6;color:var(--amber)}.b{background:#e8f2ff;color:var(--blue)}
+.step-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;margin-right:8px}
+.foot{background:var(--white);border-top:.5px solid var(--line);padding:26px 0;text-align:center;font-size:12px;color:var(--ink48)}
+a{color:var(--blue);text-decoration:none}
+@media(max-width:800px){h1{font-size:28px}h2{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="tag">ARCHITECTURE · 可落地架构</div>
+  <h1>低成本架构与部署方案</h1>
+  <p class="lead">目标：网站内「粘一条链接 + 点授权 → 自动交付一份分析」。这一页讲清系统怎么搭、代码怎么写、域名和数据后台怎么配，全部按"早期接近免费"设计。</p>
+</div></div>
+
+<section><div class="wrap">
+  <h2>整体架构：四层，按量付费</h2>
+  <p class="sub">前端已在「在线诊断_水印分享版.html」做好；下面是让它真正自动跑起来的后端骨架。</p>
+  <div class="card">
+    <table>
+      <tr><th>层</th><th>技术选型</th><th>作用</th><th>成本</th></tr>
+      <tr><td><b>① 前端</b></td><td>纯 HTML/JS（已交付）</td><td>粘链接、授权预览、出报告、水印、导出PDF、计次</td><td><span class="pill g">¥0</span> 静态托管</td></tr>
+      <tr><td><b>② 后端编排</b></td><td>Cloudflare Workers / 火山引擎函数</td><td>接收链接→调度采集→调AI→返回报告</td><td><span class="pill g">免费额度起步</span></td></tr>
+      <tr><td><b>③ 数据获取</b></td><td>官方API（企业资质后）/ 本地采集 / 第三方合规接口</td><td>拿作品列表、互动数据</td><td><span class="pill y">第三方按次</span></td></tr>
+      <tr><td><b>④ AI 分析</b></td><td>豆包大模型 + ASR + 抽帧</td><td>语义诊断、逐字稿、关键帧、改稿单</td><td><span class="pill g">≈¥0.02/条</span></td></tr>
+    </table>
+  </div>
+  <div class="alert">
+    <div class="h">⚠️ 「系统真正接通」的最后一块拼图，必须由你完成</div>
+    <p>你已注册个人开发者，但抖音官方的<b>互动数据能力需企业资质</b>。所以要让"粘链接自动出完整分析"成立，二选一：<br>
+    <b>路径1（推荐起步）</b>：后端接<b>第三方合规数据接口</b>（注册即用、按次付费、免费试用333次），不需要企业资质，今天就能跑通。<br>
+    <b>路径2（长期最稳）</b>：注册个体工商户/企业 → 企业资质申请官方API → 数据最合规、长期成本最低。<br>
+    两条路径我都给了代码骨架，换一个接口地址即可切换。</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>后端代码骨架（Cloudflare Workers）</h2>
+  <p class="sub">一份 Worker 处理全流程；免费额度每天 10 万次请求，内测完全够用。复制即可部署。</p>
+  <div class="code"><span class="c">// worker.js — 抖测测在线诊断后端（骨架，需填入你的Key）</span>
+<span class="k">export default</span> {
+  <span class="f">async fetch</span>(request) {
+    <span class="k">const</span> url = <span class="k">new</span> URL(request.url);
+
+    <span class="c">// ① 解析主页链接 → sec_uid</span>
+    <span class="k">if</span> (url.pathname === <span class="s">'/parse'</span>) {
+      <span class="k">const</span> link = url.searchParams.get(<span class="s">'link'</span>);
+      <span class="k">const</span> secUid = <span class="k">await</span> resolveSecUid(link); <span class="c">// 短链302跳转提取</span>
+      <span class="k">return</span> json({ secUid });
+    }
+
+    <span class="c">// ② 拉数据（第三方接口，个人资质可用）</span>
+    <span class="k">if</span> (url.pathname === <span class="s">'/data'</span>) {
+      <span class="k">const</span> secUid = url.searchParams.get(<span class="s">'secUid'</span>);
+      <span class="k">const</span> data = <span class="k">await</span> fetchThirdParty(secUid); <span class="c">// DataXAPI等</span>
+      <span class="k">return</span> json(data);
+    }
+
+    <span class="c">// ③ AI诊断（豆包大模型）</span>
+    <span class="k">if</span> (url.pathname === <span class="s">'/analyze'</span>) {
+      <span class="k">const</span> body = <span class="k">await</span> request.json();
+      <span class="k">const</span> prompt = buildPrompt(body); <span class="c">// 钩子/人设/改稿单</span>
+      <span class="k">const</span> res = <span class="k">await</span> fetch(<span class="s">'https://ark.cn-beijing.volces.com/api/v3/chat/completions'</span>, {
+        method: <span class="s">'POST'</span>,
+        headers: { <span class="s">'Authorization'</span>: <span class="s">'Bearer '</span> + ENV.DOUBAO_KEY, <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span> },
+        body: JSON.stringify({ model: <span class="s">'doubao-seed-2.0-lite'</span>, messages: [{role:<span class="s">'user'</span>,content:prompt}] })
+      });
+      <span class="k">return</span> json(<span class="k">await</span> res.json());
+    }
+    <span class="k">return</span> <span class="k">new</span> Response(<span class="s">'抖测测 API'</span>);
+  }
+};
+<span class="k">const</span> json = (d) => <span class="k">new</span> Response(JSON.stringify(d), {headers:{'Content-Type':'application/json'}});</div>
+  <div class="card">
+    <h3>部署三步（约 20 分钟）</h3>
+    <ol>
+      <li>注册 <a href="https://dash.cloudflare.com" target="_blank">Cloudflare</a> → Workers & Pages → 新建 Worker → 粘贴上面代码。</li>
+      <li>在 Worker 设置里加环境变量 <code>DOUBAO_KEY</code>（火山引擎方舟控制台申请，新用户有免费额度）。</li>
+      <li>把前端「在线诊断_水印分享版.html」里的接口地址改成你的 Worker 域名，即可真跑通。</li>
+    </ol>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>免费域名 eu.org：能用，但要看清代价</h2>
+  <p class="sub">你选的 eu.org 是当前唯一真免费的域名，2026 年现状如下（已查证官方政策）。</p>
+  <div class="card">
+    <table>
+      <tr><th>维度</th><th>eu.org 真实情况</th></tr>
+      <tr><td>费用</td><td>✅ 永久免费，1996 年运营至今，非营利公益项目</td></tr>
+      <tr><td>审核</td><td>⚠️ 人工审核，几天到几周不等；需先配好权威 DNS（推荐 Cloudflare）</td></tr>
+      <tr><td>商业用途</td><td>⚠️ 官方"非常强烈建议"商业站买正规域名，小型商业站也收但可能收回</td></tr>
+      <tr><td>备案</td><td>❌ 无法 ICP 备案，不能绑国内服务器/微信小程序</td></tr>
+      <tr><td>稳定性</td><td>⚠️ 依赖捐赠和志愿者，无客服、无 SLA；每年至少登录一次保号</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3><span class="step-n">1</span>申请步骤</h3>
+    <ol>
+      <li>去 <a href="https://nic.eu.org/arf/" target="_blank">nic.eu.org/arf</a> 注册账号（别用 Gmail，可能收不到验证信）。</li>
+      <li>先用 Cloudflare 添加一个站点，拿到两个 NS 地址。</li>
+      <li>在 eu.org 后台申请域名（如 <code>douscope.eu.org</code>），填入两个 NS。</li>
+      <li>等人工审核邮件，通过后解析到你的 Workers/Pages 地址即可访问。</li>
+    </ol>
+    <p style="font-size:13px;color:var(--ink48);margin-top:10px"><b>我的建议</b>：eu.org 先用作内测链接完全够；一旦要对外融资、签企业客户，立刻换 .com（¥60/年）——企业采购和投资人会看这个细节。你说的"有预算再升级"是对的节奏。</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Umami 数据只留 6 个月？企业资产替代方案</h2>
+  <p class="sub">你担心"沉淀到企业资产"——Umami 免费档 6 个月留存确实不够长期。三层递进方案：</p>
+  <div class="card">
+    <table>
+      <tr><th>阶段</th><th>方案</th><th>数据留存</th><th>成本</th></tr>
+      <tr><td>内测期</td><td>Umami 云免费档</td><td>6 个月 / 10万事件月</td><td>¥0</td></tr>
+      <tr><td>成长期</td><td>Umami 自建（Docker + 自有数据库）</td><td>永久，数据全在自己服务器</td><td>约 ¥30-100/月</td></tr>
+      <tr><td>规模化</td><td>自建 + 定期导出 CSV 归档</td><td>永久 + 冷备份</td><td>存储成本极低</td></tr>
+    </table>
+    <h3>为什么"自建"才是真资产</h3>
+    <ul>
+      <li>数据存在你自己的服务器/数据库，不依赖任何第三方平台存活。</li>
+      <li>Umami 开源免费，Docker 一键部署，无授权费。</li>
+      <li>融资尽调时，"自有数据中台"比"用免费工具"值钱得多。</li>
+    </ul>
+    <p style="font-size:13px;color:var(--ink48);margin-top:10px">具体部署需要一台服务器（可用你已有的云主机）。等内测跑出数据、确认要长期做，再上自建不迟——早期用免费档先验证。</p>
+  </div>
+</div></section>
+
+<div class="foot"><div class="wrap">抖测测 · 低成本架构与部署方案 v1.0 · 2026-12-15 · 单价与政策来源见正文及成本测算文档</div></div>
+</body>
+</html>

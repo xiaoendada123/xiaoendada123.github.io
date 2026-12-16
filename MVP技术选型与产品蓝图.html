@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<meta name="keywords" content="抖测测,抖音诊断,抖音账号体检,爆款预测,短视频分析,逐帧诊断,逐句改稿,抖音运营">
+<meta name="author" content="抖测测">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="抖测测">
+<meta property="og:title" content="MVP 技术选型与产品蓝图">
+<meta property="og:description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<meta property="og:url" content="https://xiaoendada123.github.io/MVP技术选型与产品蓝图.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MVP 技术选型与产品蓝图">
+<meta name="twitter:description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<!-- TODO: 正式域名确定后，取消下行注释并把域名换成自有域名 -->
+<link rel="canonical" href="https://xiaoendada123.github.io/MVP技术选型与产品蓝图.html">
+
+<title>MVP 技术选型与产品蓝图</title>
+<style>
+:root{--brand:#4F46E5;--brand2:#06B6D4;--warn:#F59E0B;--ok:#10B981;--bad:#EF4444;--ink:#0F172A;--sub:#64748B;--line:#E8ECF3;--bg:#F4F6FB;--card:#fff;--shadow:0 4px 24px rgba(15,23,42,.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:14px}
+.hero{background:linear-gradient(120deg,#1E1B4B,#312E81 55%,#0E7490);color:#fff;padding:38px 40px}
+.hero .k{font-size:12px;color:#A5B4FC;letter-spacing:2px}
+.hero h1{font-size:30px;margin:6px 0}
+.hero p{color:#C7D2FE;max-width:780px;font-size:13.5px}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 30px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:24px 26px;box-shadow:var(--shadow);margin-bottom:22px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-h .no{font-size:12px;font-weight:800;color:#fff;background:var(--brand);border-radius:7px;padding:4px 9px}
+.sec-h h2{font-size:19px}
+.sec-h .d{font-size:12px;color:var(--sub);margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#F8FAFC;font-size:11.5px;color:var(--sub)}
+td b{color:var(--brand)}
+.pill{font-size:10.5px;padding:2px 8px;border-radius:20px;font-weight:700;white-space:nowrap}
+.p-g{background:#E8F8F1;color:var(--ok)} .p-y{background:#FEF3C7;color:#92400E} .p-r{background:#FDECEC;color:var(--bad)}
+.flow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.flow .s{background:#EEF2FF;color:var(--brand);border-radius:9px;padding:10px 13px;font-size:11.5px;font-weight:700;text-align:center}
+.flow .s.hl{background:linear-gradient(135deg,#4F46E5,#06B6D4);color:#fff}
+.flow .a{color:#94A3B8}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.box{border:1px solid var(--line);border-radius:11px;padding:16px 18px}
+.box .ic{font-size:22px}
+.box h4{font-size:14px;margin:8px 0 6px}
+.box p{font-size:12px;color:var(--sub)}
+.box ul{padding-left:16px;font-size:12px;color:#334155;margin-top:6px}
+.box li{margin:3px 0}
+.formula{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;font-size:12.5px;line-height:1.9;margin-top:12px}
+.formula .hl{color:#818CF8}.formula .g{color:#34D399}
+.steps{counter-reset:s}
+.step{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.step:last-child{border-bottom:none}
+.step .n{counter-increment:s;flex:none;width:26px;height:26px;border-radius:8px;background:var(--brand);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center}
+.step .t{font-size:12.5px;color:#334155}
+.step .t b{color:var(--ink)}
+.phase{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.phase:last-child{border-bottom:none}
+.phase .pl{font-weight:800;color:var(--brand);font-size:13px}
+.phase .pr{font-size:12.5px;color:#334155}
+.phase .pr b{color:var(--ink)}
+.warn{background:#FFFBEB;border:1px solid #FDE68A;border-radius:11px;padding:14px 18px;font-size:12.5px;color:#92400E;margin-top:12px}
+.warn b{color:#78350F}
+@media(max-width:760px){.grid3{grid-template-columns:1fr}.phase{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="k">BUILD PLAN · v1.0</div>
+  <h1>MVP 技术选型与产品蓝图</h1>
+  <p>目标：用现成工具最快跑通"粘一条链接 → 出一份报告"的可演示闭环，.validate 价值后再扩展到网页 / 小程序 / APP 三端，做成能被大公司看中、愿意投资的产品。</p>
+</div>
+<div class="wrap">
+
+  <div class="card">
+    <div class="sec-h"><span class="no">01</span><h2>三通道数据管道 · 现成工具选型</h2><span class="d">不重复造轮子</span></div>
+    <table>
+      <tr><th>通道</th><th>用途</th><th>现成工具/方案</th><th>成本</th><th>合规</th></tr>
+      <tr><td><b>A 官方 API</b></td><td>自家账号近30天精准数据</td><td>抖音开放平台 OAuth + video.data / video.list 接口（企业开发者资质）</td><td>免费</td><td><span class="pill p-g">最稳</span></td></tr>
+      <tr><td><b>B 批量采集</b></td><td>全历史作品列表/封面/视频/逐字稿</td><td>社媒虾(MediaClaw)浏览器插件 / 开源抖音下载器，登录态滚动主页分批拉取</td><td>低</td><td><span class="pill p-y">注意</span></td></tr>
+      <tr><td><b>C 第三方 API</b></td><td>竞品对标、历史播放补数</td><td>DataXAPI / FeedMCP（douyin.users.videos.list，按页 $0.002 起）</td><td>按量</td><td><span class="pill p-y">注意</span></td></tr>
+      <tr><td><b>汇聚层</b></td><td>统一作品ID+时间轴对齐+入库</td><td>自建轻量服务（Python + PostgreSQL），以 item_id / sec_uid 为主键去重</td><td>自建</td><td><span class="pill p-g">自有</span></td></tr>
+      <tr><td><b>解析层</b></td><td>抽帧/ASR/OCR/BGM/语义</td><td>ffmpeg 抽帧 + Whisper(ASR) + PaddleOCR + LLM 语义抽取</td><td>低</td><td><span class="pill p-g">自有</span></td></tr>
+      <tr><td><b>场景</b></td><td>自家账号 vs 竞品</td><td>自家：A+B 为主；竞品对标：仅用 C 的公开数据</td><td>—</td><td><span class="pill p-g">规避红线</span></td></tr>
+    </table>
+    <div class="warn"><b>合规红线（必须写进产品底线）：</b>官方数据不得用于对外售卖的数据服务、不碰他人私密数据、竞品仅用公开数据。产品定位始终是"帮用户优化自己的内容"，不是"卖数据"。这条既是法律底线，也是融资时投资人会审查的点——主动规范化反而是加分项。</div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">02</span><h2>最小可演示闭环（MVP）</h2><span class="d">2–3 周能跑起来</span></div>
+    <div class="flow">
+      <span class="s hl">用户粘主页链接</span><span class="a">→</span>
+      <span class="s">批量拉全历史</span><span class="a">→</span>
+      <span class="s">抽帧/ASR/OCR</span><span class="a">→</span>
+      <span class="s">打分+归因</span><span class="a">→</span>
+      <span class="s">生成体检报告</span><span class="a">→</span>
+      <span class="s hl">导出 PDF</span>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div class="t"><b>授权/导入</b>：用户输入自己抖音主页链接 → 系统拉取作品列表与视频文件 → 存作品主表。</div></div>
+      <div class="step"><span class="n">2</span><div class="t"><b>解析</b>：逐条抽关键帧、转语音文字、识别画面文字与BGM → 结构化特征入库。</div></div>
+      <div class="step"><span class="n">3</span><div class="t"><b>分析</b>：跑加权评分卡 v1 → 生成健康分、阶段时间轴、要素进化、断点诊断。</div></div>
+      <div class="step"><span class="n">4</span><div class="t"><b>呈现</b>：套用已做好的高保真报告模板 → 网页在线看 + 导出 PDF。</div></div>
+      <div class="step"><span class="n">5</span><div class="t"><b>验证</b>：拿 3–5 个真实账号跑通，对比人工诊断，校准评分卡权重。</div></div>
+    </div>
+    <div class="formula">MVP 成功标准：<span class="hl">1 条链接 → 3 分钟内 → 1 份可演示的报告</span>，且报告里的诊断能让运营点头说"这说到点子上了"。</div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">03</span><h2>技术栈建议</h2><span class="d">轻量、可招募、可扩展</span></div>
+    <table>
+      <tr><th>层</th><th>选型</th><th>理由</th></tr>
+      <tr><td><b>前端 Web</b></td><td>Vue3 / React + Vite + ECharts</td><td>报告图表多，ECharts 够专业；与现有高保真原型易对接</td></tr>
+      <tr><td><b>小程序</b></td><td>uni-app / Taro（一套代码多端）</td><td>一套代码编译微信/抖音小程序，省人力</td></tr>
+      <tr><td><b>APP</b></td><td>uni-app 打包 / Flutter</td><td>二期做，先用跨端方案验证，用户量起来再原生增强</td></tr>
+      <tr><td><b>后端</b></td><td>Python FastAPI + PostgreSQL + Redis</td><td>AI 生态好，任务队列用 Celery 跑解析</td></tr>
+      <tr><td><b>AI 能力</b></td><td>Whisper / PaddleOCR / ffmpeg + LLM API</td><td>成熟开源+云服务组合，成本可控</td></tr>
+      <tr><td><b>部署</b></td><td>云服务器 + 对象存储（视频/封面）</td><td>视频文件大，走对象存储 + CDN</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">04</span><h2>三端产品矩阵与推广路径</h2><span class="d">从工具到平台</span></div>
+    <div class="grid3">
+      <div class="box"><div class="ic">🌐</div><h4>网页版（一期·主阵地）</h4><p>专业报告、深度分析、批量管理</p><ul><li>获客：内容营销+SEO</li><li>转化：免费体检报告引流</li><li>沉淀：企业/代运营工作台</li></ul></div>
+      <div class="box"><div class="ic">📱</div><h4>小程序（二期·裂变）</h4><p>随时看报告、一键分享给老板/客户</p><ul><li>微信/抖音双端</li><li>报告分享裂变拉新</li><li>轻量日常监测</li></ul></div>
+      <div class="box"><div class="ic">📲</div><h4>APP（三期·留存）</h4><p>推送提醒、深度工作台、多账号管理</p><ul><li>粉丝增长后的形态</li><li>代运营/机构批量管理</li><li>订阅制付费</li></ul></div>
+    </div>
+    <div class="formula">推广飞轮：<span class="hl">免费体检报告</span>（引流）→ <span class="g">深度诊断付费</span>（转化）→ <span class="hl">分享裂变</span>（拉新）→ <span class="g">数据越用越准</span>（留存+壁垒）→ 机构版/企业版（规模化营收）</div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">05</span><h2>融资叙事要点</h2><span class="d">大公司为什么投</span></div>
+    <div class="phase"><div class="pl">赛道</div><div class="pr"><b>新媒体内容智能诊断</b>——抖音生态 10 亿 DAU、千万级商家/达人，"降本增效"是刚需，且尚无垄断性工具。</div></div>
+    <div class="phase"><div class="pl">壁垒</div><div class="pr"><b>越用越准的私有数据飞轮</b>——每个账号的历史诊断+建议验证数据沉淀成独有资产，后来者无法复制；合规先发更是护城河。</div></div>
+    <div class="phase"><div class="pl">模式</div><div class="pr"><b>SaaS 订阅 + 机构版</b>——个人/达人订阅，代运营/MCN 按账号数付费，企业版定制；收入可预测、可规模化。</div></div>
+    <div class="phase"><div class="pl">团队</div><div class="pr"><b>懂内容 + 懂产品</b>——操盘手视角定义诊断逻辑（这是纯技术团队做不出的），配上工程化落地能力。</div></div>
+    <div class="phase" style="display:none"></div>
+    <div class="phase"><div class="pl">里程碑</div><div class="pr"><b>MVP验证 → 1000 付费用户 → 机构客户 → 三端上线</b>，每个阶段都有清晰数据指标，降低投资不确定性。</div></div>
+    <div class="warn"><b>给投资人的一句话：</b>我们不是又一个数据看板，而是把"爆款方法论"变成可量化、可执行的 AI 系统——让每个创作者都用上"私人操盘手"，并且用得越久越准。</div>
+  </div>
+
+  <div style="text-align:center;color:#94A3B8;font-size:11px;margin-top:30px">抖测测 · MVP 技术选型与产品蓝图 v1.0 · 三份方案配套：体检原型 + 爆款分模型 + 本蓝图</div>
+</div>
+</body>
+</html>

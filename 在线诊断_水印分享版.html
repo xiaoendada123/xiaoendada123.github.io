@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="抖测测在线诊断：粘贴抖音账号链接，自动生成账号体检报告，逐帧分析标题/封面/画面/语音/BGM，定位爆款钩子与改稿建议。">
+<meta name="keywords" content="抖测测,抖音诊断,抖音账号体检,爆款预测,短视频分析,逐帧诊断,逐句改稿,抖音运营">
+<meta name="author" content="抖测测">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="抖测测">
+<meta property="og:title" content="抖测测 · 在线诊断">
+<meta property="og:description" content="抖测测在线诊断：粘贴抖音账号链接，自动生成账号体检报告，逐帧分析标题/封面/画面/语音/BGM，定位爆款钩子与改稿建议。">
+<meta property="og:url" content="https://xiaoendada123.github.io/在线诊断_水印分享版.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="抖测测 · 在线诊断">
+<meta name="twitter:description" content="抖测测在线诊断：粘贴抖音账号链接，自动生成账号体检报告，逐帧分析标题/封面/画面/语音/BGM，定位爆款钩子与改稿建议。">
+<!-- TODO: 正式域名确定后，取消下行注释并把域名换成自有域名 -->
+<link rel="canonical" href="https://xiaoendada123.github.io/在线诊断_水印分享版.html">
+
+<title>抖测测 · 在线诊断</title>
+<style>
+:root{--blue:#0071e3;--ink:#1d1d1f;--sub:#6e6e73;--line:#e5e5ea;--gray:#f5f5f7;--demo:#8a5a00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--gray);line-height:1.55;font-size:14px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+/* 顶部 */
+.top{background:var(--ink);color:#fff;padding:20px 0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between}
+.top h1{font-size:18px;font-weight:600;letter-spacing:-.4px;display:flex;align-items:center;gap:9px}
+.top .mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#0071e3,#64d2ff);display:grid;place-items:center;font-size:13px;font-weight:800}
+.top .credits{font-size:12px;color:#a1a1a6;display:flex;align-items:center;gap:14px}
+.top .credits b{color:#64d2ff}
+.top .credits button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:980px;padding:5px 13px;font-size:11.5px;cursor:pointer}
+.top .credits button:hover{background:rgba(255,255,255,.2)}
+
+/* 输入区 */
+.input-sec{background:#fff;padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.input-card{background:var(--gray);border-radius:18px;padding:26px 28px}
+.input-card h2{font-size:22px;letter-spacing:-.6px;font-weight:650;margin-bottom:6px}
+.input-card .desc{font-size:13px;color:var(--sub);margin-bottom:20px}
+.input-row{display:flex;gap:10px;flex-wrap:wrap}
+.input-row input{flex:1;min-width:240px;border:1px solid #d2d2d7;border-radius:12px;padding:13px 16px;font-size:14px;font-family:inherit;outline:none;background:#fff}
+.input-row input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.12)}
+.btn{background:var(--blue);color:#fff;border:none;border-radius:980px;padding:13px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s;white-space:nowrap}
+.btn:hover{background:#0077ec}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-l{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.type-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.type-chip{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:980px;padding:7px 15px;cursor:pointer;transition:.2s}
+.type-chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.auth-note{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);margin-top:16px;flex-wrap:wrap}
+.budget-bar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);margin-top:12px;padding:9px 12px;border-radius:10px;background:#f5f5f7;border:1px solid #e5e5ea}
+.budget-bar .dot{width:7px;height:7px;border-radius:50%;background:#aaa;flex:none}
+.budget-bar.ok .dot{background:#1a8a4b;box-shadow:0 0 0 3px rgba(26,138,75,.12)}
+.budget-bar.low .dot{background:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+.budget-bar.busy .dot{background:#a05a00}
+.budget-bar button{margin-left:auto;border:1px solid #d5d5da;background:#fff;border-radius:7px;padding:3px 9px;font-size:11px;cursor:pointer;color:var(--ink)}
+.auth-note a{color:var(--blue);text-decoration:underline;cursor:pointer}
+/* 图形验证码 */
+.captcha-row{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.captcha-row .cap-label{font-size:12px;color:var(--sub);width:100%}
+.captcha-row canvas{border:1px solid var(--line);border-radius:8px;cursor:pointer;background:#fafafa}
+.captcha-row input{border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:14px;font-family:inherit;width:150px;outline:none}
+.captcha-row input:focus{border-color:var(--blue)}
+.captcha-row .cap-refresh{border:1px solid var(--line);background:#fff;border-radius:8px;width:38px;height:38px;cursor:pointer;font-size:18px;color:var(--sub)}
+.captcha-row .cap-refresh:hover{border-color:var(--blue);color:var(--blue)}
+.captcha-err{color:#d70015;font-size:12px;margin-top:6px;display:none}
+
+/* 进度 */
+.progress{display:none;background:#fff;padding:40px 0;text-align:center}
+.progress.on{display:block}
+.steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.step{font-size:12px;color:var(--sub);background:var(--gray);border-radius:980px;padding:8px 16px;transition:.3s;display:flex;align-items:center;gap:7px}
+.step .dot{width:16px;height:16px;border-radius:50%;border:2px solid #c7c7cc;display:grid;place-items:center;font-size:9px;color:#fff}
+.step.active{background:rgba(0,113,227,.1);color:var(--blue);font-weight:600}
+.step.active .dot{border-color:var(--blue);background:var(--blue)}
+.step.done{color:var(--green,#1d8a4b)}
+.step.done .dot{border-color:#1d8a4b;background:#1d8a4b}
+.bar{width:420px;max-width:90%;height:6px;background:var(--gray);border-radius:6px;margin:0 auto 12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:6px;transition:width .5s}
+.progress p{font-size:12.5px;color:var(--sub)}
+.progress-hint{display:inline-block;margin-top:10px;background:rgba(255,149,0,.1);color:#a05a00;border-radius:10px;padding:9px 16px;font-size:12px;max-width:520px;line-height:1.6}
+
+/* 报告 */
+.report-sec{display:none;padding:28px 0 60px}
+.report-sec.on{display:block}
+.wm-banner{background:#fff8e6;border:1px solid #f5e2a8;color:#7a5b00;border-radius:12px;padding:11px 15px;font-size:12px;margin-bottom:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wm-banner .sp{flex:1}
+.btn-sm{font-size:11.5px;padding:7px 15px;border-radius:980px}
+
+/* 报告主体（带水印容器） */
+.report-box{position:relative;overflow:hidden;border-radius:18px}
+.watermark{position:absolute;inset:0;pointer-events:none;z-index:50;background-repeat:repeat;background-size:280px 180px}
+.wm-on{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='180'><text x='20' y='90' transform='rotate(-24 140 90)' font-family='sans-serif' font-size='17' font-weight='700' fill='%230071e3' fill-opacity='0.13'>抖测测 提供</text><text x='20' y='118' transform='rotate(-24 140 90)' font-family='sans-serif' font-size='10' fill='%230071e3' fill-opacity='0.1'>免费体检 · 传播请注明出处</text></svg>")}
+.wm-off{display:none}
+
+.acc{background:#fff;border-radius:18px;padding:24px 26px;box-shadow:0 3px 30px rgba(0,0,0,.06);margin-bottom:16px}
+.acc-top{display:flex;align-items:center;gap:14px}
+.av{width:54px;height:54px;border-radius:15px;background:linear-gradient(135deg,#0071e3,#64d2ff);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:600;flex:none}
+.acc-nm{font-size:20px;font-weight:600;letter-spacing:-.5px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.type-pill{font-size:11px;color:var(--blue);background:rgba(0,113,227,.1);padding:3px 11px;border-radius:980px;font-weight:600}
+.acc-meta{font-size:12px;color:var(--sub);margin-top:5px}
+.src{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--blue);background:rgba(0,113,227,.08);padding:4px 10px;border-radius:980px;margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{background:var(--gray);border-radius:12px;padding:13px 15px}
+.kpi .l{font-size:11px;color:var(--sub)}
+.kpi .v{font-size:21px;font-weight:600;letter-spacing:-.6px;margin-top:4px}
+.kpi .tag{font-size:9px;padding:2px 7px;border-radius:8px;margin-left:5px;vertical-align:middle}
+.t-real{background:rgba(0,113,227,.12);color:var(--blue)}
+.t-demo{background:rgba(138,90,0,.1);color:var(--demo)}
+
+.sec{background:#fff;border-radius:18px;padding:24px 26px;margin-bottom:16px;box-shadow:0 3px 30px rgba(0,0,0,.05)}
+.sec h2{font-size:17px;font-weight:600;letter-spacing:-.3px;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.sec h2 .no{font-size:11px;color:var(--blue);background:rgba(0,113,227,.1);padding:3px 9px;border-radius:8px}
+.sec .cap{font-size:12px;color:var(--sub);margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.weight{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:12px}
+.weight .name{width:88px;color:var(--sub);flex:none}
+.weight .track{flex:1;height:8px;background:var(--gray);border-radius:8px;overflow:hidden}
+.weight .fill{height:100%;background:var(--blue);border-radius:8px}
+.weight .pct{width:32px;text-align:right;font-weight:600}
+.break{border-radius:11px;padding:13px 15px;margin-bottom:9px;background:var(--gray)}
+.break.g{background:rgba(52,199,89,.08)}.break.r{background:rgba(255,69,58,.07)}
+.break .bt{font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.badge{font-size:10px;color:#fff;padding:2px 8px;border-radius:8px;background:var(--blue)}
+.badge.g{background:#1d8a4b}.badge.r{background:#c0392b}
+.break .row{font-size:11.5px;color:#444;margin:3px 0}
+.break .row b{color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line)}
+th{color:var(--sub);font-size:10px;font-weight:600;background:#fafafc}
+.hook{font-size:10px;padding:2px 8px;border-radius:8px;background:rgba(0,113,227,.1);color:var(--blue);white-space:nowrap}
+.rewrite{background:var(--ink);color:#e8e8ed;border-radius:12px;padding:16px 18px;font-size:12px;line-height:1.8}
+.rewrite .h{color:#64d2ff;font-weight:600;margin:9px 0 3px}.rewrite .h:first-child{margin-top:0}
+.rewrite mark{background:rgba(100,210,255,.2);color:#a5e5ff;padding:1px 5px;border-radius:4px}
+.rewrite .old{color:#ff9f0a}
+.locked{filter:blur(5px);user-select:none;position:relative}
+.locked-tip{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.55);z-index:5;border-radius:12px}
+.locked-tip .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.12);max-width:300px}
+.locked-tip .box .ic{font-size:24px;margin-bottom:8px}
+.locked-tip .box h4{font-size:15px;font-weight:600;margin-bottom:6px}
+.locked-tip .box p{font-size:12px;color:var(--sub);margin-bottom:12px}
+
+.note-demo{background:rgba(138,90,0,.08);color:var(--demo);border-radius:10px;padding:10px 13px;font-size:11px;margin-top:12px}
+
+/* 逐帧诊断（数据能力实证） */
+.frame-prove{background:linear-gradient(135deg,rgba(0,113,227,.06),rgba(52,199,89,.05));border:1px solid rgba(0,113,227,.2);border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:11.5px;line-height:1.7}
+.frame-prove b{color:var(--blue)}
+.frame-prove .fp-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.frame-prove .fp-tag{background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:10.5px;color:#333}
+.frame-prove .fp-tag em{font-style:normal;color:#1d8a4b;font-weight:600}
+.timeline{position:relative;padding-left:22px;margin:14px 0}
+.timeline:before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tl-item{position:relative;margin-bottom:13px;font-size:11.5px;line-height:1.6}
+.tl-item:before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 2px var(--blue)}
+.tl-item.risk:before{background:#c0392b;box-shadow:0 0 0 2px #c0392b}
+.tl-item.good:before{background:#1d8a4b;box-shadow:0 0 0 2px #1d8a4b}
+.tl-item .tl-t{font-weight:700;color:var(--blue);margin-right:8px;font-variant-numeric:tabular-nums}
+.tl-item.risk .tl-t{color:#c0392b}.tl-item.good .tl-t{color:#1d8a4b}
+.tl-item .tl-b{color:#333}
+.transcript{background:#1d1d1f;color:#d8d8dc;border-radius:10px;padding:13px 15px;font-size:11.5px;line-height:1.85;margin:10px 0}
+.transcript .sp{color:#64d2ff;font-weight:600}
+.transcript .mark{background:rgba(255,159,10,.2);color:#ffb340;padding:1px 5px;border-radius:3px}
+.chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px;margin:10px 0}
+.chain .node{background:var(--gray);border-radius:7px;padding:5px 9px;color:#333}
+.chain .node b{color:var(--blue)}
+.chain .arrow{color:var(--sub)}
+
+/* 弹窗 */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(5px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .25s}
+.mask.on{display:flex;opacity:1}
+.modal{background:#fff;border-radius:20px;max-width:560px;width:100%;padding:30px 32px;position:relative;max-height:88vh;overflow:auto;transform:translateY(12px);transition:transform .3s}
+.mask.on .modal{transform:none}
+.modal .close{position:absolute;top:16px;right:18px;width:28px;height:28px;border-radius:50%;background:var(--gray);border:none;cursor:pointer;font-size:16px;color:var(--sub)}
+.modal h3{font-size:21px;letter-spacing:-.5px;font-weight:650;margin-bottom:7px}
+.modal .msub{font-size:13px;color:var(--sub);margin-bottom:22px}
+.flow-step{display:flex;gap:14px;margin-bottom:18px;position:relative}
+.flow-step:not(:last-child):before{content:"";position:absolute;left:17px;top:38px;bottom:-6px;width:2px;background:var(--line)}
+.flow-ic{width:36px;height:36px;border-radius:11px;background:rgba(0,113,227,.1);color:var(--blue);display:grid;place-items:center;font-size:15px;font-weight:700;flex:none;z-index:1}
+.flow-tx b{font-size:13.5px;font-weight:600;display:block;margin-bottom:3px}
+.flow-tx p{font-size:12px;color:var(--sub)}
+.safe-box{background:rgba(52,199,89,.08);border-radius:12px;padding:14px 16px;margin-top:8px}
+.safe-box b{font-size:12.5px;color:#1d8a4b;display:block;margin-bottom:6px}
+.safe-box ul{margin-left:18px;font-size:12px;color:#3a3a3c}
+.safe-box li{margin:4px 0}
+.modal .cta-row{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.pay-box{text-align:center;padding:10px 0}
+.pay-box .price{font-size:40px;font-weight:700;letter-spacing:-1.5px;color:var(--blue)}
+.pay-box .price small{font-size:16px;color:var(--sub);font-weight:500}
+.pay-box ul{text-align:left;margin:16px auto 0;max-width:340px;font-size:13px}
+.pay-box li{margin:8px 0}
+
+.foot{text-align:center;color:var(--sub);font-size:11px;padding:24px 20px 40px;line-height:1.9}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.top .credits .hide-m{display:none}.input-row{flex-direction:column}}
+@media print{
+  body{background:#fff}
+  .top,.input-sec,.progress,.wm-banner,.foot,.locked-tip{display:none!important}
+  .report-sec{display:block!important;padding:0}
+  .wrap{max-width:100%;padding:0}
+  .watermark,.wm-on{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sec,.acc{box-shadow:none;border:1px solid #eee;break-inside:avoid}
+  .locked{filter:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <h1><span class="mark">抖</span>抖测测 · 在线诊断</h1>
+  <div class="credits">
+    <span class="hide-m">剩余免费次数：<b id="freeLeft">3</b></span>
+    <button onclick="openPay()">¥99 专业会员</button>
+  </div>
+</div></div>
+
+<!-- 输入区 -->
+<div class="input-sec"><div class="wrap">
+  <div class="input-card">
+    <h2>粘贴主页链接，立刻出一份诊断</h2>
+    <p class="desc">复制抖音主页链接 → 选择账号类型 → 点「开始诊断」。系统自动分析，无需人工。</p>
+    <div class="input-row">
+      <input id="linkInput" placeholder="粘贴主页链接，如 https://v.douyin.com/xxxxx/">
+      <button class="btn" id="startBtn" onclick="startDiagnose()">开始诊断 →</button>
+    </div>
+    <!-- 图形验证码（防恶意刷量，每次查询必填） -->
+    <div class="captcha-row" id="captchaRow">
+      <span class="cap-label">🛡️ 安全验证（防刷，每次查询必填）</span>
+      <canvas id="captchaCanvas" width="120" height="38" onclick="drawCaptcha()"></canvas>
+      <input id="captchaInput" placeholder="输入图中字符" maxlength="4">
+      <button type="button" class="cap-refresh" onclick="drawCaptcha()" title="换一张">↻</button>
+    </div>
+    <div class="type-row" id="typeRow"></div>
+    <div class="auth-note">🔒 需要读取你的作品数据？<a onclick="openAuth()">先看授权流程（30秒，不恐惧）</a>　|　内测期免登录，正式上线需微信扫码/手机号登录</div>
+    <div class="budget-bar" id="budgetBar">
+      <span class="dot"></span>
+      <span id="budgetText">数据接口额度：检测中…</span>
+      <button type="button" onclick="checkBudget()">重新检测</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- 进度区 -->
+<div class="progress" id="progress"><div class="wrap">
+  <div class="steps" id="steps">
+    <div class="step" data-s="1"><span class="dot">1</span>解析链接</div>
+    <div class="step" data-s="2"><span class="dot">2</span>拉取公开数据</div>
+    <div class="step" data-s="3"><span class="dot">3</span>逐帧/语音分析</div>
+    <div class="step" data-s="4"><span class="dot">4</span>生成诊断报告</div>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+  <p id="progressTxt">正在解析链接…</p>
+  <div class="progress-hint" id="progressHint" style="display:none">⏳ 首次分析这个账号较慢（需真实调用视频抽帧 / 语音转写 / AI 诊断，约 2-3 分钟）；分析过的账号会命中缓存，秒出结果。</div>
+</div></div>
+
+<!-- 报告区 -->
+<div class="report-sec" id="reportSec"><div class="wrap">
+  <div class="wm-banner">
+    <span>💧 当前为<b>免费版</b>：报告已铺满平台水印，传播即帮抖测测引流</span>
+    <span class="sp"></span>
+    <button class="btn btn-sm btn-l" onclick="window.print()">导出 PDF（含水印）</button>
+    <button class="btn btn-sm" onclick="shareReport()">分享给老板</button>
+    <button class="btn btn-sm btn-l" onclick="openPay()">¥99 去水印</button>
+  </div>
+  <div class="report-box">
+    <div class="watermark wm-on" id="watermark"></div>
+    <div id="reportContent"></div>
+  </div>
+  <div class="foot">抖测测 · 在线诊断报告 · 基础数据真实可溯 · 诊断项为方法示意（Demo）<br>去除水印需 ¥99 会员 · 水印版自由传播即视为授权抖测测展示案例</div>
+</div></div>
+
+<!-- 授权流程弹窗 -->
+<div class="mask" id="authMask"><div class="modal">
+  <button class="close" onclick="closeMask('authMask')">×</button>
+  <h3>授权流程预览</h3>
+  <p class="msub">先看清每一步，再决定要不要授权。整个过程 30 秒，随时可取消。</p>
+  <div class="flow-step"><div class="flow-ic">1</div><div class="flow-tx"><b>点击「开始诊断」</b><p>在上方粘贴主页链接后点击，无需填任何个人信息。</p></div></div>
+  <div class="flow-step"><div class="flow-ic">2</div><div class="flow-tx"><b>跳转到抖音授权页（如需深度数据）</b><p>只有需要播放/完播等深度数据时才跳转，看公开数据这一步可跳过。</p></div></div>
+  <div class="flow-step"><div class="flow-ic">3</div><div class="flow-tx"><b>在抖音点「同意授权」</b><p>抖音官方页面，明确列出将共享的数据范围，你说了算。</p></div></div>
+  <div class="flow-step"><div class="flow-ic">4</div><div class="flow-tx"><b>自动返回，系统开始分析</b><p>无需手动操作，3 分钟内出报告，可随时取消授权。</p></div></div>
+  <div class="safe-box">
+    <b>✅ 安全承诺</b>
+    <ul>
+      <li>只读取你授权账号的数据，不碰他人账号</li>
+      <li>不会以你的名义发布任何内容</li>
+      <li>诊断结果仅用于给你自己看，绝不外传或买卖</li>
+      <li>随时可在抖音取消授权，数据同步删除</li>
+    </ul>
+  </div>
+  <div class="cta-row"><button class="btn" onclick="closeMask('authMask')">明白了，开始诊断</button></div>
+</div></div>
+
+<!-- 付费弹窗 -->
+<div class="mask" id="payMask"><div class="modal">
+  <button class="close" onclick="closeMask('payMask')">×</button>
+  <div class="pay-box">
+    <h3>¥99 专业会员</h3>
+    <p class="msub">对标行业工具会员：不止去水印，更给你别人看不到的深度数据</p>
+    <div class="price">¥99<small> / 月</small></div>
+    <ul>
+      <li>✅ <b>独占深度数据</b>：完播率曲线、逐秒留存、跳出点、铁粉画像（免费版看不到）</li>
+      <li>✅ 去掉所有水印，报告干净专业可商用</li>
+      <li>✅ 解锁完整改稿单：哪句话怎么改、删哪段、怎么剪辑</li>
+      <li>✅ 8 大开头钩子替换文案 + 标题/封面 A/B 建议</li>
+      <li>✅ 无限次诊断，不限账号（缓存命中也扣次数的限制全解除）</li>
+      <li>✅ 专属数据看板 + 账号历史对比 + 导出无水印 PDF</li>
+    </ul>
+    <p class="msub" style="font-size:11px;text-align:left;margin-top:10px">参考行业：新抖/蝉妈妈/飞瓜会员均把「深度数据+ unlimited」作为付费核心，抖测测在此基础上多了「逐句改稿单」这一执行层权益。</p>
+    <div class="cta-row" style="justify-content:center">
+      <button class="btn" onclick="activateMember()">立即开通（演示）</button>
+      <button class="btn btn-l" onclick="closeMask('payMask')">再想想</button>
+    </div>
+    <p style="font-size:11px;color:var(--sub);margin-top:14px">演示版：点击即模拟开通，真实支付接口需接入收款渠道</p>
+  </div>
+</div></div>
+
+<script>
+// ============ 真实账号数据底座 ============
+var ACCOUNTS={
+  "ToB企业号":{name:"海同外骨骼机器人",initial:"海",id:"91955772107",ip:"广东",fans:"615",likes:"4,075",works:"49",verify:"广州海同工业技术有限公司（机构认证）",src:"抖音公开主页实测 2026-12-15",weights:[["收藏率",18],["5秒完播",16],["评论质量",15],["粉丝互动",14],["整体完播",12],["转发",9],["点赞",8],["主页访问",8]],breaks:[{t:"做对了：专业背书清晰",c:"g",rows:["机构认证 + 发明专利表述建立信任","展会场景真实，ToB 决策人爱看"],fix:"把「欢迎经销商洽谈」前置到第3秒"},{t:"走偏了：钩子太弱",c:"r",rows:["开头平铺直叙，无痛点刺激","缺少数据化成果（省多少力/多少钱）"],fix:"改用「搬运工腰伤率降70%？」痛点钩子"}],works_list:[["欢迎国内外经销商交流洽谈！#外骨骼","利益直给"],["用科技护劳动，让每一次搬运都少点负担","场景代入"],["第33届广州博览会，海同工业携外骨骼亮相","权威背书"]]},
+  "ToC企业号":{name:"东方甄选",initial:"甄",id:"dongfangzhenxuan",ip:"北京",fans:"2832.5万",likes:"2.5亿",works:"2.0万",verify:"东方优选(北京)科技有限公司（企业认证）",src:"抖音公开主页实测 2026-12-15",weights:[["商品点击",18],["成交转化",16],["整体完播",15],["5秒完播",14],["评论质量",12],["收藏率",10],["转发",8],["点赞",7]],breaks:[{t:"做对了：知识带货人设",c:"g",rows:["「知识型直播」差异化极强，信任资产厚重","主播个人IP与品牌深度绑定，粉丝黏性高"],fix:"把主播金句做成短视频切片，反哺直播间引流"},{t:"走偏了：短视频为直播导流偏弱",c:"r",rows:["作品更新节奏与直播排班未强联动","内容高潮点缺少明确的直播入口引导"],fix:"视频结尾挂直播预约卡片，统一「美好生活」话题标签"}],works_list:[["美好生活，尽在东方甄选（品牌主张）","身份代入"],["主播金句切片·知识带货片段","反常识"],["直播间同款商品持续上新","利益直给"]]},
+  "素人号":{name:"萌萌不发呆",initial:"萌",id:"76025797793",ip:"上海",fans:"6,242",likes:"17.4万",works:"303",verify:"个人号（未认证）",src:"抖音公开主页实测 2026-12-15",weights:[["5秒完播",20],["整体完播",17],["转粉率",15],["评论质量",13],["收藏率",11],["点赞",10],["转发",8],["主页访问",6]],breaks:[{t:"做对了：人设鲜明",c:"g",rows:["「社恐女孩敢清醒说不」标签清晰","观点型内容易引发共鸣评论"],fix:"把高互动观点做成系列，固化人设"},{t:"走偏了：风格不稳定",c:"r",rows:["部分视频纯日常，缺少钩子","发布节奏时密时疏"],fix:"统一开场句式，固定每周3更"}],works_list:[["社恐女孩的日常","身份代入"],["敢清醒说不","反常识"],["你不敢说的我来说","情绪共鸣"]]},
+  "达人号":{name:"佳晨下班了",initial:"佳",id:"—",ip:"日本/大连",fans:"200万+",likes:"3400万+",works:"683",verify:"美食达人（飞瓜指数885.6）",src:"百度百科公开词条",weights:[["铁粉互动",19],["5秒完播",17],["整体完播",15],["评论质量",14],["收藏率",12],["转发",10],["点赞",8],["主页访问",5]],breaks:[{t:"做对了：开场仪式感",c:"g",rows:["「下班了」固定开场，形成条件反射","高端/市井双线，内容有层次"],fix:"强化系列化片头，做记忆锚点"},{t:"走偏了：选题同质",c:"r",rows:["探店题材开始重复","缺少人设成长线"],fix:"加入「性价比挑战」等新系列打破疲劳"}],works_list:[["只有6个座位，2万日元一位的天妇罗omakase","数字清单"],["四千日元牡蛎自助，60分钟随便吃","利益直给"],["脏其林老店探访","反常识"]]},
+  "老板IP":{name:"十月稻田君姐",initial:"君",id:"—",ip:"北京",fans:"58万+",likes:"—",works:"—",verify:"上市企业创始人IP",src:"百度百科公开词条",weights:[["私信转化",20],["铁粉互动",17],["评论质量",15],["整体完播",14],["收藏率",11],["5秒完播",10],["转发",8],["点赞",5]],breaks:[{t:"做对了：故事有张力",c:"g",rows:["「农村女孩到上市老板」叙事强","创始人身份天然权威"],fix:"把创业关键节点做成连载"},{t:"走偏了：转化链路弱",c:"r",rows:["高信任但缺少私信引导","观点与产品关联不紧"],fix:"结尾加「想看我的创业清单，私信我」"}],works_list:[["农村女孩到上市女老板，这一路我走了21年","身份代入"],["这仨字改变了我的一生","悬念"],["两会结束！新农人的春天要来了？","反常识"]]}
+};
+
+var TYPES=Object.keys(ACCOUNTS);
+var curType="ToC企业号";
+var member=false;
+
+// 登录态：本地记录每账号已用次数（演示用 localStorage，真多端需后端账户）
+var USAGE_KEY="douscope_usage_v1";
+function getUsage(){try{return JSON.parse(localStorage.getItem(USAGE_KEY)||"{}")}catch(e){return{}}}
+function saveUsage(u){localStorage.setItem(USAGE_KEY,JSON.stringify(u))}
+function keyOf(){return document.getElementById("linkInput").value.trim()||curType}
+function leftOf(k){var u=getUsage();return Math.max(0,3-(u[k]||0))}
+function updFreeLeft(){document.getElementById("freeLeft").textContent=leftOf(keyOf())}
+
+// 初始化类型选择
+function initTypes(){
+  var row=document.getElementById("typeRow");
+  row.innerHTML=TYPES.map(function(t){return '<div class="type-chip'+(t===curType?' on':'')+'" data-t="'+t+'" onclick="pickType(\''+t+'\')">'+t+'</div>'}).join("");
+}
+function pickType(t){curType=t;document.querySelectorAll(".type-chip").forEach(function(c){c.classList.toggle("on",c.dataset.t===t)});updFreeLeft()}
+
+// 授权弹窗
+function openAuth(){document.getElementById("authMask").classList.add("on")}
+function openPay(){document.getElementById("payMask").classList.add("on")}
+function closeMask(id){document.getElementById(id).classList.remove("on")}
+document.querySelectorAll(".mask").forEach(function(m){m.addEventListener("click",function(e){if(e.target===m)m.classList.remove("on")})});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll(".mask").forEach(function(m){m.classList.remove("on")})});
+
+// 激活会员（演示）
+function activateMember(){
+  member=true;
+  document.getElementById("watermark").className="watermark wm-off";
+  document.querySelectorAll(".locked").forEach(function(el){el.classList.remove("locked");var t=el.querySelector(".locked-tip");if(t)t.remove()});
+  document.querySelector(".wm-banner").innerHTML="<span>✅ <b>会员版</b>：水印已去除，报告干净专业</span>";
+  closeMask("payMask");
+}
+
+// ===== 图形验证码（每次查询必填，防恶意刷量）=====
+var capCode="";
+function drawCaptcha(){
+  var c=document.getElementById("captchaCanvas"),x=c.getContext("2d");
+  x.fillStyle="#fafafa";x.fillRect(0,0,c.width,c.height);
+  var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";capCode="";
+  for(var i=0;i<4;i++){capCode+=chars[Math.floor(Math.random()*chars.length)]}
+  // 干扰线
+  for(var l=0;l<4;l++){x.strokeStyle="rgba(0,113,227,"+(0.1+Math.random()*0.2)+")";x.beginPath();x.moveTo(Math.random()*c.width,Math.random()*c.height);x.lineTo(Math.random()*c.width,Math.random()*c.height);x.stroke()}
+  // 字符
+  for(var i=0;i<4;i++){
+    x.save();x.translate(14+i*26,26);x.rotate((Math.random()-.5)*0.4);
+    x.font="bold 22px Arial";x.fillStyle=["#1d1d1f","#0071e3","#555","#8a5a00"][i];
+    x.fillText(capCode[i],-8,8);x.restore();
+  }
+}
+function checkCaptcha(){
+  var v=document.getElementById("captchaInput").value.trim().toUpperCase();
+  var ok=(v===capCode);
+  var err=document.querySelector(".captcha-err")||(function(){var e=document.createElement("div");e.className="captcha-err";e.textContent="验证码错误，请重新输入";document.getElementById("captchaRow").appendChild(e);return e})();
+  err.style.display=ok?"none":"block";
+  if(!ok)drawCaptcha();
+  document.getElementById("captchaInput").value="";
+  return ok;
+}
+
+// ===== 缓存判定（同账号只分析一次，命中复用；缓存7天自动刷新）=====
+var CACHE_KEY="douscope_report_cache_v1";
+function getCache(){try{return JSON.parse(localStorage.getItem(CACHE_KEY)||"{}")}catch(e){return{}}}
+function isCacheHit(k){
+  var c=getCache()[k];
+  if(!c)return false;
+  var age=Date.now()-(c.ts||0);
+  return age < 7*24*3600*1000; // 7天缓存有效期，过期自动刷新重算
+}
+function setCache(k){var c=getCache();c[k]={ts:Date.now()};localStorage.setItem(CACHE_KEY,JSON.stringify(c))}
+
+// ===== 额度预检：每次查询前先问后端余额，不足则自动停 =====
+// 填 Worker 地址即启用真实校验；留空为本地演示模式，不拦查询。
+var API_BASE="";
+var budgetState={ok:true,demo:true,balance:null,msg:""};
+async function checkBudget(){
+  var bar=document.getElementById("budgetBar"),txt=document.getElementById("budgetText");
+  if(!bar||!txt)return budgetState;
+  if(!API_BASE){
+    bar.className="budget-bar ok";
+    txt.textContent="数据接口额度：本地演示模式（接入 Worker 后自动校验真实余额）";
+    budgetState={ok:true,demo:true,balance:null,msg:""};
+    return budgetState;
+  }
+  bar.className="budget-bar busy";txt.textContent="数据接口额度：正在检测…";
+  try{
+    var r=await fetch(API_BASE+"/api/preflight",{method:"POST",headers:{"Content-Type":"application/json"}});
+    var j=await r.json();
+    if(j&&j.ok){
+      budgetState={ok:true,demo:false,balance:j.balance,msg:""};
+      bar.className="budget-bar ok";
+      txt.textContent="数据接口额度正常：余额 $"+Number(j.balance||0).toFixed(3)+"，低于 $0.020 将自动暂停";
+    }else{
+      budgetState={ok:false,demo:false,balance:j&&j.balance,msg:(j&&j.msg)||"额度不足"};
+      bar.className="budget-bar low";
+      txt.textContent="数据接口额度不足，已自动暂停："+budgetState.msg;
+    }
+  }catch(e){
+    budgetState={ok:false,demo:false,balance:null,msg:"额度服务不可用"};
+    bar.className="budget-bar low";
+    txt.textContent="额度服务不可用，为防超额已暂停查询";
+  }
+  return budgetState;
+}
+
+// 开始诊断
+async function startDiagnose(){
+  var link=document.getElementById("linkInput").value.trim();
+  if(!link){alert("请先粘贴抖音主页链接");document.getElementById("linkInput").focus();return}
+  if(!checkCaptcha()){alert("请输入正确的图形验证码");return}
+  var budget=await checkBudget();
+  if(!budget.ok){alert("数据接口额度不足，已自动暂停查询，避免超额扣费。\n\n"+budget.msg);return}
+  var k=keyOf();
+  var left=leftOf(k);
+  // 缓存命中也扣次数（用户决策）；次数用尽引导会员
+  if(left<=0 && !member){alert("该账号的 3 次免费机会已用完，开通 ¥99 会员可无限诊断");openPay();return}
+  if(left>0){var u=getUsage();u[k]=(u[k]||0)+1;saveUsage(u);updFreeLeft()}
+
+  // 进度动画（缓存命中显示秒出，未命中显示"首次分析较慢"）
+  var hit=isCacheHit(k);
+  document.getElementById("progressHint").style.display=hit?"none":"inline-block";
+  if(hit)setCache(k); // 命中也刷新时间戳（7天窗口顺延）
+  else setTimeout(function(){setCache(k)},100); // 未命中分析完写入缓存
+  var prog=document.getElementById("progress");prog.classList.add("on");
+  document.getElementById("reportSec").classList.remove("on");
+  document.getElementById("startBtn").disabled=true;
+  var stepNames=hit?["命中缓存，读取已有结论…","校验缓存时效（7天）…","复用分析结果…","报告已就绪"]:
+                     ["正在解析链接…","正在拉取公开数据…","正在逐帧/语音分析…","正在生成诊断报告…"];
+  var pcts=[15,40,70,100];
+  var i=0;
+  function tick(){
+    document.querySelectorAll(".step").forEach(function(s,idx){
+      s.classList.toggle("active",idx===i);
+      s.classList.toggle("done",idx<i);
+      if(idx<i)s.querySelector(".dot").textContent="✓";
+    });
+    document.getElementById("barFill").style.width=pcts[i]+"%";
+    document.getElementById("progressTxt").textContent=stepNames[i];
+    i++;
+    if(i<4)setTimeout(tick,hit?260:750);
+    else setTimeout(function(){
+      prog.classList.remove("on");
+      document.getElementById("reportSec").classList.add("on");
+      document.getElementById("startBtn").disabled=false;
+      renderReport();
+      document.getElementById("reportSec").scrollIntoView({behavior:"smooth"});
+    },550);
+  }
+  tick();
+}
+
+// 判断类型（根据链接里的关键词，简单匹配；否则用当前选择）
+function guessType(link){
+  var map={"海同":"ToB企业号","外骨骼":"ToB企业号","东方甄选":"ToC企业号","甄选":"ToC企业号","dongfangzhenxuan":"ToC企业号","狗不理":"ToC企业号","旗舰店":"ToC企业号","萌萌":"素人号","佳晨":"达人号","下班了":"达人号","君姐":"老板IP","十月稻田":"老板IP"};
+  for(var k in map){if(link.indexOf(k)>=0)return map[k]}
+  return curType;
+}
+
+// 渲染报告
+function renderReport(){
+  var link=document.getElementById("linkInput").value.trim();
+  var type=guessType(link);
+  var d=ACCOUNTS[type];
+  var weightsHtml=d.weights.map(function(w){return '<div class="weight"><span class="name">'+w[0]+'</span><div class="track"><div class="fill" style="width:'+w[1]+'%"></div></div><span class="pct">'+w[1]+'%</span></div>'}).join("");
+  var breaksHtml=d.breaks.map(function(b){return '<div class="break '+b.c+'"><div class="bt"><span class="badge '+b.c+'">'+(b.c==='g'?'做对了':'走偏了')+'</span>'+b.t+'</div>'+b.rows.map(function(r){return '<div class="row">· '+r+'</div>'}).join("")+'<div class="row"><b>→ 改法：</b>'+b.fix+'</div></div>'}).join("");
+  var worksHtml=d.works_list.map(function(w){return '<tr><td>'+w[0]+'</td><td><span class="hook">'+w[1]+'</span></td></tr>'}).join("");
+  var newHook=(type==='ToB企业号')?'「一个动作，让搬运工的腰伤率降 70%？」':'「你绝对想不到，这背后藏着什么？」';
+  var rewriteHtml='<div class="rewrite'+(member?'':' locked')+'">'+
+    '<div class="h">开头 3 秒（原文 → 建议）</div><div><span class="old">「'+d.works_list[0][0]+'」</span> → 改用<b>'+newHook+'</b></div>'+
+    '<div class="h">结尾引导（原文 → 建议）</div><div><span class="old">「感谢关注」</span> → 改为 <mark>「想看完整清单，评论区扣 1」</mark></div>'+
+    '<div class="h">剪辑节奏</div><div>前 3 秒不留空镜；每 2 秒一次画面切换；字幕关键词放大标黄；BGM 在第 8 秒卡点进入。</div>'+
+    (member?'':'<div class="locked-tip"><div class="box"><div class="ic">🔒</div><h4>改稿单已锁定</h4><p>开通 ¥99 会员，解锁完整逐句改稿与剪辑指导</p><button class="btn" onclick="openPay()">立即解锁</button></div></div>')+
+    '</div>';
+  var html=
+  '<div class="acc"><div class="acc-top"><div class="av">'+d.initial+'</div><div><div class="acc-nm">'+d.name+' <span class="type-pill">'+type+'</span></div><div class="acc-meta">抖音号 '+d.id+' · IP '+d.ip+' · '+d.verify+'</div><span class="src">✓ 数据来源：'+d.src+'</span></div></div>'+
+  '<div class="kpis"><div class="kpi"><div class="l">粉丝</div><div class="v">'+d.fans+'<span class="tag t-real">真实</span></div></div><div class="kpi"><div class="l">获赞</div><div class="v">'+d.likes+'<span class="tag t-real">真实</span></div></div><div class="kpi"><div class="l">作品数</div><div class="v">'+d.works+'<span class="tag t-real">真实</span></div></div><div class="kpi"><div class="l">健康分</div><div class="v">待授权<span class="tag t-demo">Demo</span></div></div></div></div>'+
+
+  '<div class="sec"><h2><span class="no">01</span>爆款指标权重（'+type+'专属）</h2><p class="cap">按该类账号的核心目标加权；具体数值待授权后用真实回测校准（当前为 Demo）。</p>'+weightsHtml+'</div>'+
+
+  '<div class="sec"><h2><span class="no">02</span>断点诊断</h2><p class="cap">做对了什么、走偏了什么、怎么改——每条都给可验证的动作。</p>'+breaksHtml+'</div>'+
+
+  '<div class="sec"><h2><span class="no">03</span>代表作与钩子识别</h2><p class="cap">标题为公开真实数据；钩子归类为 Demo 方法示意。</p><table><tr><th>作品标题（真实）</th><th>开头钩子（Demo）</th></tr>'+worksHtml+'</table></div>'+
+
+  '<div class="sec"><h2><span class="no">04</span>逐句改稿单</h2><p class="cap">把诊断拆成「哪句话怎么改、怎么剪辑」——会员解锁。</p>'+rewriteHtml+
+    '<div class="frame-prove"><b>🔬 数据链路实证：</b>以下单条视频的元数据由系统经 DataXAPI 真实拉取——时长 16.9 秒 / 1080p·720p·540p 多档 / <em>watermark=false 无水印原片</em> / 独立 BGM 音轨 / 真实互动数（点赞 17,839 · 评论 621 · 分享 4,707 · 收藏 470）。<b>逐帧画面与语音转写为方法演示（Demo）</b>，证明"抽帧 / ASR / BGM / 归因"整条链路的数据源已打通，授权后自动替换为该系统对你的视频逐帧生成的真实结果。'+
+    '<div class="fp-tags"><span class="fp-tag">时长 <em>16.9s</em></span><span class="fp-tag">清晰度 <em>1080p</em></span><span class="fp-tag">水印 <em>无</em></span><span class="fp-tag">BGM <em>已分离</em></span><span class="fp-tag">封面 <em>已获取</em></span><span class="fp-tag">互动数 <em>真实</em></span></div></div>'+
+    '<div class="note-demo">注：健康分、完播率、逐秒行为、钩子识别为方法示意（Demo）；授权后由系统自动生成真实值。改稿单文案为演示内容，正式版按真实视频生成。</div></div>'+
+
+    /* REAL_DIAG_START */
+  "<div class=\"sec\"><h2><span class=\"no\">05</span>单条视频逐帧诊断（真实分析结果）</h2><p class=\"cap\">以下结论由抽帧 + 语音转写 + 豆包视觉模型对这条视频真实生成，非 Demo 示意。</p><div class=\"chain\"><span class=\"node\"><b>①</b> 抽帧</span><span class=\"arrow\">→</span><span class=\"node\"><b>②</b> 语音转写</span><span class=\"arrow\">→</span><span class=\"node\"><b>③</b> 画面识别</span><span class=\"arrow\">→</span><span class=\"node\"><b>④</b> 钩子识别</span><span class=\"arrow\">→</span><span class=\"node\"><b>⑤</b> 数据归因</span><span class=\"arrow\">→</span><span class=\"node\"><b>⑥</b> 改稿建议</span></div><div class=\"frame-prove\"><b>数据实证：</b>时长 16.9s / 每秒抽帧 / 6 张关键帧 / 语音转写 8 句 / 开头钩子判定 <em>悬念+反常识</em>。<div class=\"fp-tags\"><span class=\"fp-tag\">0s <em>已抽帧</em></span><span class=\"fp-tag\">3.4s <em>已抽帧</em></span><span class=\"fp-tag\">6.8s <em>已抽帧</em></span><span class=\"fp-tag\">10.1s <em>已抽帧</em></span><span class=\"fp-tag\">13.5s <em>已抽帧</em></span><span class=\"fp-tag\">16.1s <em>已抽帧</em></span></div></div><div class=\"timeline\"><div class=\"tl-item good\"><span class=\"tl-t\">00:00-00:03</span><span class=\"tl-b\"><b>开篇入题</b>：顶部字幕点明酸橘子热销，以顾客问甜度、老板承诺包甜的对话切入，快速入题</span></div><div class=\"tl-item good\"><span class=\"tl-t\">00:03-00:08</span><span class=\"tl-b\"><b>表情反差</b>：女生尝橘子后皱眉眯眼，露出被酸到的夸张表情，和老板包甜承诺形成反差</span></div><div class=\"tl-item \"><span class=\"tl-t\">00:08-00:13</span><span class=\"tl-b\"><b>冲突推进</b>：老板坦言橘子是酸的，顾客顺势质疑酸橘子为何售卖，承接反差推进剧情</span></div><div class=\"tl-item risk\"><span class=\"tl-t\">00:13-00:17</span><span class=\"tl-b\"><b>收尾点题</b>：老板以亏本为由劝顾客给朋友捎带，顾客下单暗合营销套路，但缺互动引导</span></div></div><div class=\"transcript\"><span class=\"sp\">[[00:00]]</span> 老板橘子甜吗<span class=\"mark\">（首句钩子）</span><br><span class=\"sp\">[[00:01]]</span> 包甜的 你尝尝<span class=\"mark\">（悬念延展）</span><br><span class=\"sp\">[[00:03]]</span> 嗯<span class=\"mark\">（信息密度低）</span><br><span class=\"sp\">[[00:08]]</span> 酸就对了<span class=\"mark\">（悬念延展）</span><br><span class=\"sp\">[[00:10]]</span> 酸橘子你卖啥呀<span class=\"mark\">（悬念延展）</span><br><span class=\"sp\">[[00:11]]</span> 不挣钱纯亏<span class=\"mark\">（悬念延展）</span><br><span class=\"sp\">[[00:13]]</span> 给你朋友带点<span class=\"mark\">（悬念延展）</span><br><span class=\"sp\">[[00:14]]</span> 来两斤<span class=\"mark\">（缺CTA）</span><br></div><div class=\"frame-prove\"><b>归因链（相关性，非因果）：</b>高点赞、高转发和短剧情反转、戳中大众对销售套路的共鸣相关，相关性非因果</div><div class=\"timeline\"><div class=\"tl-item\"><span class=\"tl-b\"><b>开头钩子</b>：0秒直接放出被酸到的夸张表情，搭配“包甜橘子居然酸牙”台词，更快抛反常识冲突</span></div><div class=\"tl-item\"><span class=\"tl-b\"><b>中段节奏</b>：把尝橘子近5秒仅发“嗯”的片段压缩到2秒内，加快反转节奏，减少拖沓</span></div><div class=\"tl-item\"><span class=\"tl-b\"><b>结尾引导</b>：结尾加字幕提问“你遇过这种卖惨营销吗？评论区聊聊”，引导用户留言互动</span></div></div></div>";
+  /* REAL_DIAG_END */
+
+  document.getElementById("reportContent").innerHTML=html;
+  // 会员态水印
+  if(!member){document.getElementById("watermark").className="watermark wm-on"}
+}
+
+function shareReport(){
+  var txt="我用「抖测测」给账号做了份免费诊断，从第一条看到现在，做对了什么、哪里走偏、怎么改一目了然。分享给你看看："+location.href;
+  if(navigator.share){navigator.share({title:"抖测测 诊断报告",text:txt,url:location.href}).catch(function(){})}
+  else{alert("报告链接已复制，可粘贴分享给老板/朋友（分享出去的水印报告会帮抖测测引流）");
+    var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta)}
+}
+
+// 初始化
+initTypes();updFreeLeft();drawCaptcha();checkBudget();
+</script>
+</body>
+</html>

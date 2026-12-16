@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，3分钟告诉你哪一秒、哪句话、哪个钩子拖了后腿。免费生成体检报告。">
+<meta name="keywords" content="抖测测,抖音诊断,抖音账号体检,爆款预测,短视频分析,逐帧诊断,逐句改稿,抖音运营">
+<meta name="author" content="抖测测">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="抖测测">
+<meta property="og:title" content="抖测测 — 让每一条视频，有据可依">
+<meta property="og:description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，3分钟告诉你哪一秒、哪句话、哪个钩子拖了后腿。免费生成体检报告。">
+<meta property="og:url" content="https://xiaoendada123.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="抖测测 — 让每一条视频，有据可依">
+<meta name="twitter:description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，3分钟告诉你哪一秒、哪句话、哪个钩子拖了后腿。免费生成体检报告。">
+<!-- TODO: 正式域名确定后，取消下行注释并把域名换成自有域名 -->
+<link rel="canonical" href="https://xiaoendada123.github.io/">
+
+<title>抖测测 — 让每一条视频，有据可依</title>
+<style>
+/* ============================================================
+   设计系统：Apple Design Token（参考 GitHub 开源 apple-design-skill）
+   主色 Apple Blue #0071e3 · 浅灰 #f5f5f7 · 近黑 #1d1d1f
+   SF Pro 光学尺寸 · 负字距 · 药丸 980px · 明暗区块节奏
+   ============================================================ */
+:root{
+  --blue:#0071e3;--blue-d:#0066cc;--blue-l:#2997ff;
+  --ink:#1d1d1f;--ink-80:rgba(0,0,0,.8);--ink-48:rgba(0,0,0,.48);
+  --gray:#f5f5f7;--gray2:#fafafc;--white:#fff;--line:rgba(0,0,0,.1);
+  --dark:#000;--dark-s1:#272729;
+  --shadow:0 3px 30px rgba(0,0,0,.10);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--white);line-height:1.47;letter-spacing:-.374px;-webkit-font-smoothing:antialiased;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+section{padding:118px 0;position:relative}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.ic{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* 导航：苹果毛玻璃 */
+nav{position:fixed;top:0;left:0;right:0;height:48px;z-index:100;background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line)}
+.nav-in{max-width:980px;margin:0 auto;padding:0 22px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;letter-spacing:-.3px}
+.brand .mk{width:24px;height:24px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.menu{display:flex;gap:28px;font-size:12px;color:var(--ink-80)}
+.menu a:hover{color:var(--blue)}
+.nav-btn{background:var(--blue);color:#fff;font-size:12px;padding:6px 15px;border-radius:980px;font-weight:400}
+.nav-btn:hover{background:#0077ec}
+
+/* 标题体系（苹果光学尺寸） */
+h1.disp{font-size:clamp(40px,6vw,64px);font-weight:600;line-height:1.07;letter-spacing:-2.2px}
+h2.sec{font-size:clamp(30px,4.4vw,48px);font-weight:600;line-height:1.1;letter-spacing:-1.4px}
+.lead{font-size:21px;font-weight:400;line-height:1.19;letter-spacing:.011px;color:var(--ink-80)}
+.blue{color:var(--blue)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:-.12px;color:var(--blue);text-transform:uppercase;margin-bottom:14px}
+
+/* 按钮：药丸 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:980px;font-size:17px;letter-spacing:-.374px;padding:12px 22px;min-height:44px;cursor:pointer;border:1px solid transparent;transition:background .2s,transform .18s;white-space:nowrap}
+.btn:hover{transform:scale(1.02)}
+.btn-b{background:var(--blue);color:#fff}.btn-b:hover{background:#0077ec}
+.btn-l{background:transparent;color:var(--blue);border:1px solid var(--blue)}.btn-l:hover{text-decoration:underline}
+
+/* HERO */
+.hero{padding-top:130px;padding-bottom:96px;background:var(--gray);text-align:center;overflow:hidden}
+.hero .eyebrow{margin-bottom:20px}
+.hero h1{margin:0 auto 22px;max-width:800px}
+.hero .lead{max-width:640px;margin:0 auto 34px}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-note{font-size:12px;color:var(--ink-48);margin-top:26px;letter-spacing:-.12px}
+
+/* 产品 mockup：苹果产品图隐喻（纯色背景+柔和阴影） */
+.showcase{padding:60px 0 0;display:flex;justify-content:center}
+.device{width:100%;max-width:920px;background:var(--white);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;text-align:left}
+.device-bar{height:38px;background:var(--gray2);display:flex;align-items:center;gap:7px;padding:0 16px;border-bottom:.5px solid var(--line)}
+.device-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.device-bar i:nth-child(1){background:#ff5f57}.device-bar i:nth-child(2){background:#febc2e}.device-bar i:nth-child(3){background:#28c840}
+.device-bar span{margin-left:auto;font-size:11px;color:var(--ink-48)}
+.dash{padding:26px 28px 30px}
+.dash-top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.dash-av{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#0071e3,#64d2ff);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:600;flex:none}
+.dash-nm{font-size:19px;font-weight:600;letter-spacing:-.4px}
+.dash-sub{font-size:13px;color:var(--ink-48);margin-top:2px}
+.verified{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--blue);background:rgba(0,113,227,.08);padding:3px 9px;border-radius:980px;margin-top:6px}
+.dash-score{margin-left:auto;text-align:right}
+.dash-score b{font-size:38px;font-weight:600;letter-spacing:-1.5px;line-height:1}
+.dash-score small{font-size:11px;color:var(--ink-48)}
+.dash-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.kpi{background:var(--gray);border-radius:12px;padding:14px 16px}
+.kpi .l{font-size:12px;color:var(--ink-48)}
+.kpi .v{font-size:24px;font-weight:600;letter-spacing:-.8px;margin-top:5px}
+.kpi .v small{font-size:13px;font-weight:400;color:var(--ink-48)}
+.chart-wrap{background:var(--gray2);border-radius:12px;padding:18px 20px}
+.chart-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.chart-hd b{font-size:14px;font-weight:600}
+.chart-hd .tag{font-size:11px;color:var(--blue)}
+.chart-wrap svg{width:100%;height:auto}
+.axis{font-size:10px;fill:var(--ink-48)}
+.gl{stroke:rgba(0,0,0,.06);stroke-width:1}
+
+/* 数据真实/演示标注 */
+.data-legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:22px;font-size:12px;color:var(--ink-48)}
+.dot-real{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:6px}
+.dot-demo{display:inline-block;width:8px;height:8px;border-radius:50%;background:transparent;border:1.5px dashed var(--ink-48);margin-right:6px}
+
+/* 数据条 */
+.stats{padding:0;background:var(--white)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-top:54px;padding-bottom:54px;border-bottom:.5px solid var(--line)}
+.st{text-align:center;border-right:.5px solid var(--line)}
+.st:last-child{border-right:none}
+.st .n{font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:-1.4px;color:var(--blue)}
+.st .l{font-size:12px;color:var(--ink-48);margin-top:4px}
+
+/* 痛点 */
+.pains{background:var(--white)}
+.cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:52px}
+.pain{background:var(--gray);border-radius:18px;padding:30px 32px;transition:transform .2s,box-shadow .2s}
+.pain:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.pain .icbox{width:44px;height:44px;border-radius:12px;background:var(--white);display:grid;place-items:center;color:var(--blue);margin-bottom:18px}
+.pain h4{font-size:21px;font-weight:600;letter-spacing:-.5px;margin-bottom:8px}
+.pain p{font-size:15px;color:var(--ink-80);line-height:1.47}
+
+/* 三引擎 */
+.engines{background:var(--gray)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.engine{background:var(--white);border-radius:18px;padding:32px 30px;transition:transform .2s,box-shadow .2s}
+.engine:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.engine .step{font-size:12px;color:var(--blue);font-weight:600;margin-bottom:20px}
+.engine .icbox{width:52px;height:52px;border-radius:14px;background:var(--gray);display:grid;place-items:center;color:var(--blue);margin-bottom:20px}
+.engine h3{font-size:21px;font-weight:600;letter-spacing:-.5px;margin-bottom:12px}
+.engine p{font-size:15px;color:var(--ink-80)}
+.engine ul{list-style:none;margin-top:18px}
+.engine li{font-size:13px;color:var(--ink-80);padding:8px 0 8px 22px;position:relative;border-top:.5px solid var(--line)}
+.engine li:before{content:"";position:absolute;left:2px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+
+/* 账号矩阵 */
+.matrix{background:var(--white)}
+.cards5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:52px}
+.mc{background:var(--gray);border-radius:16px;padding:22px 18px;transition:transform .2s}
+.mc:hover{transform:translateY(-4px)}
+.mc .bg{font-size:11px;color:var(--blue);font-weight:600;margin-bottom:14px}
+.mc h4{font-size:17px;font-weight:600;margin-bottom:12px;letter-spacing:-.3px}
+.mc .row{font-size:12px;color:var(--ink-48);margin-top:8px;line-height:1.4}
+.mc .row b{display:block;color:var(--ink);font-weight:600;font-size:11px;margin-bottom:2px}
+
+/* 报告样例 */
+.report{background:var(--gray)}
+.rep-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;margin-top:52px}
+.rep-feat .rf{padding:18px 0;border-bottom:.5px solid var(--line)}
+.rep-feat .rf:first-child{padding-top:0}
+.rep-feat .rf:last-child{border-bottom:none}
+.rep-feat .rf b{font-size:19px;font-weight:600;display:block;margin-bottom:5px;letter-spacing:-.3px}
+.rep-feat .rf p{font-size:14px;color:var(--ink-80)}
+.rep-card{background:var(--white);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.rep-card .rh{background:var(--ink);color:#fff;padding:16px 20px;font-size:13px;display:flex;align-items:center;gap:8px}
+.rep-body{padding:24px}
+.rep-body h5{font-size:15px;font-weight:600;margin-bottom:16px}
+.tl-item{display:flex;gap:14px;padding-bottom:16px;position:relative}
+.tl-item:before{content:"";position:absolute;left:5px;top:14px;bottom:0;width:1px;background:var(--line)}
+.tl-item:last-child:before{display:none}
+.tl-dot{width:11px;height:11px;border-radius:50%;background:var(--blue);flex:none;margin-top:4px;position:relative;z-index:2}
+.tl-dot.warn{background:#ff9f0a}.tl-dot.bad{background:#ff453a}
+.tl-txt b{font-size:13px;font-weight:600}.tl-txt p{font-size:12px;color:var(--ink-48)}
+.bars{margin-top:8px}
+.bar-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:11px;color:var(--ink-48)}
+.bar-row .track{flex:1;height:8px;background:var(--gray);border-radius:9px;overflow:hidden}
+.bar-row .fill{height:100%;background:var(--blue);border-radius:9px}
+.note-demo{margin-top:14px;background:rgba(255,159,10,.1);border-radius:10px;padding:12px 14px;font-size:12px;color:#8a5a00}
+
+/* 飞轮 */
+.fly{background:var(--white)}
+.fly-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:56px}
+.steps{display:flex;flex-direction:column;gap:4px}
+.step-row{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:.5px solid var(--line)}
+.step-row:last-child{border-bottom:none}
+.step-row .num{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600;flex:none}
+.step-row .txt b{font-size:17px;font-weight:600;display:block;letter-spacing:-.3px}
+.step-row .txt p{font-size:13px;color:var(--ink-48)}
+.wheel{position:relative;width:340px;height:340px;margin:0 auto}
+.wheel .ring{position:absolute;inset:8%;border:1px dashed rgba(0,113,227,.3);border-radius:50%;animation:spin 46s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wheel .core{position:absolute;inset:32%;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;text-align:center;box-shadow:var(--shadow)}
+.wheel .core b{font-size:15px;display:block}.wheel .core small{font-size:10px;color:rgba(255,255,255,.6)}
+.wnode{position:absolute;background:var(--gray);border-radius:980px;padding:8px 14px;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}
+.wn1{top:0;left:50%;transform:translateX(-50%)}
+.wn2{top:24%;right:-2%}
+.wn3{bottom:14%;right:0}
+.wn4{bottom:0;left:50%;transform:translateX(-50%)}
+.wn5{bottom:22%;left:-2%}
+
+/* 护城河：深色沉浸区块（苹果明暗节奏） */
+.moat{background:var(--dark);color:#fff}
+.moat h2.sec{color:#fff}
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.mcard2{border-top:1px solid rgba(255,255,255,.25);padding-top:22px}
+.mcard2 .lv{font-size:12px;color:var(--blue-l);font-weight:600;letter-spacing:.5px}
+.mcard2 h4{font-size:24px;font-weight:600;letter-spacing:-.5px;margin:14px 0 10px}
+.mcard2 p{font-size:14px;color:rgba(255,255,255,.7);line-height:1.5}
+.mcard2 .tm{font-size:12px;color:var(--blue-l);margin-top:14px}
+.quote{text-align:center;font-size:clamp(22px,3vw,34px);font-weight:600;letter-spacing:-.8px;margin-top:70px;padding-top:46px;border-top:.5px solid rgba(255,255,255,.2);line-height:1.2}
+
+/* 三端 */
+.triple{background:var(--gray)}
+.cards3b{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.dev{background:var(--white);border-radius:18px;padding:34px 28px;text-align:center;transition:transform .2s,box-shadow .2s}
+.dev:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.dev .icbox{width:56px;height:56px;border-radius:15px;background:var(--gray);display:grid;place-items:center;color:var(--blue);margin:0 auto 20px}
+.dev h4{font-size:21px;font-weight:600;letter-spacing:-.4px;margin-bottom:10px}
+.dev p{font-size:14px;color:var(--ink-80)}
+
+/* CTA */
+.cta{background:var(--white);text-align:center}
+.cta h2{max-width:760px;margin:0 auto 20px}
+.cta p{font-size:19px;color:var(--ink-80);max-width:560px;margin:0 auto 34px;line-height:1.5}
+
+/* 定价分层 */
+.pricing{background:var(--white)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px;align-items:stretch}
+.price-card{background:var(--gray);border-radius:18px;padding:34px 28px;display:flex;flex-direction:column;position:relative;border:1px solid transparent}
+.price-card.hot{background:var(--ink);color:#fff;transform:scale(1.045);box-shadow:var(--shadow)}
+.price-card .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:11px;font-weight:600;padding:5px 15px;border-radius:980px;white-space:nowrap}
+.price-card .tier{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:10px;letter-spacing:.2px}
+.price-card.hot .tier{color:#64d2ff}
+.price-card .price{font-size:46px;font-weight:600;letter-spacing:-2px;line-height:1;margin-bottom:8px}
+.price-card .price small{font-size:15px;font-weight:400;color:var(--ink-48);letter-spacing:0}
+.price-card.hot .price small{color:rgba(255,255,255,.6)}
+.price-card .pdesc{font-size:13.5px;color:var(--ink-48);margin-bottom:22px;min-height:40px;line-height:1.5}
+.price-card.hot .pdesc{color:rgba(255,255,255,.7)}
+.price-card ul{list-style:none;margin-bottom:28px;flex:1}
+.price-card li{font-size:13.5px;padding:9px 0 9px 26px;position:relative;color:var(--ink-80)}
+.price-card.hot li{color:rgba(255,255,255,.9)}
+.price-card li:before{content:"✓";position:absolute;left:0;top:9px;color:var(--blue);font-weight:700}
+.price-card.hot li:before{color:#64d2ff}
+.price-card .btn{width:100%}
+.price-foot{text-align:center;font-size:12px;color:var(--ink-48);margin-top:30px}
+
+/* 合规与数据安全 */
+.compliance{background:var(--gray)}
+.comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.comp{background:var(--white);border-radius:16px;padding:26px 24px}
+.comp .ic{color:var(--blue);margin-bottom:14px}
+.comp h4{font-size:17px;font-weight:600;margin-bottom:7px;letter-spacing:-.3px}
+.comp p{font-size:13.5px;color:var(--ink-80);line-height:1.5}
+.comp-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(0,113,227,.08);color:var(--blue);font-size:12px;padding:9px 15px;border-radius:980px;margin-top:26px}
+
+/* Footer */
+footer{background:var(--gray);padding:44px 0;text-align:center;font-size:12px;color:var(--ink-48)}
+footer .fl{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+footer a:hover{color:var(--blue)}
+.oss{margin-top:14px;font-size:11px;line-height:1.7}
+
+/* 在线诊断入口 */
+.diag{background:var(--white)}
+.diag-box{max-width:760px;margin:46px auto 0;background:var(--gray);border-radius:22px;padding:44px 46px;text-align:center}
+.diag-box .dicon{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#0071e3,#64d2ff);color:#fff;display:grid;place-items:center;margin:0 auto 22px}
+.diag-box h3{font-size:24px;font-weight:600;letter-spacing:-.6px;margin-bottom:12px}
+.diag-box p{font-size:14px;color:var(--ink-48);line-height:1.6;max-width:520px;margin:0 auto 26px}
+.diag-box .btn{margin:0 5px}
+.diag-flow{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px;font-size:12px;color:var(--ink-48)}
+.diag-flow span{background:var(--white);border-radius:980px;padding:7px 14px}
+.diag-flow i{font-style:normal;color:var(--blue);margin:0 3px}
+
+/* 联系我们 */
+.contact{background:var(--ink);color:#fff;text-align:center}
+.contact h2.sec{color:#fff}
+.contact p{font-size:17px;color:rgba(255,255,255,.7);max-width:560px;margin:16px auto 30px;line-height:1.5}
+.contact .ways{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:12px}
+.contact .way{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:20px 30px;min-width:180px}
+.contact .way .wl{font-size:12px;color:#64d2ff;margin-bottom:8px}
+.contact .way .wv{font-size:18px;font-weight:600}
+.contact .way small{display:block;font-size:11px;color:rgba(255,255,255,.5);margin-top:6px}
+
+/* 滚动动效（AOS 等价，零依赖） */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .menu{display:none}
+  .rep-grid,.fly-grid{grid-template-columns:1fr;gap:36px}
+  .cards5{grid-template-columns:repeat(2,1fr)}
+  .cards4,.cards3,.cards3b,.stats .wrap,.price-grid,.comp-grid{grid-template-columns:repeat(2,1fr)}
+  .dash-kpis{grid-template-columns:repeat(2,1fr)}
+  .price-card.hot{transform:none}
+}
+@media(max-width:620px){
+  section{padding:76px 0}
+  .cards2,.cards3,.cards3b,.cards4,.cards5,.stats .wrap,.price-grid,.comp-grid{grid-template-columns:1fr}
+  .st{border-right:none;border-bottom:.5px solid var(--line);padding-bottom:18px;margin-bottom:18px}
+  .wheel{width:280px;height:280px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav><div class="nav-in">
+  <div class="brand"><div class="mk">抖</div>抖测测</div>
+  <div class="menu"><a href="#engine">核心能力</a><a href="#matrix">适用账号</a><a href="#report">报告样例</a><a href="#pricing">定价</a><a href="#compliance">数据安全</a><a href="算法可追溯说明.html">算法说明</a></div>
+  <a href="#diagnose" class="nav-btn">免费体检</a>
+</div></nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow rv">抖音内容智能诊断系统 · 内测版</div>
+    <h1 class="disp rv">发了那么多视频<br><span class="blue">为什么还是没流量？</span></h1>
+    <p class="lead rv">后台给的是数字，不是答案。抖测测从你第一条作品看到现在——<br>账号体检、爆款预测、逐句改稿，3 分钟告诉你：哪一秒、哪句话、哪个钩子拖了后腿。</p>
+    <div class="hero-btns rv"><a href="#cta" class="btn btn-b">免费生成体检报告 →</a><a href="#report" class="btn btn-l">先看报告长什么样</a></div>
+    <p class="hero-note rv">免费体检看问题 · 付费诊断给改法　|　五类账号覆盖　|　数据只用来自家账号 · 不买卖</p>
+
+    <div class="showcase rv">
+      <div class="device">
+        <div class="device-bar"><i></i><i></i><i></i><span>账号体检 · 真实数据演示</span></div>
+        <div class="dash">
+          <div class="dash-top">
+            <div class="dash-av">萌</div>
+            <div>
+              <div class="dash-nm">萌萌不发呆 <span style="font-size:11px;color:var(--ink-48);font-weight:400">@76025797793</span></div>
+              <div class="dash-sub">上海 · 24岁 · 作品 303 · 关注 71</div>
+              <div class="verified"><svg class="ic" style="width:12px;height:12px"><path d="M20 6 9 17l-5-5"/></svg>数据来自抖音公开主页 · 2026-12-15 实测</div>
+            </div>
+            <div class="dash-score"><b style="color:var(--blue)">6,242</b><small>真实粉丝数</small></div>
+          </div>
+          <div class="dash-kpis">
+            <div class="kpi"><div class="l">获赞总数 <span class="dot-real"></span></div><div class="v">17.4<small> 万</small></div></div>
+            <div class="kpi"><div class="l">作品数量 <span class="dot-real"></span></div><div class="v">303</div></div>
+            <div class="kpi"><div class="l">账号健康分 <span class="dot-demo"></span></div><div class="v">—<small> 待接入</small></div></div>
+            <div class="kpi"><div class="l">5秒完播率 <span class="dot-demo"></span></div><div class="v">—<small> 待授权</small></div></div>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart-hd"><b>作品数据进化曲线</b><span class="tag">示意 Demo · 需授权后生成真实曲线</span></div>
+            <svg viewBox="0 0 800 150" preserveAspectRatio="none">
+              <line class="gl" x1="0" y1="40" x2="800" y2="40"/><line class="gl" x1="0" y1="80" x2="800" y2="80"/><line class="gl" x1="0" y1="120" x2="800" y2="120"/>
+              <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0071e3" stop-opacity=".18"/><stop offset="1" stop-color="#0071e3" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0,120 L60,110 L120,118 L180,92 L240,100 L300,72 L360,80 L420,55 L480,64 L540,42 L600,50 L660,30 L720,38 L780,22 L800,26 L800,150 L0,150 Z" fill="url(#ag)"/>
+              <polyline points="0,120 60,110 120,118 180,92 240,100 300,72 360,80 420,55 480,64 540,42 600,50 660,30 720,38 780,22 800,26" fill="none" stroke="#0071e3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="780" cy="22" r="4" fill="#0071e3"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="data-legend rv">
+      <span><span class="dot-real"></span>实心圆 = 公开主页真实数据</span>
+      <span><span class="dot-demo"></span>虚线圈 = 需授权 / Demo 示意（未伪装为真实）</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats"><div class="wrap">
+  <div class="st rv"><div class="n" data-c="8" data-s=" 大">0</div><div class="l">维度拆解引擎</div></div>
+  <div class="st rv"><div class="n" data-c="24" data-s=" 项">0</div><div class="l">爆款预测特征</div></div>
+  <div class="st rv"><div class="n" data-c="5" data-s=" 类">0</div><div class="l">账号类型覆盖</div></div>
+  <div class="st rv"><div class="n" data-c="3" data-s=" 分钟">0</div><div class="l">出一份诊断报告</div></div>
+</div></section>
+
+<!-- WHY -->
+<section class="pains"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Why</div><h2 class="sec">做内容最贵的，不是投流<br>是<span class="blue">不知道哪里错了</span></h2></div>
+  <div class="cards2">
+    <div class="pain rv"><div class="icbox"><svg class="ic"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg></div><h4>看得到数据，看不懂原因</h4><p>播放掉了、完播低、没转化——后台给一堆数字，却没人告诉你为什么、改哪里。</p></div>
+    <div class="pain rv"><div class="icbox"><svg class="ic"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div><h4>一条条翻，看不到成长轨迹</h4><p>从第一条到现在，哪次改钩子涨了一档、哪次换封面掉回来？人工理不清这条时间线。</p></div>
+    <div class="pain rv"><div class="icbox"><svg class="ic"><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3"/></svg></div><h4>专家的话听不懂，小白的话不专业</h4><p>要么玄学"网感"，要么一堆术语。运营和老板需要既专业、又能照着执行的答案。</p></div>
+    <div class="pain rv"><div class="icbox"><svg class="ic"><path d="M18 6 6 18M6 6l12 12"/></svg></div><h4>工具遍地，却没人替你负责结果</h4><p>看板能看数据，但落不到"哪句话怎么改、怎么剪"。诊断和改稿之间，缺一座桥。</p></div>
+  </div>
+</div></section>
+
+<!-- ENGINE -->
+<section class="engines"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Engine</div><h2 class="sec">一套引擎，串起<span class="blue">诊断 → 预测 → 改稿</span></h2></div>
+  <div class="cards3">
+    <div class="engine rv"><div class="step">01 / DIAGNOSE</div><div class="icbox"><svg class="ic"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h3>账号整体体检</h3><p>把账号从第一条作品到现在铺成时间轴，自动识别阶段拐点与断点。</p><ul><li>成长阶段：冷启动→测试→爆发→平台期</li><li>要素进化曲线：钩子/封面/人设/BGM</li><li>断点诊断：做对了什么 / 走偏了什么</li></ul></div>
+    <div class="engine rv"><div class="step">02 / PREDICT</div><div class="icbox"><svg class="ic"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><h3>双轨爆款预测</h3><p>对齐字节公开算法做健康分，再用你自己的历史数据训练爆款分。</p><ul><li>字节模型分：合规健康、可追溯</li><li>自有爆款分：越用越准、竞品抄不走</li><li>样本量自动调权重，冷启动也不慌</li></ul></div>
+    <div class="engine rv"><div class="step">03 / EXECUTE</div><div class="icbox"><svg class="ic"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><h3>逐句改稿单</h3><p>把分数拆成可执行动作——哪句话怎么改、删哪段、怎么剪、结尾怎么引导。</p><ul><li>8大开头钩子识别 + 替换文案</li><li>逐秒结构：开头/中段/结尾诊断</li><li>标题、封面、脚本、剪辑全给建议</li></ul></div>
+  </div>
+</div></section>
+
+<!-- MATRIX -->
+<section class="matrix"><div class="wrap">
+  <div class="rv"><div class="eyebrow">For Everyone</div><h2 class="sec">同一套引擎，<span class="blue">五类账号</span>各取所需</h2></div>
+  <div class="cards5">
+    <div class="mc rv"><div class="bg">ToB</div><h4>企业号</h4><div class="row"><b>目标</b>获客线索 / 信任</div><div class="row"><b>核心指标</b>私信率、线索质量</div><div class="row"><b>体检重点</b>专业人设、背书</div></div>
+    <div class="mc rv"><div class="bg">ToC</div><h4>企业号</h4><div class="row"><b>目标</b>带货 / 到店</div><div class="row"><b>核心指标</b>转化漏斗、GMV</div><div class="row"><b>体检重点</b>挂车节奏、转化链</div></div>
+    <div class="mc rv"><div class="bg">素人</div><h4>冷启动号</h4><div class="row"><b>目标</b>破圈 / 涨粉</div><div class="row"><b>核心指标</b>完播、转粉</div><div class="row"><b>体检重点</b>从0到1拐点</div></div>
+    <div class="mc rv"><div class="bg">达人</div><h4>影响力号</h4><div class="row"><b>目标</b>IP影响 / 涨粉</div><div class="row"><b>核心指标</b>互动、铁粉占比</div><div class="row"><b>体检重点</b>人设稳定、系列化</div></div>
+    <div class="mc rv"><div class="bg">老板 IP</div><h4>信任变现号</h4><div class="row"><b>目标</b>信任 / 溢价</div><div class="row"><b>核心指标</b>私信转化、客单</div><div class="row"><b>体检重点</b>老板人设、观点</div></div>
+  </div>
+</div></section>
+
+<!-- REPORT -->
+<section class="report"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Sample Report</div><h2 class="sec">一份让运营和老板<span class="blue">都点头</span>的报告</h2></div>
+  <div class="rep-grid">
+    <div class="rep-feat">
+      <div class="rf rv"><b>成长时间轴</b><p>5个阶段自动划分，每个拐点标注"改了什么、涨了多少"。</p></div>
+      <div class="rf rv"><b>要素进化曲线</b><p>钩子、封面、人设、BGM、时长随时间变化，一眼看出哪次改版有效。</p></div>
+      <div class="rf rv"><b>断点诊断</b><p>做对了 / 走偏了 / 怎么改，三段式拆解，附可验证的改法。</p></div>
+      <div class="rf rv"><b>可套用文案模板</b><p>报告自带话术模板，运营直接填空就能产出下一版脚本。</p></div>
+    </div>
+    <div class="rep-card rv">
+      <div class="rh"><svg class="ic" style="width:15px;height:15px"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>账号体检报告 · 版式预览</div>
+      <div class="rep-body">
+        <h5>成长阶段时间轴</h5>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-txt"><b>冷启动期</b><p>第1–18条 · 定位摇摆 · 数据起伏</p></div></div>
+        <div class="tl-item"><div class="tl-dot warn"></div><div class="tl-txt"><b>测试期</b><p>第19–35条 · 换钩子后首破万</p></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-txt"><b>爆发期</b><p>第36–52条 · 数字清单+结果封面</p></div></div>
+        <div class="tl-item"><div class="tl-dot bad"></div><div class="tl-txt"><b>平台期</b><p>第53条起 · 改封面后回落 ⚠</p></div></div>
+        <h5 style="margin-top:22px">完播率进化</h5>
+        <div class="bars">
+          <div class="bar-row"><span style="width:52px">冷启动</span><div class="track"><div class="fill" style="width:32%"></div></div><span>32%</span></div>
+          <div class="bar-row"><span style="width:52px">测试期</span><div class="track"><div class="fill" style="width:48%"></div></div><span>48%</span></div>
+          <div class="bar-row"><span style="width:52px">爆发期</span><div class="track"><div class="fill" style="width:71%"></div></div><span>71%</span></div>
+          <div class="bar-row"><span style="width:52px">平台期</span><div class="track"><div class="fill" style="width:54%;background:#ff9f0a"></div></div><span>54%</span></div>
+        </div>
+        <div class="note-demo">以上阶段与数值为报告版式示意（Demo），非该账号真实后台数据；授权后由系统自动生成。</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- FLYWHEEL -->
+<section class="fly"><div class="wrap">
+  <div class="rv" style="text-align:center"><div class="eyebrow">Flywheel</div><h2 class="sec">一个<span class="blue">越转越快</span>的增长飞轮</h2></div>
+  <div class="fly-grid">
+    <div class="steps">
+      <div class="step-row rv"><div class="num">1</div><div class="txt"><b>免费体检报告</b><p>低门槛引流，粘一条链接就能看到价值</p></div></div>
+      <div class="step-row rv"><div class="num">2</div><div class="txt"><b>深度诊断付费</b><p>逐句改稿单 + 爆款预测，从看到改的转化</p></div></div>
+      <div class="step-row rv"><div class="num">3</div><div class="txt"><b>分享裂变拉新</b><p>报告可分享给老板/客户，自带传播属性</p></div></div>
+      <div class="step-row rv"><div class="num">4</div><div class="txt"><b>数据越用越准</b><p>诊断历史+采纳+效果验证，模型随使用复利</p></div></div>
+      <div class="step-row rv"><div class="num">5</div><div class="txt"><b>机构版 / 企业版</b><p>多账号批量管理，规模化营收</p></div></div>
+    </div>
+    <div class="wheel rv"><div class="ring"></div><div class="core"><div><b>数据飞轮</b><small>越用越准 · 越准越用</small></div></div><div class="wnode wn1">免费体检</div><div class="wnode wn2">深度诊断</div><div class="wnode wn3">分享裂变</div><div class="wnode wn4">机构企业版</div><div class="wnode wn5">数据复利</div></div>
+  </div>
+</div></section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing"><div class="wrap">
+  <div class="rv" style="text-align:center"><div class="eyebrow">Pricing</div><h2 class="sec">先看懂问题，<span class="blue">再决定花不花钱</span></h2>
+  <p class="lead" style="margin:16px auto 0;max-width:620px;font-size:18px">免费体检让你看清账号现状；想真正改到位，再解锁逐句改稿与爆款预测。</p></div>
+  <div class="price-grid">
+    <div class="price-card rv">
+      <div class="tier">免费体验 · FREE</div>
+      <div class="price">¥0</div>
+      <div class="pdesc">每个账号 3 次机会，深度分析全免费</div>
+      <ul>
+        <li>每账号 3 次免费体检</li>
+        <li>深度分析报告（全维度诊断）</li>
+        <li>真实公开数据快照</li>
+        <li>成长阶段 + 进化曲线</li>
+        <li>爆款指标权重解读</li>
+      </ul>
+      <a href="#diagnose" class="btn btn-l">免费开始体检</a>
+    </div>
+    <div class="price-card hot rv">
+      <div class="badge">只为"能照着改"付费</div>
+      <div class="tier">改稿会员 · PRO</div>
+      <div class="price">¥<span>99</span><small> / 会员</small></div>
+      <div class="pdesc">诊断全免费，解锁修改方向 + 具体建议</div>
+      <ul>
+        <li>解锁修改方向 + 具体建议</li>
+        <li>逐句改稿单（哪句怎么改、怎么剪）</li>
+        <li>8 大开头钩子替换文案</li>
+        <li>标题 / 封面 / 脚本 / 剪辑建议</li>
+        <li>五类账号全适用</li>
+      </ul>
+      <a href="#diagnose" class="btn btn-b">解锁改稿建议</a>
+    </div>
+    <div class="price-card rv">
+      <div class="tier">企业 / 机构版 · TEAM</div>
+      <div class="price" style="font-size:30px;letter-spacing:-1px">按需报价</div>
+      <div class="pdesc">多账号批量管理，规模化提效</div>
+      <ul>
+        <li>批量账号体检与对比看板</li>
+        <li>团队席位与报告协作</li>
+        <li>自有爆款分模型定制训练</li>
+        <li>专属接口与数据看板</li>
+      </ul>
+      <a href="#contact" class="btn btn-l">联系客服获取方案</a>
+    </div>
+  </div>
+  <p class="price-foot">每账号 3 次免费体检 · 深度分析全免费 · <span class="blue">99 元会员解锁改稿建议</span>　|　内测定价，正式以发布为准</p>
+</div></section>
+
+<!-- COMPLIANCE -->
+<section class="compliance" id="compliance"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Compliance & Trust</div><h2 class="sec">你的数据，<span class="blue">只属于你自己</span></h2>
+  <p class="lead" style="margin-top:16px;font-size:18px">我们做的只是"帮你优化自己的内容"，不碰数据买卖这条红线。</p></div>
+  <div class="comp-grid">
+    <div class="comp rv"><svg class="ic"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg><h4>只诊断自家账号</h4><p>仅分析你本人授权的自有内容，不抓取、不监控他人账号数据。</p></div>
+    <div class="comp rv"><svg class="ic"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg><h4>数据绝不买卖</h4><p>不将你的数据对外售卖或用于数据服务，这是产品的合规底线。</p></div>
+    <div class="comp rv"><svg class="ic"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg><h4>随时可删除</h4><p>你的数据与报告可随时导出、删除，删除后不再留存。</p></div>
+    <div class="comp rv"><svg class="ic"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg><h4>本地优先处理</h4><p>视频原片优先在你的本地设备解析，减少上传、降低泄露风险。</p></div>
+    <div class="comp rv"><svg class="ic"><path d="M20 6 9 17l-5-5"/></svg><h4>遵守平台规则</h4><p>遵循抖音开放平台能力边界，官方授权范围内取数，不越界。</p></div>
+    <div class="comp rv"><svg class="ic"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><h4>真 / Demo 明确标注</h4><p>真实数据与演示测算严格区分，拿不到的指标如实说明，不伪造。</p></div>
+  </div>
+  <div class="comp-badge rv"><svg class="ic" style="width:15px;height:15px"><path d="M20 6 9 17l-5-5"/></svg><a href="算法可追溯说明.html">查看算法可追溯说明 → 每项指标的依据与来源都可查</a></div>
+</div></section>
+
+<!-- MOAT -->
+<section class="moat"><div class="wrap">
+  <div class="rv"><div class="eyebrow" style="color:var(--blue-l)">Defensibility</div><h2 class="sec">为什么<span style="color:var(--blue-l)">大厂抄不走、小厂追不上</span></h2></div>
+  <div class="cards4">
+    <div class="mcard2 rv"><div class="lv">LAYER 01</div><h4>速度优势</h4><p>先发占位，快速迭代。唯一的即时优势，用来换后面三层的时间。</p><div class="tm">⏱ 立刻建立</div></div>
+    <div class="mcard2 rv"><div class="lv">LAYER 02</div><h4>数据飞轮</h4><p>诊断历史 + 建议采纳 + 效果验证，形成越用越准的自有样本库。</p><div class="tm">⏱ 约 6 个月</div></div>
+    <div class="mcard2 rv"><div class="lv">LAYER 03</div><h4>渠道绑定</h4><p>与代运营机构、协会、企业深度绑定，成为工作流而非工具。</p><div class="tm">⏱ 约 12 个月</div></div>
+    <div class="mcard2 rv"><div class="lv">LAYER 04</div><h4>品类心智</h4><p>"抖音内容体检=抖测测"，占领垂直品类心智，最难被替代。</p><div class="tm">⏱ 长期主义</div></div>
+  </div>
+  <div class="quote rv">"先发优势随时间<span class="blue">复利</span>，而不是随时间衰减。"</div>
+</div></section>
+
+<!-- TRIPLE -->
+<section class="triple"><div class="wrap">
+  <div class="rv" style="text-align:center"><div class="eyebrow">Product Matrix</div><h2 class="sec">网页 + 小程序 + App <span class="blue">三端联动</span></h2></div>
+  <div class="cards3b">
+    <div class="dev rv"><div class="icbox"><svg class="ic"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h4>网页工作台</h4><p>授权登录 → 选作品 → 出报告。深度分析与批量管理的主阵地。</p></div>
+    <div class="dev rv"><div class="icbox"><svg class="ic"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><h4>小程序</h4><p>随时看报告、一键分享给老板和客户。裂变拉新的核心载体。</p></div>
+    <div class="dev rv"><div class="icbox"><svg class="ic"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h4>App / 机构版</h4><p>高频运营、多账号管理、团队协作。面向机构与企业的高客单版本。</p></div>
+  </div>
+</div></section>
+
+<!-- DIAGNOSE -->
+<section class="diag" id="diagnose"><div class="wrap">
+  <div class="rv" style="text-align:center"><div class="eyebrow">Try It</div><h2 class="sec">你的账号，<span class="blue">到底卡在哪一秒？</span></h2>
+  <p class="lead" style="margin:16px auto 0;font-size:18px">粘一条主页链接，系统自动分析，报告在下级页面完整呈现。<br>每账号 3 次免费、深度分析免费——只有想要"照着改"，才需要 99 元。</p></div>
+  <div class="diag-box rv">
+    <div class="dicon"><svg class="ic" style="width:28px;height:28px"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg></div>
+    <h3>输入主页链接，即刻出报告</h3>
+    <p>无需留联系方式——粘链接、看授权流程、系统自动出报告，全在下一页完成。报告铺满平台水印，分享即帮抖测测引流；¥99 会员可去水印。</p>
+    <a href="在线诊断_水印分享版.html" class="btn btn-b">立即开始诊断 →</a>
+    <a href="五类账号完整诊断报告.html" class="btn btn-l">先看五类真实报告样例</a>
+    <div class="diag-flow"><span>① 粘主页链接<i>→</i></span><span>② 授权流程预览<i>→</i></span><span>③ 系统自动出报告<i>→</i></span><span>④ 水印版分享/导出</span></div>
+  </div>
+</div></section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact"><div class="wrap">
+  <div class="rv"><div class="eyebrow" style="color:#64d2ff">Contact</div><h2 class="sec">联系我们团队</h2>
+  <p>企业版 / 机构版按需单独报价，也欢迎交流合作、定制诊断与数据对接。<br>联系客服，我们会根据你的账号规模与需求给出专属方案。</p></div>
+  <div class="ways rv">
+    <div class="way"><div class="wl">商务合作 / 企业版报价</div><div class="wv">联系客服</div><small>请通过官网底部渠道或内测群联系</small></div>
+    <div class="way"><div class="wl">产品反馈 / 内测申请</div><div class="wv">内测通道</div><small>限量开放，优先体验新功能</small></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fl"><a href="#top">回到顶部</a><a href="#engine">核心能力</a><a href="#matrix">适用账号</a><a href="#report">报告样例</a><a href="#diagnose">在线诊断</a><a href="#pricing">定价</a><a href="#compliance">数据安全</a><a href="#moat">竞争壁垒</a><a href="#contact">联系我们</a><a href="算法可追溯说明.html">算法说明</a></div>
+  <div>抖测测 · 抖音内容智能诊断系统　|　产品官网 v2.2 · 苹果白版</div>
+  <div class="oss">设计系统参考 GitHub 开源资源：apple-design-skill（苹果设计令牌）· Lucide（图标）· AOS（滚动动效理念，零依赖自实现）。真实账号数据来自抖音公开主页实测，诊断类指标为 Demo 示意并已明确标注。</div>
+</div></footer>
+
+<!-- Umami 免费统计（沉淀到企业自己的账号）。用法：注册 cloud.umami.is → 添加网站 → 复制 Website ID 填到下方 UMAMI_ID，把 DATA_DOMAIN 换成你的实例地址（云版默认 cloud.umami.is）。留空则不加载，不影响页面。 -->
+<script>
+(function(){
+  var UMAMI_ID='';          // ← 填入你的 Website ID（如 '3a1b...-....'）
+  var DATA_DOMAIN='https://cloud.umami.is'; // ← 自建实例改这里
+  if(UMAMI_ID){
+    var s=document.createElement('script');
+    s.async=true;s.defer=true;
+    s.src=DATA_DOMAIN+'/script.js';
+    s.setAttribute('data-website-id',UMAMI_ID);
+    s.setAttribute('data-domains',location.hostname);
+    document.head.appendChild(s);
+  }
+})();
+</script>
+
+<script>
+// 滚动淡入（AOS 等价实现，零外部依赖，离线可用）
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(Math.min(i%4,3)*70)+'ms';io.observe(el)});
+// 数字滚动
+var done=false,so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!done){done=true;document.querySelectorAll('.n[data-c]').forEach(function(el){var t=parseInt(el.dataset.c||0,10),s=el.dataset.s||'',st=null;function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/1400,1),ea=1-Math.pow(1-p,3);el.textContent=Math.round(t*ea)+s;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)});so.disconnect()}})},{threshold:.4});
+so.observe(document.querySelector('.stats'));
+</script>
+</body>
+</html>

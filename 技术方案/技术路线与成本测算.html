@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<meta name="keywords" content="抖测测,抖音诊断,抖音账号体检,爆款预测,短视频分析,逐帧诊断,逐句改稿,抖音运营">
+<meta name="author" content="抖测测">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="抖测测">
+<meta property="og:title" content="抖测测 · 技术路线与成本测算">
+<meta property="og:description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<meta property="og:url" content="https://xiaoendada123.github.io/技术方案/技术路线与成本测算.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="抖测测 · 技术路线与成本测算">
+<meta name="twitter:description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<!-- TODO: 正式域名确定后，取消下行注释并把域名换成自有域名 -->
+<link rel="canonical" href="https://xiaoendada123.github.io/技术方案/技术路线与成本测算.html">
+
+<title>抖测测 · 技术路线与成本测算</title>
+<style>
+:root{--ink:#1d1d1f;--ink48:#6e6e73;--gray:#f5f5f7;--blue:#0071e3;--line:#e5e5ea;--white:#fff;--green:#1d8a4b;--red:#c0392b;--amber:#b8730a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Microsoft YaHei",sans-serif;background:var(--gray);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.hero{background:var(--white);padding:56px 0 44px;border-bottom:.5px solid var(--line)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--blue);margin-bottom:14px}
+h1{font-size:40px;letter-spacing:-1.3px;line-height:1.1;font-weight:650}
+.lead{font-size:17px;color:var(--ink48);margin-top:16px;max-width:720px}
+.meta{margin-top:18px;font-size:12px;color:var(--ink48)}
+section{padding:48px 0}
+h2{font-size:30px;letter-spacing:-.8px;font-weight:650;margin-bottom:8px}
+h3{font-size:18px;font-weight:600;margin:28px 0 12px}
+.sub{color:var(--ink48);font-size:14px;margin-bottom:24px}
+.card{background:var(--white);border-radius:18px;padding:26px 28px;margin-bottom:18px;box-shadow:0 2px 14px rgba(0,0,0,.04)}
+.alert{background:#fff8e6;border:1px solid #f5d98a;border-radius:16px;padding:22px 24px;margin:20px 0}
+.alert.red{background:#fff1ef;border-color:#f3b9b0}
+.alert .h{font-weight:700;font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.alert p{font-size:13.5px;color:#5a4b1f;line-height:1.7}
+.alert.red p{color:#7a3b32}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--ink48);font-weight:600;background:var(--gray)}
+td.num{font-variant-numeric:tabular-nums;font-weight:600}
+.pos{color:var(--green);font-weight:600}.neg{color:var(--red);font-weight:600}.warn{color:var(--amber);font-weight:600}
+.pill{display:inline-block;font-size:11px;padding:3px 9px;border-radius:20px;font-weight:700}
+.p-real{background:#e8f5ec;color:var(--green)}.p-demo{background:#eef2f7;color:var(--ink48)}.p-risk{background:#fdecea;color:var(--red)}
+.big{font-size:34px;font-weight:700;letter-spacing:-1px;color:var(--blue)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kpi{background:var(--gray);border-radius:14px;padding:20px;text-align:center}
+.kpi .n{font-size:30px;font-weight:700;letter-spacing:-1px}
+.kpi .l{font-size:12px;color:var(--ink48);margin-top:4px}
+.formula{background:#1d1d1f;color:#e8e8ed;border-radius:12px;padding:16px 20px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.9;margin:12px 0;overflow-x:auto}
+.formula .c{color:#8e8e93}.formula .hl{color:#5ac8fa}
+ul,ol{margin:10px 0 10px 22px;font-size:14px}li{margin:7px 0}
+.foot{background:var(--white);border-top:.5px solid var(--line);padding:28px 0;text-align:center;font-size:12px;color:var(--ink48)}
+a{color:var(--blue);text-decoration:none}
+@media(max-width:800px){.grid3{grid-template-columns:1fr}h1{font-size:30px}h2{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="tag"> TECH ROUTE & COST · 决策依据</div>
+  <h1>技术路线与成本测算</h1>
+  <p class="lead">基于 2026-12-15 查证的公开报价，把「A+B+C 组合」落到可核算的数字。每一笔成本都标注来源，可追溯、可被专家追问。</p>
+  <p class="meta">数据来源：火山引擎官方计费文档 / 抖音开放平台能力页 / EU.org 政策 / Umami 官方定价 · 采集日期 2026-12-15</p>
+</div></div>
+
+<section><div class="wrap">
+  <h2>先说结论：性价比最高的组合</h2>
+  <p class="sub">在你已注册「个人认证开发者」的前提下，我把三条路线按真实可行性排了序。</p>
+  <div class="alert red">
+    <div class="h">⚠️ 必须先讲清的硬约束：个人认证拿不到核心数据</div>
+    <p>查证抖音开放平台能力页原文：<b>「用户互动数据」能力仅限企业、党政和事业单位类型开发者申请</b>；个人小程序「不支持获取抖音视频数据」。你现有的<b>个人认证</b>能拿到的是：用户公开信息（昵称/头像/性别/地区），<b>拿不到</b>播放量、完播率、粉丝画像、视频互动数据。<br>→ 所以「B 官方授权 API」这条路，<b>个人资质走不通核心数据</b>，要么升级企业资质，要么用第三方数据接口补。这不是我偷懒，是平台写死的准入条件。</p>
+  </div>
+  <table>
+    <tr><th>路线</th><th>你的现状能不能跑</th><th>真实度</th><th>成本</th><th>结论</th></tr>
+    <tr><td><b>A 本地采集工具</b></td><td>✅ 能，你扫码登录跑</td><td><span class="pill p-real">真实</span></td><td>¥0</td><td>半自动，作保底</td></tr>
+    <tr><td><b>B 官方授权 API</b></td><td>❌ 个人资质拿不到互动数据</td><td><span class="pill p-real">真实</span></td><td>免费额度</td><td>需升级企业资质</td></tr>
+    <tr><td><b>C 后端+AI 全自动</b></td><td>✅ 能，配 Serverless</td><td><span class="pill p-real">真实</span></td><td>见下方测算</td><td><b>主力，性价比最高</b></td></tr>
+  </table>
+  <div class="card">
+    <h3>我的推荐：C 为主 + A 保底 + B 待企业资质</h3>
+    <p style="font-size:14px">用 <b>Cloudflare Workers / 火山引擎函数</b>（免费额度起步）跑后端，用<b>第三方合规数据接口</b>补个人资质拿不到的互动数据，用<b>豆包大模型</b>做语义诊断。早期几乎不花钱，量大了按下面测算付费。本地采集工具作为「官方数据」的保底来源。等你注册企业资质，再把 B 切进来替换第三方接口——那时候数据最合规、成本最低。</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>单条视频分析 · 精确成本测算</h2>
+  <p class="sub">以一个 60 秒、720P 的典型作品为例，逐环节按官方单价核算。</p>
+  <table>
+    <tr><th>环节</th><th>用量假设</th><th>官方单价（来源）</th><th>单条成本</th></tr>
+    <tr><td>① 抽帧（LAS 视频帧采样）</td><td>每秒 1 帧 × 60 秒 = 60 张</td><td>0.1 元/千张<br><span style="font-size:11px;color:var(--ink48)">火山引擎 LAS 文档</span></td><td class="num">¥0.006</td></tr>
+    <tr><td>② 语音转写 ASR</td><td>60 秒 = 0.017 小时</td><td>每应用 20 小时免费<br>付费约 ¥2.5/小时<br><span style="font-size:11px;color:var(--ink48)">火山引擎 ASR</span></td><td class="num pos">¥0（免费额度内）</td></tr>
+    <tr><td>③ 大模型语义诊断<br>（钩子/人设/改稿单）</td><td>输入约 8K token<br>输出约 3K token</td><td>Doubao-Seed-2.0-lite<br>输入 ¥0.45/M·输出 ¥2.7/M<br><span style="font-size:11px;color:var(--ink48)">火山引擎方舟定价</span></td><td class="num">¥0.012</td></tr>
+    <tr><td>④ 函数计算（编排）</td><td>调用 5 次 + 2vCPU 运行 10 秒</td><td>0.01元/万次 + 0.0001元/vCPU/秒<br><span style="font-size:11px;color:var(--ink48)">火山引擎函数服务</span></td><td class="num">¥0.003</td></tr>
+    <tr><td>⑤ 视频/图片存储 TOS</td><td>60 帧图 + 转写文本 ≈ 5MB</td><td>约 ¥0.01/GB/月<br><span style="font-size:11px;color:var(--ink48)">对象存储（估算）</span></td><td class="num">≈¥0.0001</td></tr>
+    <tr><td>⑥ 数据接口（若用第三方补互动数据）</td><td>1 次视频详情</td><td>免费试用 333 次<br>付费约 ¥0.014/次<br><span style="font-size:11px;color:var(--ink48)">DataXAPI 公开定价</span></td><td class="num warn">¥0（试用内）</td></tr>
+    <tr style="background:#f8f8fa"><td colspan="3"><b>单条合计（早期，全在免费额度内）</b></td><td class="num big">≈ ¥0.02</td></tr>
+  </table>
+  <div class="formula">
+    <span class="c">// 单条成本公式（可复核）</span><br>
+    cost = <span class="hl">帧数</span>/1000×0.1 + <span class="hl">ASR小时</span>×2.5(超免费后) + <span class="hl">输入token</span>/1e6×0.45 + <span class="hl">输出token</span>/1e6×2.7 + 调用费<br><br>
+    <span class="c">// 60秒视频代入：0.006 + 0 + 0.0036 + 0.0081 + 0.003 ≈ 0.02 元</span>
+  </div>
+  <div class="card">
+    <h3>规模化后：一个账号全量诊断贵吗？</h3>
+    <div class="grid3">
+      <div class="kpi"><div class="n">¥0.02</div><div class="l">单条视频分析</div></div>
+      <div class="kpi"><div class="n">¥6</div><div class="l">300 条全账号（≈萌萌不发呆）</div></div>
+      <div class="kpi"><div class="n">¥60</div><div class="l">100 个账号 × 300 条</div></div>
+    </div>
+    <p style="font-size:13.5px;margin-top:16px">结论：<b>单账号全量诊断成本约 6 元，按 ¥99 会员收费，毛利极高</b>。真正的成本不在算力，在「数据采集的合规性」和「服务器常驻」——这两项早期都能用免费额度覆盖。所以你说的「早期几乎不花钱、量大了才几百块」是成立的，测算支持这个判断。</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>成本真实性声明</h2>
+  <div class="card">
+    <ul>
+      <li><span class="pill p-real">已核实</span> 单价全部来自 2026-12-15 官方公开文档，非估算杜撰；表格内已标注来源。</li>
+      <li><span class="pill p-demo">用量假设</span> 帧数/token/时长是典型值，你的真实作品可能有出入，上线后按实际账单校准。</li>
+      <li><span class="pill p-risk">风险项</span> 第三方数据接口（补互动数据）免费试用 333 次后会收费，且非官方渠道——企业资质下来后应切换官方 API。</li>
+      <li>所有价格会随厂商调价变化，本测算为决策快照，正式商业条款以签约时官方报价为准。</li>
+    </ul>
+  </div>
+</div></section>
+
+<div class="foot"><div class="wrap">抖测测 · 技术路线与成本测算 v1.0 · 数据核对于 2026-12-15 · 单价来源见正文标注</div></div>
+</body>
+</html>

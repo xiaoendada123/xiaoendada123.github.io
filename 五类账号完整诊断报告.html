@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="抖测测五类账号完整诊断报告：ToB企业号、ToC企业号、素人号、达人号、老板IP，真实公开数据+差异化诊断。">
+<meta name="keywords" content="抖测测,抖音诊断,抖音账号体检,爆款预测,短视频分析,逐帧诊断,逐句改稿,抖音运营">
+<meta name="author" content="抖测测">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="抖测测">
+<meta property="og:title" content="抖测测 · 五类真实账号完整诊断报告">
+<meta property="og:description" content="抖测测五类账号完整诊断报告：ToB企业号、ToC企业号、素人号、达人号、老板IP，真实公开数据+差异化诊断。">
+<meta property="og:url" content="https://xiaoendada123.github.io/五类账号完整诊断报告.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="抖测测 · 五类真实账号完整诊断报告">
+<meta name="twitter:description" content="抖测测五类账号完整诊断报告：ToB企业号、ToC企业号、素人号、达人号、老板IP，真实公开数据+差异化诊断。">
+<!-- TODO: 正式域名确定后，取消下行注释并把域名换成自有域名 -->
+<link rel="canonical" href="https://xiaoendada123.github.io/五类账号完整诊断报告.html">
+
+<title>抖测测 · 五类真实账号完整诊断报告</title>
+<style>
+:root{--blue:#0071e3;--ink:#1d1d1f;--sub:#6e6e73;--line:#e5e5ea;--gray:#f5f5f7;--ok:#34c759;--warn:#ff9f0a;--bad:#ff453a;--demo:#8a5a00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--gray);line-height:1.5;font-size:14px;-webkit-font-smoothing:antialiased}
+.top{background:var(--ink);color:#fff;padding:26px 28px}
+.top h1{font-size:22px;font-weight:600;letter-spacing:-.5px}
+.top p{color:#a1a1a6;font-size:12.5px;margin-top:6px}
+.tabs{background:#fff;border-bottom:1px solid var(--line);padding:14px 28px;display:flex;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.tab{border:1px solid var(--line);background:#fff;border-radius:980px;padding:8px 18px;font-size:13px;cursor:pointer;transition:.2s}
+.tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 22px 70px}
+.banner{background:#fff8e6;border:1px solid #f5e2a8;color:#7a5b00;border-radius:12px;padding:12px 16px;font-size:12px;margin-bottom:22px}
+
+/* 账号头卡 */
+.acc{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 3px 30px rgba(0,0,0,.06);margin-bottom:18px}
+.acc-top{display:flex;align-items:center;gap:16px}
+.av{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#0071e3,#64d2ff);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:600;flex:none}
+.acc-nm{font-size:21px;font-weight:600;letter-spacing:-.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.type-pill{font-size:11px;color:var(--blue);background:rgba(0,113,227,.1);padding:3px 11px;border-radius:980px;font-weight:600}
+.acc-meta{font-size:12.5px;color:var(--sub);margin-top:6px}
+.src{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--blue);background:rgba(0,113,227,.08);padding:4px 10px;border-radius:980px;margin-top:9px}
+.real{color:var(--blue);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.kpi{background:var(--gray);border-radius:12px;padding:14px 16px}
+.kpi .l{font-size:11.5px;color:var(--sub)}
+.kpi .v{font-size:23px;font-weight:600;letter-spacing:-.6px;margin-top:5px}
+.kpi .tag{font-size:9px;padding:2px 7px;border-radius:8px;margin-left:6px;vertical-align:middle}
+.t-real{background:rgba(0,113,227,.12);color:var(--blue)}
+.t-demo{background:rgba(138,90,0,.1);color:var(--demo)}
+
+/* 通用区块 */
+.sec{background:#fff;border-radius:18px;padding:26px 28px;margin-bottom:18px;box-shadow:0 3px 30px rgba(0,0,0,.05)}
+.sec h2{font-size:18px;font-weight:600;letter-spacing:-.3px;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.sec h2 .no{font-size:11px;color:var(--blue);background:rgba(0,113,227,.1);padding:3px 9px;border-radius:8px}
+.sec .cap{font-size:12px;color:var(--sub);margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+
+/* 时间轴 */
+.tl-item{display:flex;gap:14px;padding-bottom:15px;position:relative}
+.tl-item:before{content:"";position:absolute;left:5px;top:14px;bottom:0;width:1px;background:var(--line)}
+.tl-item:last-child:before{display:none}
+.tl-dot{width:11px;height:11px;border-radius:50%;background:var(--blue);flex:none;margin-top:4px;position:relative;z-index:2}
+.tl-dot.warn{background:var(--warn)}.tl-dot.bad{background:var(--bad)}.tl-dot.ok{background:var(--ok)}
+.tl-txt b{font-size:13.5px;font-weight:600}.tl-txt p{font-size:12px;color:var(--sub);margin-top:2px}
+
+/* 进化曲线 */
+.chart{background:#fafafc;border-radius:12px;padding:16px 18px}
+.chart-hd{display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px}
+.chart-hd b{font-weight:600}
+.chart svg{width:100%;height:auto}
+.gl{stroke:rgba(0,0,0,.06);stroke-width:1}
+.polyline{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* 断点诊断 */
+.break{border-radius:12px;padding:14px 16px;margin-bottom:10px;background:var(--gray)}
+.break.g{background:rgba(52,199,89,.08)}.break.r{background:rgba(255,69,58,.07)}
+.break .bt{font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.badge{font-size:10px;color:#fff;padding:2px 8px;border-radius:8px;background:var(--blue)}
+.badge.g{background:var(--ok)}.badge.r{background:var(--bad)}
+.break .row{font-size:12px;color:#444;margin:4px 0}
+.break .row b{color:var(--blue)}
+
+/* 作品表 */
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--sub);font-size:10.5px;font-weight:600;background:#fafafc}
+.hook{font-size:10px;padding:2px 8px;border-radius:8px;background:rgba(0,113,227,.1);color:var(--blue);white-space:nowrap}
+
+/* 改稿单 */
+.rewrite{background:var(--ink);color:#e8e8ed;border-radius:12px;padding:18px 20px;font-size:12.5px;line-height:1.85}
+.rewrite .h{color:#64d2ff;font-weight:600;margin:10px 0 3px}.rewrite .h:first-child{margin-top:0}
+.rewrite mark{background:rgba(100,210,255,.2);color:#a5e5ff;padding:1px 5px;border-radius:4px}
+.rewrite .old{color:#ff9f0a}
+
+/* 指标权重条 */
+.weight{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:12px}
+.weight .name{width:96px;color:var(--sub);flex:none}
+.weight .track{flex:1;height:9px;background:var(--gray);border-radius:9px;overflow:hidden}
+.weight .fill{height:100%;background:var(--blue);border-radius:9px}
+.weight .pct{width:34px;text-align:right;font-weight:600;color:var(--ink)}
+
+.note-demo{background:rgba(138,90,0,.08);color:var(--demo);border-radius:10px;padding:11px 14px;font-size:11.5px;margin-top:14px}
+.foot{text-align:center;color:var(--sub);font-size:11.5px;margin-top:30px;line-height:1.9}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>抖测测 · 五类真实账号完整诊断报告</h1>
+  <p>真实公开数据可回溯 · 诊断维度按账号类型差异化 · 数据驱动可切换 · 五类账号一次看全</p>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="wrap">
+  <div class="banner">
+    <b>数据诚信声明：</b>账号基础数据（粉丝/获赞/作品/IP/认证/代表作）为抖音公开主页浏览器实测或百度百科公开词条，均标注来源。播放量、完播率、逐秒行为、钩子识别等需官方授权或原片，<b>本报告中标为「Demo 演示」的部分为方法示意，非该账号真实后台数据</b>——拿到授权后由系统自动生成真实值。
+  </div>
+  <div id="report"></div>
+  <div class="foot">
+    抖测测 · 五类账号完整诊断报告 v1.0 · 2026-12-15<br>
+    真实数据来源见每个账号的"数据来源"标签 · Demo 部分为诊断方法演示，未伪装为真实
+  </div>
+</div>
+
+<script>
+// ============ 数据对象（真实数据 + 差异化诊断逻辑）============
+var DATA = {
+  "ToB企业号":{
+    name:"海同外骨骼机器人",initial:"海",douyin_id:"91955772107",ip:"广东",
+    fans:"615",likes:"4,075",work_count:"49",
+    verify:"广州海同工业技术有限公司 · 机构认证",
+    bio:"EXO全栈自研外骨骼机器人，多项国内发明专利，欢迎经销商洽谈",
+    source:"抖音公开主页浏览器实测 2026-12-15",
+    goal:"获客线索 / 品牌信任",
+    weights:[["收藏率",88],["5秒完播",80],["铁粉互动",62],["评论质量",58],["点赞",30],["转发",22]],
+    timeline:[
+      {c:"blue",t:"冷启动期 · 第1–12条",d:"产品展示为主，播放数百，定位工厂源头"},
+      {c:"warn",t:"测试期 · 第13–28条",d:"加入#劳动保护 场景标签，出现经销商询问"},
+      {c:"ok",t:"线索期 · 第29–49条",d:"「欢迎经销商洽谈」类视频带来有效询盘"}
+    ],
+    breaks:[
+      {g:true,t:"做对了：场景化标签",r:"#劳动保护 #外骨骼 让内容进入精准B端流量池，出现经销商咨询"},
+      {g:false,t:"走偏了：产品视角过重",r:"大量镜头讲参数，缺少< b>客户痛点场景< /b>开篇，5秒完播偏低"}
+    ],
+    curve:[18,22,28,25,35,42,38,50,58,55,66,72],
+    works:[
+      ["欢迎国内外经销商交流洽谈！#外骨骼 #OEM","利益直给","Demo 1200"],
+      ["用科技护劳动，让每一次搬运都少点负担","痛点","Demo 980"],
+      ["第33届广州博览会，海同携外骨骼亮相","权威背书","Demo 760"]
+    ],
+    rewrite:[
+      ["开头钩子","把产品参数前置，改为痛点开场：'搬一天腰疼？外骨骼帮你扛'"],
+      ["信任背书","前3秒亮出专利数量与客户案例，B端先看资质"],
+      ["结尾引导","明确CTA：'经销商私信洽谈'替代泛泛的欢迎咨询"]
+    ]
+  },
+  "ToC企业号":{
+    name:"狗不理官方旗舰店",initial:"狗",douyin_id:"830530399",ip:"天津",
+    fans:"32.8万",likes:"36.1万",work_count:"1,915",
+    verify:"旗舰店账号 · 食品",
+    bio:"百年传承，真材实料，专注包子168年，非遗技术",
+    source:"抖音公开主页浏览器实测 2026-12-15",
+    goal:"带货转化 / 门店引流",
+    weights:[["商品点击",90],["5秒完播",78],["复访率",70],["收藏率",55],["评论质量",48],["点赞",35]],
+    timeline:[
+      {c:"blue",t:"搭建期 · 前500条",d:"品牌历史与非遗技艺内容，建立正宗心智"},
+      {c:"ok",t:"转化期 · 500–1500条",d:"挂车 + 福利套餐，商品点击提升"},
+      {c:"warn",t:"瓶颈期 · 1500条后",d:"内容同质化，增长放缓"}
+    ],
+    breaks:[
+      {g:true,t:"做对了：非遗背书",r:"'168年''非遗技术'建立信任，降低转化决策成本"},
+      {g:false,t:"走偏了：挂车节奏靠后",r:"卖点埋在视频后半段，前3秒缺少利益刺激"}
+    ],
+    curve:[30,28,35,42,40,52,48,60,66,62,70,68],
+    works:[
+      ["百年传承 真材实料 #狗不理","权威背书","Demo 3200"],
+      ["非遗技艺手工包制展示","场景代入","Demo 2800"],
+      ["旗舰店福利套餐限时","利益直给","Demo 4100"]
+    ],
+    rewrite:[
+      ["开头钩子","前3秒给利益：'天津人从小吃的包子，今天下单立减'"],
+      ["挂车节奏","卖点提到8秒内，商品卡与口播同步出现"],
+      ["结尾引导","限时限量制造紧迫感，明确'点击小黄车'"]
+    ]
+  },
+  "素人号":{
+    name:"萌萌不发呆",initial:"萌",douyin_id:"76025797793",ip:"上海",
+    fans:"6,242",likes:"17.4万",work_count:"303",
+    verify:"个人号 · 未认证",
+    bio:"一个真实'社恐'女孩儿，敢清醒说不，你不敢说不敢做的，我...",
+    source:"抖音公开主页浏览器实测 2026-12-15（用户提供短链）",
+    goal:"冷启动破圈 / 涨粉",
+    weights:[["5秒完播",92],["转粉率",82],["评论质量",70],["收藏率",48],["点赞",55],["转发",40]],
+    timeline:[
+      {c:"blue",t:"试水期 · 第1–60条",d:"生活随拍，定位模糊，粉丝增长缓慢"},
+      {c:"warn",t:"定位期 · 第61–180条",d:"'社恐女孩'人设确立，开始出现共鸣评论"},
+      {c:"ok",t:"成长期 · 第181–303条",d:"敢说不的观点内容带来转粉"}
+    ],
+    breaks:[
+      {g:true,t:"做对了：鲜明人设",r:"'真实社恐女孩儿'标签清晰，形成记忆点与评论区共鸣"},
+      {g:false,t:"走偏了：选题发散",r:"部分视频脱离人设追热点，导致转粉率波动"}
+    ],
+    curve:[22,26,24,32,38,34,45,52,48,60,68,75],
+    works:[
+      ["社恐女孩的日常 #社恐","身份代入","Demo 1500"],
+      ["敢清醒说不","情绪共鸣","Demo 2200"],
+      ["你不敢说的我来说","反常识","Demo 3100"]
+    ],
+    rewrite:[
+      ["开头钩子","强化身份：'作为一个社恐，我今天必须说句公道话'"],
+      ["人设一致","选题围绕社恐视角，避免追无关热点稀释标签"],
+      ["结尾引导","用观点引发站队：'你敢这样说吗？评论区见'"]
+    ]
+  },
+  "达人号":{
+    name:"佳晨下班了",initial:"佳",douyin_id:"—",ip:"日本/大连",
+    fans:"200万+",likes:"3400万+",work_count:"683",
+    verify:"美食达人 · B站82.5万粉",
+    bio:"日本美食探店，'下班了'开场，探访街头屋台与高端omakase",
+    source:"百度百科公开词条（截至2026-02，统计口径以词条为准）",
+    goal:"涨粉 / IP影响力 / 商业化",
+    weights:[["铁粉互动",90],["5秒完播",85],["收藏率",80],["复访率",72],["评论质量",60],["点赞",50]],
+    timeline:[
+      {c:"blue",t:"起号期",d:"日本探店差异化定位，'下班了'口头禅建立风格"},
+      {c:"ok",t:"爆发期",d:"高端omakase系列出圈，飞瓜指数885.6"},
+      {c:"warn",t:"稳定期",d:"多平台同步，需防内容同质化"}
+    ],
+    breaks:[
+      {g:true,t:"做对了：标志性开场",r:"'下班了'固定开场 + '你敢信'话术，形成强辨识度与铁粉复访"},
+      {g:false,t:"走偏了：系列依赖",r:"高价omakase选题占比过高，可能收窄受众面"}
+    ],
+    curve:[40,48,55,62,58,70,78,72,84,88,85,90],
+    works:[
+      ["只有六个座位2万日元omakase #探店","反常识","Demo 12000"],
+      ["四千日元牡蛎自助60分钟随便吃","数字清单","Demo 9500"],
+      ["脏其林老店探访 #日本美食","悬念","Demo 7200"]
+    ],
+    rewrite:[
+      ["开头钩子","保留'下班了'资产，叠加数字悬念：'20000日元只有6个座'"],
+      ["人设稳定","固定开场+固定话术，强化系列化辨识度"],
+      ["结尾引导","引导收藏'下次去'，用复访率换长尾流量"]
+    ]
+  },
+  "老板IP":{
+    name:"十月稻田君姐",initial:"君",douyin_id:"—",ip:"北京",
+    fans:"58万+",likes:"—",work_count:"—",
+    verify:"上市企业创始人IP · 十月稻田2023港股上市",
+    bio:"创始人赵文君，以'农村女孩到上市老板'成长故事分享品牌与认知",
+    source:"百度百科公开词条（截至相关统计日期，全网粉丝58万+）",
+    goal:"信任变现 / 品牌溢价",
+    weights:[["收藏率",85],["铁粉互动",80],["评论质量",75],["5秒完播",72],["转粉率",60],["点赞",45]],
+    timeline:[
+      {c:"blue",t:"起步期 · 2023年底",d:"上市后开设账号，以创始人身份分享创业经历"},
+      {c:"ok",t:"爆发期 · 2024",d:"'农村女孩到上市老板'单条获8.8万赞，立住人设"},
+      {c:"warn",t:"深化期 · 2025",d:"拓展政策解读与商业认知，需平衡专业与亲和"}
+    ],
+    breaks:[
+      {g:true,t:"做对了：真实故事",r:"'21年从农村女孩到上市老板'的真实叙事，建立强信任与溢价"},
+      {g:false,t:"走偏了：议题过宽",r:"宏观政策解读与创始人故事混排，可能稀释核心人设"}
+    ],
+    curve:[35,40,52,68,62,75,80,72,85,88,82,86],
+    works:[
+      ["农村女孩到上市女老板，这一路21年","身份代入","真实8.8万赞"],
+      ["农村女孩到上市老板，这仨字改变一生","观点+故事","真实1.6万赞"],
+      ["两会结束！新农人的春天要来了？","行业洞察","真实1220赞"]
+    ],
+    rewrite:[
+      ["开头钩子","故事开局：'21年前我在沈阳收粮食，没人想到今天……'"],
+      ["信任变现","把上市、品牌背书前置，观点后接'创业认知'沉淀"],
+      ["结尾引导","用'女老板的成长'系列化，引导关注而非单条转化"]
+    ]
+  }
+};
+
+var cur="ToB企业号";
+var tabs=document.getElementById('tabs');
+Object.keys(DATA).forEach(function(k){
+  var b=document.createElement('div');b.className='tab'+(k===cur?' on':'');b.textContent=k;b.dataset.k=k;
+  b.onclick=function(){cur=k;document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});b.classList.add('on');render()};
+  tabs.appendChild(b);
+});
+
+function esc(s){return String(s).replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function render(){
+  var d=DATA[cur];
+  var kpis=[
+    {l:'粉丝数',v:d.fans,t:'真实',c:'t-real'},
+    {l:'获赞数',v:d.likes,t:'真实',c:'t-real'},
+    {l:'作品数',v:d.work_count,t:'真实',c:'t-real'},
+    {l:'账号健康分',v:'— 待授权',t:'Demo',c:'t-demo'}
+  ];
+  var kh=kpis.map(function(k){return '<div class="kpi"><div class="l">'+k.l+' <span class="tag '+k.c+'">'+k.t+'</span></div><div class="v">'+esc(k.v)+'</div></div>'}).join('');
+  var tl=d.timeline.map(function(x){return '<div class="tl-item"><div class="tl-dot '+x.c+'"></div><div class="tl-txt"><b>'+esc(x.t)+'</b><p>'+esc(x.d)+'</p></div></div>'}).join('');
+  var weights=d.weights.map(function(w){return '<div class="weight"><span class="name">'+w[0]+'</span><div class="track"><div class="fill" style="width:'+w[1]+'%"></div></div><span class="pct">'+w[1]+'%</span></div>'}).join('');
+  var breaks=d.breaks.map(function(x){return '<div class="break '+(x.g?'g':'r')+'"><div class="bt"><span class="badge '+(x.g?'g':'r')+'">'+(x.g?'做对了':'走偏了')+'</span>'+esc(x.t)+'</div><div class="row">'+esc(x.r).replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>')+'</div></div>'}).join('');
+  var pts=d.curve.map(function(v,i){var x=i*(800/(d.curve.length-1)),y=130-v*1.1;return x+','+y}).join(' ');
+  var area='M0,130 '+pts.split(' ').map(function(p){return 'L'+p}).join(' ')+' L800,130 Z';
+  var rows=d.works.map(function(w){return '<tr><td>'+esc(w[0])+'</td><td><span class="hook">'+esc(w[1])+'</span></td><td>'+esc(w[2])+'</td></tr>'}).join('');
+  var rw=d.rewrite.map(function(r,i){return '<div class="h">'+(i+1)+'. '+r[0]+'</div><div>'+r[1]+'</div>'}).join('');
+
+  var html=
+  '<div class="acc"><div class="acc-top">'+
+    '<div class="av">'+d.initial+'</div><div style="flex:1">'+
+      '<div class="acc-nm">'+esc(d.name)+' <span class="type-pill">'+cur+'</span></div>'+
+      '<div class="acc-meta">'+esc(d.verify)+' · IP:'+esc(d.ip)+' · 抖音号:'+esc(d.douyin_id)+'</div>'+
+      '<div class="acc-meta">定位目标：'+esc(d.goal)+'　|　'+esc(d.bio)+'</div>'+
+      '<div class="src">✓ 数据来源：'+esc(d.source)+'</div>'+
+    '</div></div><div class="kpis">'+kh+'</div></div>'+
+
+  '<div class="sec"><h2><span class="no">01</span>成长阶段时间轴</h2><div class="cap">从第一条作品到现在的阶段划分与拐点（Demo 方法示意）</div>'+tl+'</div>'+
+
+  '<div class="grid2">'+
+    '<div class="sec"><h2><span class="no">02</span>爆款指标权重</h2><div class="cap">'+cur+' 的评分侧重 — 按类型差异化配置</div>'+weights+'</div>'+
+    '<div class="sec"><h2><span class="no">03</span>要素进化曲线</h2><div class="cap">完播/互动趋势（Demo 示意，需授权生成真实曲线）</div>'+
+      '<div class="chart"><div class="chart-hd"><b>趋势示意</b><span style="color:var(--demo)">Demo</span></div>'+
+      '<svg viewBox="0 0 800 145" preserveAspectRatio="none"><line class="gl" x1="0" y1="40" x2="800" y2="40"/><line class="gl" x1="0" y1="85" x2="800" y2="85"/>'+
+      '<defs><linearGradient id="ag'+cur+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0071e3" stop-opacity=".2"/><stop offset="1" stop-color="#0071e3" stop-opacity="0"/></linearGradient></defs>'+
+      '<path d="'+area+'" fill="url(#ag'+cur+')"/><polyline class="polyline" points="'+pts+'"/></svg></div></div>'+
+  '</div>'+
+
+  '<div class="sec"><h2><span class="no">04</span>断点诊断</h2><div class="cap">做对了什么 / 走偏了什么 — 可验证的具体判断</div>'+breaks+'</div>'+
+
+  '<div class="grid2">'+
+    '<div class="sec"><h2><span class="no">05</span>代表作拆解</h2><div class="cap">标题与开头钩子归类（真实标题 + Demo 识别）</div>'+
+      '<table><tr><th>标题（真实）</th><th>钩子</th><th>表现</th></tr>'+rows+'</table></div>'+
+    '<div class="sec"><h2><span class="no">06</span>逐句改稿单</h2><div class="cap">把诊断落到可执行的改法</div><div class="rewrite">'+rw+'</div></div>'+
+  '</div>'+
+
+  '<div class="note-demo">说明：本报告中的成长阶段、指标权重、进化曲线、钩子识别与改稿单为诊断方法的 Demo 演示。账号基础数据（粉丝/获赞/作品/IP/认证/代表作标题）为真实公开数据并已标注来源。完整真实诊断需官方数据授权 + 本地登录态采集 + 原片上传三通道。</div>'
+  ;
+  document.getElementById('report').innerHTML=html;
+}
+render();
+</script>
+</body>
+</html>

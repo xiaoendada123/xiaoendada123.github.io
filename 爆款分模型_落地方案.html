@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<meta name="keywords" content="抖测测,抖音诊断,抖音账号体检,爆款预测,短视频分析,逐帧诊断,逐句改稿,抖音运营">
+<meta name="author" content="抖测测">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="抖测测">
+<meta property="og:title" content="自有爆款预测分 · 落地方案">
+<meta property="og:description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<meta property="og:url" content="https://xiaoendada123.github.io/爆款分模型_落地方案.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="自有爆款预测分 · 落地方案">
+<meta name="twitter:description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<!-- TODO: 正式域名确定后，取消下行注释并把域名换成自有域名 -->
+<link rel="canonical" href="https://xiaoendada123.github.io/爆款分模型_落地方案.html">
+
+<title>自有爆款预测分 · 落地方案</title>
+<style>
+:root{--brand:#4F46E5;--brand2:#06B6D4;--warn:#F59E0B;--ok:#10B981;--bad:#EF4444;--ink:#0F172A;--sub:#64748B;--line:#E8ECF3;--bg:#F4F6FB;--card:#fff;--shadow:0 4px 24px rgba(15,23,42,.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:14px}
+.hero{background:linear-gradient(120deg,#1E1B4B,#312E81 55%,#0E7490);color:#fff;padding:38px 40px}
+.hero .k{font-size:12px;color:#A5B4FC;letter-spacing:2px}
+.hero h1{font-size:30px;margin:6px 0}
+.hero p{color:#C7D2FE;max-width:760px;font-size:13.5px}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 30px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:24px 26px;box-shadow:var(--shadow);margin-bottom:22px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-h .no{font-size:12px;font-weight:800;color:#fff;background:var(--brand);border-radius:7px;padding:4px 9px}
+.sec-h h2{font-size:19px}
+.sec-h .d{font-size:12px;color:var(--sub);margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#F8FAFC;font-size:11.5px;color:var(--sub)}
+td b{color:var(--brand)}
+.pill{font-size:10.5px;padding:2px 8px;border-radius:20px;font-weight:700;white-space:nowrap}
+.p-h{background:#E8F8F1;color:var(--ok)} .p-m{background:#FEF3C7;color:#92400E} .p-l{background:#FDECEC;color:var(--bad)}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.flow .s{background:#EEF2FF;color:var(--brand);border-radius:9px;padding:10px 14px;font-size:12px;font-weight:700}
+.flow .a{color:#94A3B8}
+.formula{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:18px 20px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.9;margin:12px 0}
+.formula .hl{color:#818CF8}.formula .g{color:#34D399}.formula .y{color:#FBBF24}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:1px solid var(--line);border-radius:11px;padding:15px 17px}
+.box h4{font-size:13px;margin-bottom:8px;color:var(--brand)}
+.box ul{padding-left:18px;font-size:12.5px;color:#334155}
+.box li{margin:4px 0}
+.rewrite{border-left:3px solid var(--brand);padding:10px 14px;background:#F8FAFC;border-radius:0 9px 9px 0;margin:10px 0;font-size:12.5px}
+.rewrite .old{color:var(--bad)} .rewrite .new{color:var(--ok);font-weight:700}
+.rewrite .why{color:var(--sub);font-size:11.5px;margin-top:4px}
+.note{font-size:11.5px;color:var(--sub);margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+@media(max-width:760px){.twocol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="k">MODEL SPEC · v1.0</div>
+  <h1>自有爆款预测分 · 落地方案</h1>
+  <p>不抄平台黑盒，而是从「你自己的账号历史 + 同赛道样本」里学出规律：什么样的钩子、封面、结构、时长组合更容易爆——并拆到「哪句话怎么改、怎么剪辑」的可执行指令。</p>
+</div>
+<div class="wrap">
+
+  <div class="card">
+    <div class="sec-h"><span class="no">01</span><h2>双轨关系：这个分和字节模型怎么配合</h2></div>
+    <div class="twocol">
+      <div class="box"><h4>轨道一 · 字节模型分（守正）</h4><ul>
+        <li>依据平台公开的 2026 算法机制（收藏率&gt;复访率&gt;铁粉互动&gt;5秒留存…）</li>
+        <li>回答：内容是否"合规健康"、有没有踩平台规则</li>
+        <li>让专家认可：每项可追溯到公开依据</li>
+        <li>性质：通用基准，所有账号同一套</li>
+      </ul></div>
+      <div class="box"><h4>轨道二 · 自有爆款分（出奇）</h4><ul>
+        <li>依据账号自身历史全样本 + 同赛道对标样本训练</li>
+        <li>回答：这一条"能不能爆、为什么爆"</li>
+        <li>让操盘手/老板买单：越用越准，是私域资产</li>
+        <li>性质：个性化，每个账号一套权重</li>
+      </ul></div>
+    </div>
+    <div class="formula">最终得分 = <span class="hl">α</span> × 字节模型分 + <span class="hl">β</span> × 自有爆款分　<span class="g">// 冷启动期 α=0.6 β=0.4；样本&gt;50条后 α=0.3 β=0.7</span></div>
+    <div class="note">逻辑：数据少时信平台通用规律，数据多了信账号自己的规律。系统自动根据样本量调整 α/β，用户无感。</div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">02</span><h2>样本设计</h2><span class="d">没有好样本，就没有好模型</span></div>
+    <table>
+      <tr><th>要素</th><th>设计</th><th>说明</th></tr>
+      <tr><td><b>正样本（爆款）</b></td><td>播放量 ≥ 该账号近 30 条中位数 × 3，或进入账号历史 Top 20%</td><td>用"相对自己"而非绝对播放，避免大号小号不可比</td></tr>
+      <tr><td><b>负样本（哑火）</b></td><td>播放量 ≤ 中位数 × 0.5，且发布满 7 天（避开慢推流未跑完）</td><td>满 7 天是 2026 新规要求，防止误判</td></tr>
+      <tr><td><b>冷启动样本</b></td><td>账号自身 &lt;30 条时，注入同赛道公开爆款样本（通道C）补足</td><td>新号也能出分，不等数据攒够</td></tr>
+      <tr><td><b>样本量门槛</b></td><td>≥30 条开始出初分，≥50 条切换高置信权重，≥100 条启用细分特征</td><td>分阶段解锁，诚实标注置信度</td></tr>
+      <tr><td><b>时间衰减</b></td><td>越近的作品权重越高（半衰期约 60 天）</td><td>算法在变，近期规律更可信</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">03</span><h2>特征清单</h2><span class="d">四大类 · 共 24 个特征</span></div>
+    <table>
+      <tr><th>类别</th><th>特征</th><th>来源</th><th>可改</th></tr>
+      <tr><td rowspan="8"><b>内容特征</b></td><td>开头钩子类型（8类）、钩子强度分</td><td>语义识别</td><td><span class="pill p-h">可改</span></td></tr>
+      <tr><td>首句文案、信息密度、悬念词</td><td>ASR转写</td><td><span class="pill p-h">可改</span></td></tr>
+      <tr><td>视频时长、前3秒画面类型</td><td>抽帧分析</td><td><span class="pill p-h">可改</span></td></tr>
+      <tr><td>封面风格、文字钉数量与位置</td><td>封面/OCR</td><td><span class="pill p-h">可改</span></td></tr>
+      <tr><td>人设一致性、视觉锤一致度</td><td>跨条对比</td><td><span class="pill p-m">半可改</span></td></tr>
+      <tr><td>BGM 类型、卡点密度</td><td>音频分析</td><td><span class="pill p-h">可改</span></td></tr>
+      <tr><td>收藏引导话术是否存在</td><td>语义识别</td><td><span class="pill p-h">可改</span></td></tr>
+      <tr><td>系列化标记、栏目归属</td><td>语义识别</td><td><span class="pill p-m">半可改</span></td></tr>
+      <tr><td rowspan="4"><b>数据特征</b></td><td>3秒/5秒留存率、完播率</td><td>官方/第三方</td><td><span class="pill p-l">不可改·结果</span></td></tr>
+      <tr><td>收藏率、复访率、铁粉互动率</td><td>官方/第三方</td><td><span class="pill p-l">不可改·结果</span></td></tr>
+      <tr><td>发布后 2h / 24h 增速曲线</td><td>快照采集</td><td><span class="pill p-l">不可改·结果</span></td></tr>
+      <tr><td>流量来源结构（推荐/搜索/同城）</td><td>官方后台</td><td><span class="pill p-l">不可改·结果</span></td></tr>
+      <tr><td rowspan="3"><b>上下文特征</b></td><td>发布时间段、星期</td><td>元数据</td><td><span class="pill p-h">可改</span></td></tr>
+      <tr><td>话题标签、POI、挂车</td><td>元数据</td><td><span class="pill p-h">可改</span></td></tr>
+      <tr><td>账号当前阶段、粉丝量级</td><td>账号主表</td><td><span class="pill p-l">不可改</span></td></tr>
+      <tr><td rowspan="5"><b>结构化特征</b></td><td>叙事结构（问题-方案-证据-引导）</td><td>语义识别</td><td><span class="pill p-h">可改</span></td></tr>
+      <tr><td>镜头切换频率</td><td>抽帧分析</td><td><span class="pill p-h">可改</span></td></tr>
+      <tr><td>口播语速、停顿点</td><td>ASR</td><td><span class="pill p-h">可改</span></td></tr>
+      <tr><td>字幕覆盖率</td><td>OCR</td><td><span class="pill p-h">可改</span></td></tr>
+      <tr><td>情绪曲线（起伏/高潮位置）</td><td>语义+音频</td><td><span class="pill p-m">半可改</span></td></tr>
+    </table>
+    <div class="note">设计要点：<b>可改特征</b>直接对应"运营能动手的地方"，是产品价值的落点；不可改特征用于归因和验证，不进改写建议。</div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">04</span><h2>打分逻辑</h2><span class="d">可解释优先，不追求黑盒精度</span></div>
+    <div class="formula">
+      <span class="hl">爆款分</span> = 100 × σ( w₀ + Σ wᵢ·xᵢ )<br>
+      <span class="g">xᵢ</span> = 特征标准化值　<span class="g">wᵢ</span> = 该账号历史中学到的权重<br>
+      <span class="y">σ</span> = Sigmoid映射，输出 0–100 分
+    </div>
+    <div class="flow">
+      <span class="s">采集样本</span><span class="a">→</span>
+      <span class="s">特征工程</span><span class="a">→</span>
+      <span class="s">训练权重</span><span class="a">→</span>
+      <span class="s">生成分数</span><span class="a">→</span>
+      <span class="s">SHAP归因</span><span class="a">→</span>
+      <span class="s">改写指令</span>
+    </div>
+    <div class="twocol">
+      <div class="box"><h4>模型选择（分阶段）</h4><ul>
+        <li>&lt;50条：加权评分卡（规则+专家权重），可解释、够用</li>
+        <li>50–200条：逻辑回归 / LightGBM，轻量、可解释</li>
+        <li>&gt;200条：LightGBM + SHAP 归因，捕捉非线性</li>
+        <li>全程保留"为什么"：每个分都能拆出 Top3 影响因素</li>
+      </ul></div>
+      <div class="box"><h4>可解释输出（给用户看的话）</h4><ul>
+        <li>"这条 82 分，爆款概率较高"</li>
+        <li>"主要加分：痛点钩子(+12)、收藏引导(+9)、统一视觉锤(+7)"</li>
+        <li>"主要扣分：时长偏长(−6)、无系列标记(−4)"</li>
+        <li>"若把开头改成悬念式，预计 +8 分"</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">05</span><h2>落实到视频：哪句话怎么改 + 怎么剪辑</h2><span class="d">模型的最终产物是"改稿单"</span></div>
+    <p style="font-size:12.5px;color:var(--sub);margin-bottom:10px">系统对每条视频输出一份 <b>改稿单</b>，把分数拆成可执行的文案替换与剪辑指令。下面是真实感示例（对应账号第 82 条哑火作品）：</p>
+
+    <div class="rewrite">
+      <div><b>① 开头首句（钩子重写）</b></div>
+      <div class="old">原句：「震惊！同行都在偷偷用这一招，看完惊呆了」→ 标题党，3秒留存 19%</div>
+      <div class="new">建议：「设备又出故障？先别急着报修，90% 是这个地方」→ 痛点+悬念式，预计 3秒留存 +15pt</div>
+      <div class="why">依据：该账号痛点式钩子历史平均留存 58%，标题党仅 21%（样本 12 条）</div>
+    </div>
+    <div class="rewrite">
+      <div class="old">② 中段注水删减</div>
+      <div class="new">删除第 12–18 秒的产品陈列段（占 20% 时长，无信息增量）</div>
+      <div class="why">依据：该段完播率掉点最陡，且 3 条同类作品在此处流失集中</div>
+    </div>
+    <div class="rewrite">
+      <div class="old">③ 结尾收藏引导缺失</div>
+      <div class="new">第 45 秒加：「这三个检查点建议收藏，下次设备出问题照着查」</td>
+      <div class="why">依据：账号收藏率高的作品 100% 有明确收藏引导；2026 收藏为第一权重</div>
+    </div>
+    <div class="rewrite">
+      <div class="old">④ 剪辑节奏</b></div>
+      <div class="new">镜头切换从 4s/次 加快到 2.5s/次；前 3 秒用故障特写大字幕开场</div>
+      <div class="why">依据：爆款样本平均切镜频率 2.3 秒，明显高于哑火样本</td></tr>
+    </div>
+
+    <div class="formula" style="margin-top:16px">改稿后预测：<span class="y">28分</span> → <span class="g">预计 68–76分</span>　<span style="color:#64748B">（基于同账号相似特征作品的提升幅度）</span></div>
+    <div class="note">剪辑指令会随模型输出结构化字段：<code>cut_points:[秒数]</code>、<code>hook_rewrite:[原句→建议句]</code>、<code>bgm_suggest</code>、<code>caption_template</code>，前端直接渲染成"改稿清单"给运营执行，也可交给剪辑师。</div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">05</span><h2>模型实现路径（给技术团队）</h2></div>
+    <div class="flow">
+      <span class="s">离线训练</span><span class="a">→</span>
+      <span class="s">特征入库</span><span class="a">→</span>
+      <span class="s">推理服务</span><span class="a">→</span>
+      <span class="s">改写建议生成</span><span class="a">→</span>
+      <span class="s">前端渲染</span>
+    </div>
+    <table>
+      <tr><th>环节</th><th>做法</th><th>工具/模型</th></tr>
+      <tr><td><b>起步方案</b></td><td>先不做机器学习，用加权评分卡（人工设定特征权重），快速上线验证</td><td>规则引擎 + 加权公式</td></tr>
+      <tr><td><b>进阶方案</b></td><td>样本够了上轻量模型（如 XGBoost / LightGBM），SHAP 值输出可解释性</td><td>Python + sklearn</td></tr>
+      <tr><td><b>语义特征</b></td><td>钩子类型/叙事结构/改写句子由大模型抽取与生成</td><td>LLM API（DeepSeek/通义等）</td></tr>
+      <tr><td><b>冷启动</b></td><td>用同赛道爆款样本预训练一个通用先验，再随用户数据个性化</td><td>迁移学习思路</td></tr>
+      <tr><td><b>闭环迭代</b></td><td>运营按建议改了 → 新作品数据回流 → 自动验证建议是否有效 → 调整权重</td><td>数据飞轮</td></tr>
+    </table>
+    <div class="note">最重要的一条：<b>每次建议都要能验证对错</b>。系统记录"建议了什么→用户是否采纳→数据是否变好"，这是模型越用越准、也最能打动投资人的"数据飞轮"故事。</div>
+  </div>
+
+  <div style="text-align:center;color:#94A3B8;font-size:11px;margin-top:30px">抖测测 · 爆款分模型方案 v1.0 · 与账号体检原型配套使用</div>
+</div>
+</body>
+</html>

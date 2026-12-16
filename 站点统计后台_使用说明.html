@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<meta name="keywords" content="抖测测,抖音诊断,抖音账号体检,爆款预测,短视频分析,逐帧诊断,逐句改稿,抖音运营">
+<meta name="author" content="抖测测">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="抖测测">
+<meta property="og:title" content="抖测测 · 站点数据后台使用说明">
+<meta property="og:description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<meta property="og:url" content="https://xiaoendada123.github.io/站点统计后台_使用说明.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="抖测测 · 站点数据后台使用说明">
+<meta name="twitter:description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<!-- TODO: 正式域名确定后，取消下行注释并把域名换成自有域名 -->
+<link rel="canonical" href="https://xiaoendada123.github.io/站点统计后台_使用说明.html">
+
+<title>抖测测 · 站点数据后台使用说明</title>
+<style>
+:root{--blue:#0071e3;--ink:#1d1d1f;--ink48:#86868b;--line:#e5e5ea;--bg:#f5f5f7;--ok:#34c759;--amber:#ff9f0a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:56px 24px 80px}
+h1{font-size:40px;letter-spacing:-1.2px;font-weight:700;margin-bottom:10px}
+.sub{font-size:17px;color:var(--ink48);margin-bottom:40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 30px;margin-bottom:18px}
+.card h2{font-size:20px;letter-spacing:-.4px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.card h2 .n{display:inline-flex;width:26px;height:26px;background:var(--blue);color:#fff;border-radius:50%;font-size:13px;align-items:center;justify-content:center}
+label{font-size:13px;color:var(--ink48);display:block;margin:14px 0 6px}
+.val{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;word-break:break-all;position:relative}
+.val b{color:var(--blue)}
+.copy{position:absolute;right:10px;top:8px;font-size:12px;color:var(--blue);border:none;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink48);font-weight:500;width:130px}
+.pill{display:inline-block;font-size:12px;padding:3px 10px;border-radius:12px;background:#e8f9ee;color:#1a8a3c;font-weight:500}
+.pill.a{background:#fff4e5;color:#b26b00}
+.note{background:#fff8e6;border:1px solid #f5d98a;border-radius:12px;padding:15px 18px;font-size:14px;color:#5a4b1f;margin-top:14px}
+.note.g{background:#eefaf2;border-color:#b8e0c8;color:#1a6b3c}
+code{background:var(--bg);padding:1px 6px;border-radius:5px;font-size:13px}
+a{color:var(--blue)}
+ul{margin:8px 0 0 20px}li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>站点数据后台 · 使用说明</h1>
+  <p class="sub">抖测测 网站已升级为带埋点的动态服务，可实时查看访问情况与 DAU / MAU。本页是你的操作速查。</p>
+
+  <div class="card">
+    <h2><span class="n">1</span>三个地址</h2>
+    <label>网站首页（素人已恢复为萌萌不发呆）</label>
+    <div class="val">https://ad50cc641af11f84b.app.workbuddy.host/?sharecode=P3JL5PLWXE<button class="copy" onclick="cp(this)">复制</button></div>
+    <label>数据后台（登录页）</label>
+    <div class="val">https://ad50cc641af11f84b.app.workbuddy.host/admin?sharecode=P3JL5PLWXE<button class="copy" onclick="cp(this)">复制</button></div>
+    <label>管理密码</label>
+    <div class="val"><b>douscope2026</b><button class="copy" onclick="cp(this)">复制</button></div>
+    <div class="note">后台地址必须带 <code>?sharecode=P3JL5PLWXE</code> 才能打开（这是站点的访问凭据）。登录后浏览器会记住，10 分钟内页面每 10 秒自动刷新。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>你能看到什么</h2>
+    <table>
+      <tr><th>实时在线</th><td>近 5 分钟有活动的匿名访客数，顶部绿点闪烁提示 <span class="pill">实时</span></td></tr>
+      <tr><th>DAU</th><td>当日活跃用户数（当天去重访客，含浏览与在线心跳）</td></tr>
+      <tr><th>MAU</th><td>月活跃用户数（近 30 天去重访客）</td></tr>
+      <tr><th>今日 PV / UV</th><td>页面浏览量 / 当日访客数</td></tr>
+      <tr><th>近 7 日 DAU 趋势</th><td>柱状图，鼠标悬停看具体数值</td></tr>
+      <tr><th>页面 / 来源排行</th><td>今日各页面浏览数、流量来源分布</td></tr>
+      <tr><th>实时访问记录</th><td>最近 12 条访客事件（脱敏访客 ID + 页面 + 时间）</td></tr>
+      <tr><th>累计 PV / UV</th><td>上线以来总浏览量与总访客数</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>统计口径说明</h2>
+    <ul>
+      <li><b>匿名访客 ID</b>：每个浏览器首次访问时随机生成并存本地（localStorage），用于去重。同一人换设备/清缓存会算作新访客。</li>
+      <li><b>不采集个人隐私</b>：只记录脱敏 ID、页面路径、来源、事件类型和时间；IP 仅在服务端用于技术排障，不进统计展示。</li>
+      <li><b>心跳机制</b>：页面在前台时每 30 秒上报一次在线状态，用于"实时在线"；切到后台停止。</li>
+      <li><b>DAU / MAU 为去重计数</b>，与传统网站统计口径一致，适合看增长趋势。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">4</span>数据持久化与边界</h2>
+    <div class="note"><b>重要：</b>数据存在发布目录内的 SQLite 数据库（<code>_data/stats.db</code>），随站点一起运行。<b>每次重新发布站点，若沙箱重建，历史数据可能清零</b>。内测期够用；正式长期运营建议接正式数据库（如 Cloudflare D1 / Supabase），我可以帮你迁。</div>
+    <ul>
+      <li>当前为 Flask 开发服务器（内测并发够用）。访客量上来后可换生产级 WSGI（gunicorn）。</li>
+      <li>管理密码可通过环境变量 <code>ADMIN_PASS</code> 修改；改完需重新发布生效。</li>
+      <li>想重置所有数据：删除 <code>_data/stats.db</code> 后重新发布即可。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">5</span>本次同步完成</h2>
+    <div class="note g"><b>素人已恢复</b>：全站素人案例从"河南光头哥"换回<b>萌萌不发呆</b>（抖音号 76025797793 / 上海 24 岁 / 6,242 粉 / 17.4 万赞 / 303 作品，抖音公开主页实测）。已同步：在线诊断页、五类报告、官网 Hero、入口页、数据底座 accounts.json、推广包、成本测算、架构文档及发布站点。</div>
+  </div>
+</div>
+<script>
+function cp(btn){
+  var t=btn.parentElement.textContent.replace('复制','').trim();
+  navigator.clipboard.writeText(t).then(function(){btn.textContent='已复制';setTimeout(function(){btn.textContent='复制'},1500)});
+}
+</script>
+</body>
+</html>

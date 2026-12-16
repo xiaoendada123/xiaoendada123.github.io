@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="抖测测产品前端MVP：数据驱动的抖音账号体检交互原型，账号切换、图表、断点分析、单条视频诊断。">
+<meta name="keywords" content="抖测测,抖音诊断,抖音账号体检,爆款预测,短视频分析,逐帧诊断,逐句改稿,抖音运营">
+<meta name="author" content="抖测测">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="抖测测">
+<meta property="og:title" content="抖测测 · 账号体检系统（可运行版）">
+<meta property="og:description" content="抖测测产品前端MVP：数据驱动的抖音账号体检交互原型，账号切换、图表、断点分析、单条视频诊断。">
+<meta property="og:url" content="https://xiaoendada123.github.io/产品前端_MVP可运行版.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="抖测测 · 账号体检系统（可运行版）">
+<meta name="twitter:description" content="抖测测产品前端MVP：数据驱动的抖音账号体检交互原型，账号切换、图表、断点分析、单条视频诊断。">
+<!-- TODO: 正式域名确定后，取消下行注释并把域名换成自有域名 -->
+<link rel="canonical" href="https://xiaoendada123.github.io/产品前端_MVP可运行版.html">
+
+<title>抖测测 · 账号体检系统（可运行版）</title>
+<style>
+:root{--brand:#4F46E5;--brand2:#06B6D4;--warn:#F59E0B;--ok:#10B981;--bad:#EF4444;--ink:#0F172A;--sub:#64748B;--line:#E8ECF3;--bg:#F4F6FB;--card:#fff;--shadow:0 4px 24px rgba(15,23,42,.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;font-size:14px}
+.app{display:flex;min-height:100vh}
+.side{width:210px;background:#0F172A;color:#fff;flex:none;padding:22px 0;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;align-items:center;gap:10px;padding:0 22px 22px;font-weight:800;font-size:17px}
+.logo .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;font-size:15px}
+.nav-t{padding:14px 22px 6px;font-size:11px;color:#64748B;letter-spacing:1px}
+.nav a{display:flex;align-items:center;gap:11px;padding:10px 22px;color:#94A3B8;font-size:13.5px;text-decoration:none;border-left:2px solid transparent;cursor:pointer}
+.nav a.on{color:#fff;background:rgba(79,70,229,.18);border-left-color:#818CF8}
+.nav a .ic{width:16px;text-align:center}
+.main{flex:1;min-width:0}
+.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:9}
+.tb-l{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.tb-l b{color:var(--ink)}
+.tb-r{display:flex;align-items:center;gap:10px}
+select,button{font-family:inherit}
+.sel{border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12.5px;background:#fff;color:var(--ink);cursor:pointer;max-width:200px}
+.btn{background:var(--brand);color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:12.5px;font-weight:600;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn:hover{opacity:.9}
+.wrap{max-width:1080px;margin:0 auto;padding:30px 32px 60px}
+h1{font-size:26px;letter-spacing:-.5px}
+.muted{color:var(--sub)}
+.hero{background:linear-gradient(120deg,#1E1B4B,#312E81 55%,#0E7490);border-radius:18px;padding:26px 28px;color:#fff;display:flex;gap:26px;align-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-top:20px}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.06)}
+.avatar{width:74px;height:74px;border-radius:18px;background:linear-gradient(135deg,#F59E0B,#EF4444);display:grid;place-items:center;font-size:28px;font-weight:800;border:3px solid rgba(255,255,255,.35);flex:none}
+.hero-i{flex:1;min-width:0}
+.hero-i .nm{font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.18);font-weight:600}
+.tag.b{background:#F59E0B;color:#3b2600}
+.hero-meta{display:flex;gap:26px;margin-top:12px;flex-wrap:wrap}
+.hero-meta div{font-size:12px;color:#C7D2FE}
+.hero-meta b{display:block;font-size:19px;color:#fff;font-weight:800}
+.score-box{text-align:center;flex:none;position:relative;z-index:2}
+.score-num{font-size:44px;font-weight:800;line-height:1}
+.score-num small{font-size:15px;opacity:.8}
+.score-lb{font-size:11.5px;color:#C7D2FE;margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px 18px;box-shadow:var(--shadow);cursor:default;transition:transform .15s}
+.kpi:hover{transform:translateY(-2px)}
+.kpi .lab{font-size:12px;color:var(--sub);display:flex;justify-content:space-between;align-items:center}
+.kpi .val{font-size:25px;font-weight:800;margin-top:8px}
+.kpi .delta{font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px}
+.up{color:var(--ok);background:#E8F8F1}.down{color:var(--bad);background:#FDECEC}.flat{color:var(--sub);background:#F1F3F7}
+.kpi .note{font-size:11px;color:var(--sub);margin-top:6px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.sec-h .no{font-size:12px;font-weight:800;color:var(--brand);background:#EEF2FF;border-radius:6px;padding:3px 8px}
+.sec-h h2{font-size:18px}
+.sec-h .desc{font-size:12px;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:var(--shadow)}
+.tl{position:relative;padding-left:8px}
+.tl-line{position:absolute;left:20px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--brand),var(--brand2))}
+.stage{position:relative;padding:0 0 22px 46px}
+.stage:last-child{padding-bottom:0}
+.dot{position:absolute;left:6px;top:4px;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--brand);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--brand);z-index:2}
+.dot.warn{border-color:var(--warn);color:var(--warn)}.dot.ok{border-color:var(--ok);color:var(--ok)}
+.stage .st-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stage .st-h b{font-size:14.5px}
+.stage .rg{font-size:11px;color:var(--sub);background:#F1F3F7;padding:2px 8px;border-radius:5px}
+.stage .st-body{font-size:12.5px;color:#475569;margin-top:6px}
+.stage .st-body em{font-style:normal;color:var(--brand);font-weight:700}
+.stage .st-body .bad-t{color:var(--bad);font-weight:700}.stage .st-body .ok-t{color:var(--ok);font-weight:700}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--sub)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+svg{width:100%;height:auto;display:block;touch-action:none}
+.axis{font-size:10px;fill:#94A3B8}.grid{stroke:#EEF1F6;stroke-width:1}
+.pt-note{font-size:9.5px;fill:#475569}
+.tip{position:fixed;pointer-events:none;background:#0F172A;color:#fff;font-size:11.5px;padding:9px 12px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .1s;z-index:99;line-height:1.7;min-width:150px}
+.tip b{color:#818CF8}
+.breaks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.bk{border:1px solid var(--line);border-radius:13px;padding:16px 18px;background:#fff;cursor:pointer;transition:box-shadow .15s}
+.bk:hover{box-shadow:0 6px 20px rgba(79,70,229,.12)}
+.bk .top{display:flex;align-items:center;gap:10px}
+.bk .ep{font-size:11px;font-weight:800;color:#fff;background:var(--brand);padding:3px 9px;border-radius:6px}
+.bk .ep.g{background:var(--ok)}.bk .ep.r{background:var(--bad)}.bk .ep.y{background:var(--warn)}
+.bk .ttl{font-size:14px;font-weight:700}
+.bk .row{display:flex;gap:8px;font-size:12px;margin-top:7px;align-items:flex-start}
+.bk .row .k{flex:none;width:52px;font-weight:700;color:var(--sub)}
+.bk .row .v{color:#334155}.bk .row .v b{color:var(--brand)}
+.bk .detail{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:#475569}
+.bk.open .detail{display:block}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:11px;color:var(--sub);font-weight:700;background:#F8FAFC;cursor:pointer;user-select:none}
+th:hover{color:var(--brand)}
+td b{color:var(--brand)}
+.pill{font-size:10.5px;padding:2px 8px;border-radius:20px;font-weight:700;white-space:nowrap}
+.pill.up{background:#E8F8F1;color:var(--ok)}.pill.down{background:#FDECEC;color:var(--bad)}.pill.mid{background:#FEF3C7;color:#92400E}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filters .sel{padding:7px 10px;font-size:12px}
+.row-hover tbody tr{cursor:pointer}
+.row-hover tbody tr:hover{background:#F8FAFC}
+.tpl{background:#0F172A;color:#E2E8F0;border-radius:13px;padding:18px 20px;font-size:12.5px;line-height:1.9}
+.tpl .h{color:#818CF8;font-weight:800;margin:10px 0 2px}.tpl .h:first-child{margin-top:0}
+.tpl mark{background:rgba(129,140,248,.25);color:#C7D2FE;padding:1px 5px;border-radius:4px}
+.act{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.act:last-child{border-bottom:none}
+.act .no{width:24px;height:24px;border-radius:7px;background:#EEF2FF;color:var(--brand);font-weight:800;font-size:12px;display:grid;place-items:center;flex:none}
+.act .tx{font-size:12.5px;color:#334155}.act .tx b{color:var(--ink)}
+.foot{text-align:center;color:#94A3B8;font-size:11px;margin-top:40px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:16px;max-width:720px;width:100%;max-height:88vh;overflow:auto;padding:26px 28px;box-shadow:0 24px 64px rgba(0,0,0,.3)}
+.modal-box h3{font-size:18px;margin-bottom:4px}
+.modal-box .sub{font-size:12px;color:var(--sub);margin-bottom:18px}
+.modal-close{float:right;cursor:pointer;color:var(--sub);font-size:22px;line-height:1}
+.mscore{display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,#EEF2FF,#ECFEFF);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.mscore .big{font-size:40px;font-weight:800;color:var(--brand)}
+.mscore .why{font-size:12px;color:#334155}
+.sec2{font-size:13px;font-weight:800;margin:16px 0 8px;color:var(--ink)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg span{font-size:11px;padding:5px 9px;border-radius:7px;background:#F1F3F7;color:#334155;border-left:3px solid var(--brand)}
+.seg span.hot{background:#FEF3C7;border-left-color:var(--warn)}
+.rewrite{background:#F8FAFC;border-left:3px solid var(--brand);border-radius:0 9px 9px 0;padding:11px 14px;margin:9px 0;font-size:12.5px}
+.rewrite .old{color:var(--bad)}.rewrite .new{color:var(--ok);font-weight:700}.rewrite .why{color:var(--sub);font-size:11.5px;margin-top:4px}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:11px 20px;border-radius:10px;font-size:12.5px;opacity:0;transition:opacity .25s;z-index:100}
+.toast.show{opacity:1}
+@media(max-width:820px){.side{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.breaks{grid-template-columns:1fr}.hero{flex-wrap:wrap}.wrap{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><span class="mark">抖</span> 抖测测</div>
+    <div class="nav-t">工作台</div>
+    <nav class="nav">
+      <a data-v="overview"><span class="ic">◈</span> 概览</a>
+      <a data-v="report" class="on"><span class="ic">▤</span> 账号体检</a>
+      <a data-v="single"><span class="ic">▷</span> 单条诊断</a>
+    </nav>
+    <div class="nav-t">分析</div>
+    <nav class="nav">
+      <a data-v="curve"><span class="ic">⌁</span> 要素进化</a>
+      <a data-v="tpl"><span class="ic">✎</span> 文案实验室</a>
+    </nav>
+    <div class="nav-t">管理</div>
+    <nav class="nav">
+      <a data-v="about"><span class="ic">⚙</span> 关于本演示</a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="tb-l">账号体检 / <b id="tbName">—</b> / <span>报告</span> <span style="font-size:10px;background:#FEF3C7;color:#92400E;padding:2px 8px;border-radius:5px;font-weight:700">可运行原型</span></div>
+      <div class="tb-r">
+        <select class="sel" id="accSel" title="切换账号"></select>
+        <button class="btn ghost" id="btnTpl">报告文案</button>
+        <button class="btn" id="btnExport">导出报告</button>
+      </div>
+    </div>
+    <div class="wrap" id="view"></div>
+  </div>
+</div>
+
+<div class="tip" id="tip"></div>
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ 数据层：多账号示意数据（可替换为真实采集数据） ============ */
+const DB = {
+ "精密机械老周": {
+   type:"ToB 企业号", avatar:"周", fans:"18.6万", works:108, play:"23.4万", fRate:"3.1%", first:"2025.03.12", score:76, level:"良好",
+   kpis:[
+     {lab:"完播率",val:"31.5%",delta:"↑ 8.2pt",cls:"up",note:"行业基准 22% · 优于大盘"},
+     {lab:"收藏率",val:"5.8%",delta:"↑ 2.1pt",cls:"up",note:"2026 算法第一权重"},
+     {lab:"平均互动率",val:"4.2%",delta:"↓ 1.4pt",cls:"down",note:"近 10 条走低，需关注"},
+     {lab:"爆款率",val:"11%",delta:"↑ 3 条",cls:"up",note:"12 条破 10 万播放"}
+   ],
+   stages:[
+     {n:1,c:"",t:"冷启动摸索期",rg:"第 1–15 条 · 03.12–04.10",b:'清一色「自我介绍 + 产品陈列」开头，3秒留存不足 20%。<span class="bad-t">问题：无钩子、无信息增量</span>，播放长期卡在 200–500。'},
+     {n:2,c:"ok",t:"钩子测试期",rg:"第 16–40 条 · 04.11–06.02",b:'开始测试痛点式开头。第 <em>23 条</em>「设备坏了别急着报修」首次破万，验证「痛点+悬念」方向有效。'},
+     {n:3,c:"ok",t:"爆发增长期",rg:"第 41–75 条 · 06.03–09.18",b:'锁定「故障案例 + 解决方案」内容公式，第 <em>68 条</em> 破 50 万播放，粉丝从 2 万冲到 12 万。<span class="ok-t">视觉锤：统一车间场景 + 工装蓝</span>。'},
+     {n:4,c:"warn",t:"平台震荡期",rg:"第 76–95 条 · 09.19–11.20",b:'内容重复、标题党回潮，第 <em>82 条</em> 播放断崖跌至 3000。<span class="bad-t">人设摇摆、为完播注水、丢掉收藏引导</span>。'},
+     {n:5,c:"ok",t:"转型回升期",rg:"第 96–108 条 · 11.21–至今",b:'加入老板出镜与观点输出，第 <em>101 条</em> 回升。处于新一轮上升通道，但更新频率下降需警惕。'}
+   ],
+   curve:{
+     s3:[25,24,23,20,15,12,9,8,9,13,18,20,15,12,9],
+     fav:[28,27,26,24,20,16,13,12,14,19,24,26,21,17,15],
+     done:[26,25,24,21,16,13,10,9,10,15,20,22,16,13,11],
+     inter:[27,26,25,22,18,15,12,11,12,17,21,23,19,16,15]
+   },
+   marks:[{x:4,y:15,txt:"第23条 破万"},{x:8,y:8,txt:"第68条 巅峰"},{x:11,y:20,txt:"第82条 断崖"},{x:13,y:12,txt:"第101条 回升"}],
+   breaks:[
+     {ep:"做对了",c:"g",ttl:"第 23 条 · 首次破万",rows:[["证据","3秒留存 62%，完播率 38%，播放 1.2 万"],["归因","开头用<b>「痛点+悬念」</b>钩子，替代自我介绍"],["沉淀","该钩子被后续验证有效，纳入内容公式"]],detail:'完整拆解：前3秒问句「设备又出故障？」直击痛点，第4秒抛出「90%是这个地方」制造信息缺口。画面用近景故障特写降低认知摩擦。'},
+     {ep:"做对了",c:"g",ttl:"第 68 条 · 爆款巅峰",rows:[["证据","播放 52 万，收藏率 9.3%，涨粉 1.8 万"],["归因","「故障案例+解决方案」+ <b>统一视觉锤</b> + 收藏引导"],["沉淀","收藏率新高，触发 7 天长尾推流"]],detail:'首次出现完整「问题-方案-证据-引导」四段结构，结尾「建议收藏，下次照着查」直接拉动收藏率到 9.3%。'},
+     {ep:"走偏了",c:"r",ttl:"第 82 条 · 播放断崖",rows:[["证据","播放跌至 3000，收藏率降到 1.2%"],["归因","标题党 + 注水 + <b>人设摇摆</b>（模仿剧情号）"],["改法","回归案例公式，删注水段，重装收藏引导"]],detail:'开头「震惊！同行都在偷偷用这招」是典型标题党，与账号专业人设冲突，铁粉完播率骤降，未能通过冷启动赛马。'},
+     {ep:"待优化",c:"y",ttl:"第 96–108 条 · 转型期",rows:[["证据","数据回升但更新频率降 40%，互动率下滑"],["归因","老板出镜带来新鲜感，但<b>系列化不足</b>"],["改法","固定每周 3 更，打造「老周拆机」系列"]],detail:'老板IP带来信任溢价，但缺乏固定栏目与追更钩子，铁粉互动未形成习惯，需系列化承接。'}
+   ],
+   videos:[
+     {id:"#108",title:"设备又坏了？先看这3个地方",hook:"痛点式",play:"8.6万",done:"34%",fav:"6.1%",score:82,tag:"up",tagTxt:"优"},
+     {id:"#82",title:"震惊！同行都在偷偷用这招",hook:"标题党",play:"3000",done:"19%",fav:"1.2%",score:28,tag:"down",tagTxt:"差"},
+     {id:"#68",title:"一台用了8年的机器，拆开后…",hook:"反常识",play:"52万",done:"41%",fav:"9.3%",score:96,tag:"up",tagTxt:"爆款"},
+     {id:"#23",title:"设备坏了别急着报修",hook:"痛点式",play:"1.2万",done:"38%",fav:"5.5%",score:85,tag:"up",tagTxt:"优"},
+     {id:"#55",title:"这个零件别乱换，教你省钱",hook:"利益直给",play:"6.8万",done:"33%",fav:"7.0%",score:79,tag:"mid",tagTxt:"良"}
+   ],
+   actions:[
+     "<b>恢复案例内容公式</b>——停用标题党，回到已验证的「故障案例+解决方案」，预计完播率 +5pt。",
+     "<b>固化「老周拆机」系列</b>——统一片头视觉锤与栏目名，提升追更与铁粉互动。",
+     "<b>重装收藏引导</b>——结尾 3 秒加「收藏备用」话术，收藏率从 5.8% 拉回 9%。",
+     "<b>稳定更新节奏</b>——每周 3 更，修复近 10 条更新频率下降 40% 的问题。"
+   ],
+   diag:{score:28,why:"无钩子 + 人设冲突 + 缺收藏引导",plus:["选题有话题性(+3)","画面清晰(+2)"],minus:["标题党扣(−15)","注水20秒(−8)","人设摇摆(−6)","无收藏引导(−6)"],segs:["0-3s 震惊式开头(低留存)","4-12s 铺垫冗长","13-32s 产品陈列(注水)","33-45s 无引导结尾"],rw:[
+     {old:"「震惊！同行都在偷偷用这一招，看完惊呆了」",new:"「设备又出故障？先别急着报修，90% 是这个地方」",why:"痛点+悬念式，该账号痛点钩子历史留存 58%，标题党仅 21%"},
+     {old:"第 12–18 秒产品陈列段（占 20% 时长）",new:"整段删除，镜头切近故障特写",why:"该段完播掉点最陡，3 条同类作品在此处流失集中"},
+     {old:"结尾无收藏引导",new:"第 45 秒加「这三个检查点建议收藏，下次照着查」",why:"账号高收藏作品 100% 有明确收藏引导"}
+   ]}
+ },
+ "家常菜阿敏": {
+   type:"ToC 企业号", avatar:"敏", fans:"42.3万", works:203, play:"890万", fRate:"2.4%", first:"2024.08.20", score:68, level:"及格",
+   kpis:[
+     {lab:"完播率",val:"26.8%",delta:"↑ 3.1pt",cls:"up",note:"行业基准 25% · 接近大盘"},
+     {lab:"收藏率",val:"4.1%",delta:"↑ 0.8pt",cls:"up",note:"菜谱类内容天然高收藏"},
+     {lab:"平均互动率",val:"6.3%",delta:"↑ 0.6pt",cls:"up",note:"评论区活跃，家常话题易互动"},
+     {lab:"爆款率",val:"8%",delta:"↓ 2 条",cls:"down",note:"近 10 条爆款减少"}
+   ],
+   stages:[
+     {n:1,c:"",t:"起号期",rg:"第 1–30 条",b:'家常菜随手拍，画质参差。<span class="bad-t">问题：无封面规范、无记忆点</span>，播放数百。'},
+     {n:2,c:"ok",t:"垂直期",rg:"第 31–90 条",b:'聚焦「10分钟家常菜」，第 <em>40 条</em> 蒸蛋教程破 30 万，验证了「教程+成品特写」公式。'},
+     {n:3,c:"ok",t:"爆发期",rg:"第 91–160 条",b:'系列化「一分钟硬菜」，粉丝破 30 万。<span class="ok-t">视觉锤：固定暖光厨房 + 成品大特写</span>。'},
+     {n:4,c:"warn",t:"疲劳期",rg:"第 161–203 条 · 至今",b:'菜式重复、缺新意，播放与互动双降。<span class="bad-t">需开发新系列或人物元素</span>。'}
+   ],
+   curve:{
+     s3:[30,28,25,22,18,15,12,11,12,16,20,22,20,18,17],
+     fav:[24,23,22,20,18,16,14,13,14,17,20,22,20,18,17],
+     done:[28,27,25,22,19,16,14,13,14,18,22,24,21,19,18],
+     inter:[26,25,24,22,20,18,16,15,16,19,22,24,22,20,19]
+   },
+   marks:[{x:5,y:18,txt:"第40条 起量"},{x:10,y:11,txt:"第120条 巅峰"},{x:14,y:17,txt:"近期 疲软"}],
+   breaks:[
+     {ep:"做对了",c:"g",ttl:"第 40 条 · 教程破圈",rows:[["证据","播放 18 万，收藏率 8.5%"],["归因","<b>步骤清晰+成品诱人</b>，强收藏价值"],["沉淀","教程类成为主打"]],detail:'「3步做出饭店级蒸蛋」结构清晰，成品特写刺激收藏，收藏率远高于情绪类内容。'},
+     {ep:"走偏了",c:"r",ttl:"第 170 条 · 互动下滑",rows:[["证据","评论率降到 1.1%"],["归因","选题重复、<b>缺互动钩子</b>"],["改法","结尾加选择题引导评论"]],detail:'连续 5 条同类型教程，用户审美疲劳，需在结尾抛「你更喜欢哪种做法」类问题。'}
+   ],
+   videos:[
+     {id:"#203",title:"3步做出饭店级蒸蛋",hook:"教程式",play:"9.2万",done:"35%",fav:"8.1%",score:80,tag:"up",tagTxt:"优"},
+     {id:"#170",title:"家常炒菜的5个技巧",hook:"清单式",play:"2.1万",done:"22%",fav:"3.2%",score:52,tag:"mid",tagTxt:"良"},
+     {id:"#120",title:"这道菜我做了100遍",hook:"反常识",play:"31万",done:"40%",fav:"9.0%",score:93,tag:"up",tagTxt:"爆款"}
+   ],
+   actions:[
+     "<b>开发新系列</b>——「周末亲子厨房」引入人物元素，缓解菜式疲劳。",
+     "<b>结尾加互动钩子</b>——抛选择题引导评论，把互动率拉回 7%。",
+     "<b>强化封面规范</b>——成品大特写 + 数字标题，提升点击率。"
+   ]
+ },
+ "创业老陈": {
+   type:"老板IP", avatar:"陈", fans:"9.8万", works:76, play:"156万", fRate:"4.5%", first:"2025.06.01", score:83, level:"优秀",
+   kpis:[
+     {lab:"完播率",val:"38.2%",delta:"↑ 5.0pt",cls:"up",note:"观点类内容高留存"},
+     {lab:"收藏率",val:"7.3%",delta:"↑ 1.8pt",cls:"up",note:"干货观点强收藏"},
+     {lab:"平均互动率",val:"8.1%",delta:"↑ 2.2pt",cls:"up",note:"评论区讨论活跃"},
+     {lab:"爆款率",val:"18%",delta:"↑ 5 条",cls:"up",note:"14 条破 10 万播放"}
+   ],
+   stages:[
+     {n:1,c:"",t:"试水期",rg:"第 1–12 条",b:'口播讲行业观点，画面单一。<span class="bad-t">问题：无视觉锤、人设立不住</span>。'},
+     {n:2,c:"ok",t:"人设确立期",rg:"第 13–35 条",b:'固定「办公室+白板」场景，第 <em>21 条</em>观点视频破 10 万，老板IP成型。'},
+     {n:3,c:"ok",t:"信任变现期",rg:"第 36–76 条",b:'观点+案例+私域引导，转粉率 4.5%，<span class="ok-t">私信转化稳定</span>。'}
+   ],
+   curve:{
+     s3:[22,21,19,16,13,11,9,10,13,10,8,9,11,10,9],
+     fav:[26,25,23,19,15,12,10,11,14,11,9,10,12,11,10],
+     done:[24,23,20,17,14,12,10,11,14,11,9,10,12,11,10],
+     inter:[25,23,20,16,13,10,9,10,13,10,8,9,11,10,9]
+   },
+   marks:[{x:5,y:11,txt:"第21条 立人设"},{x:8,y:10,txt:"第50条 高转化"}],
+   breaks:[
+     {ep:"做对了",c:"g",ttl:"第 21 条 · 人设成型",rows:[["证据","播放 12 万，转粉率 6%"],["归因","<b>鲜明观点+固定场景</b>，视觉锤统一"],["沉淀","确立老板专家人设"]],detail:'「别再迷信低价获客」观点犀利，配合白板推演，专业感强，转发率高。'}
+   ],
+   videos:[
+     {id:"#76",title:"2026年创业还有机会吗",hook:"观点式",play:"15万",done:"42%",fav:"8.8%",score:91,tag:"up",tagTxt:"爆款"},
+     {id:"#21",title:"别再迷信低价获客",hook:"反常识",play:"12万",done:"40%",fav:"7.5%",score:88,tag:"up",tagTxt:"优"}
+   ],
+   actions:[
+     "<b>增加系列栏目</b>——「老陈创业问答」固定每周更新，强化追更。",
+     "<b>私域引导优化</b>——在评论区置顶引导，提升线索转化。"
+   ]
+ }
+};
+
+/* ============ 状态 ============ */
+const state={acc:"精密机械老周",view:"report",sortKey:"score",sortDir:-1,hookFilter:"all"};
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+/* ============ 通用 UI ============ */
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800);}
+function accInit(){
+  const sel=$("#accSel");sel.innerHTML=Object.keys(DB).map(k=>`<option value="${k}">${k} · ${DB[k].type}</option>`).join("");
+  sel.value=state.acc;sel.onchange=e=>{state.acc=e.target.value;$("#tbName").textContent=state.acc;render();toast("已切换到："+state.acc);};
+  $("#tbName").textContent=state.acc;
+  $$(".nav a").forEach(a=>a.onclick=()=>{$$(".nav a").forEach(x=>x.classList.remove("on"));a.classList.add("on");state.view=a.dataset.v;render();});
+  $("#btnExport").onclick=()=>{toast("正在生成报告…");setTimeout(()=>window.print(),400);};
+  $("#btnTpl").onclick=showTpl;
+}
+function closeModal(){ $("#modal").classList.remove("show"); }
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
+
+/* ============ 视图渲染 ============ */
+function render(){
+  const v=state.view;
+  if(v==="report") renderReport();
+  else if(v==="curve") renderCurveOnly();
+  else if(v==="single") renderSingle();
+  else if(v==="tpl") renderTpl();
+  else if(v==="overview") renderOverview();
+  else if(v==="about") renderAbout();
+  bindChartHover();
+}
+
+function headHTML(d){return `
+  <div class="crumb" style="font-size:12px;color:var(--sub);margin-bottom:14px">账号体检报告 · 系统自动生成 · 示意数据</div>
+  <h1>账号成长全周期体检</h1>
+  <p class="muted" style="font-size:13px;margin-top:4px">从第一条作品到今天，逐条拆解「做对了什么 / 走偏了什么 / 下一步怎么改」</p>
+  <div class="hero">
+    <div class="avatar">${d.avatar}</div>
+    <div class="hero-i">
+      <div class="nm">${state.acc} <span class="tag b">${d.type}</span> <span class="tag">已授权</span></div>
+      <div class="hero-meta">
+        <div><b>${d.fans}</b>粉丝</div><div><b>${d.works}</b>作品</div>
+        <div><b>${d.play}</b>总播放</div><div><b>${d.fRate}</b>转粉率</div>
+        <div><b>${d.first}</b>首条发布</div>
+      </div>
+    </div>
+    <div class="score-box"><div class="score-num">${d.score}<small>/100</small></div><div class="score-lb">账号健康分 · ${d.level}</div></div>
+  </div>
+  <div class="kpis">${d.kpis.map(k=>`<div class="kpi"><div class="lab">${k.lab} <span class="delta ${k.cls}">${k.delta}</span></div><div class="val">${k.val}</div><div class="note">${k.note}</div></div>`).join("")}</div>`;}
+
+function renderReport(){
+  const d=DB[state.acc];
+  $("#view").innerHTML=headHTML(d)+`
+  ${section(1,"成长阶段时间轴","自动识别关键阶段与拐点",stageHTML(d))}
+  ${section(2,"核心要素进化曲线","逐条作品指标走势 · 悬停查看原值",curveCardHTML(d))}
+  ${section(3,"关键断点诊断","决定性节点 · 点击展开完整拆解",breakHTML(d))}
+  ${section(4,"作品逐条诊断清单","字段示意 · 可筛选/排序/点击看单条",videoHTML(d))}
+  ${section(5,"下一步行动清单","按优先级排序 · 预计带来提升",actionHTML(d))}
+  <div class="foot">抖测测 · 可运行原型 v0.2 ｜ 数据为示意，结构已按真实采集字段设计 ｜ 打印/导出请使用右上角按钮</div>`;
+  bindVideoTable();bindBreak();
+}
+
+function section(no,title,desc,body){return `<div class="sec"><div class="sec-h"><span class="no">${String(no).padStart(2,"0")}</span><h2>${title}</h2><span class="desc">${desc}</span></div>${body}</div>`;}
+
+function stageHTML(d){return `<div class="card"><div class="tl"><div class="tl-line"></div>${d.stages.map(s=>`<div class="stage"><div class="dot ${s.c}">${s.n}</div><div class="st-h"><b>${s.t}</b><span class="rg">${s.rg}</span></div><div class="st-body">${s.b}</div></div>`).join("")}</div></div>`;}
+
+function curveCardHTML(d){return `<div class="card">
+  <div class="chart-head">
+    <div style="font-size:12px;color:var(--sub)">横轴：作品序号 · 纵轴：归一化得分（数值越低=该指标越好，曲线下沉代表改善）</div>
+    <div class="legend"><span><i style="background:#4F46E5"></i>3秒留存</span><span><i style="background:#F59E0B"></i>收藏率</span><span><i style="background:#10B981"></i>完播率</span><span><i style="background:#EF4444"></i>互动率</span></div>
+  </div>
+  ${curveSVG(d)}
+  <p style="font-size:11px;color:var(--sub);margin-top:6px">▸ 已接通交互：鼠标移入曲线区域，浮层显示对应作品的四类指标示意值。正式版将对接真实作品数据。</p>
+</div>`;}
+
+function curveSVG(d){
+  const W=1000,H=320,L=60,R=20,T=30,B=30;
+  const pw=W-L-R, ph=H-T-B, n=d.curve.s3.length;
+  const x=i=>L+i*(pw/(n-1));
+  const y=v=>T+(100-v)/100*ph;
+  const pts=arr=>arr.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const lines=[["#4F46E5",d.curve.s3],["#F59E0B",d.curve.fav],["#10B981",d.curve.done],["#EF4444",d.curve.inter]];
+  const marks=(d.marks||[]).map(m=>`<circle cx="${x(m.x)}" cy="${y(m.y)}" r="5" fill="#fff" stroke="#0F172A" stroke-width="2"/><text class="pt-note" x="${x(m.x)-30}" y="${y(m.y)-12}">${m.txt}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" id="curveSvg">
+    ${[0,25,50,75,100].map(g=>`<line class="grid" x1="${L}" y1="${y(g)}" x2="${W-R}" y2="${y(g)}"/><text class="axis" x="${L-30}" y="${y(g)+3}">${g}</text>`).join("")}
+    <text class="axis" x="${L}" y="${H-6}">第1条</text><text class="axis" x="${L+pw/2-20}" y="${H-6}">第${Math.round(n/2)}条</text><text class="axis" x="${W-R-40}" y="${H-6}">第${d.works}条</text>
+    ${lines.map(([c,a])=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" points="${pts(a)}"/>`).join("")}
+    ${marks}
+    <rect id="hitArea" x="${L}" y="${T}" width="${pw}" height="${ph}" fill="transparent"/>
+    <line id="hoverLine" x1="0" y1="${T}" x2="0" y2="${T+ph}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 4" opacity="0"/>
+  </svg>`;}
+
+function breakHTML(d){return `<div class="breaks">${d.breaks.map((b,i)=>`<div class="bk" data-i="${i}">
+  <div class="top"><span class="ep ${b.c}">${b.ep}</span><span class="ttl">${b.ttl}</span><span style="margin-left:auto;color:#94A3B8;font-size:11px">点击展开 ▾</span></div>
+  ${b.rows.map(r=>`<div class="row"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join("")}
+  <div class="detail">${b.detail}</div>
+</div>`).join("")}</div>`;}
+
+function videoHTML(d){
+  const hooks=["all",...new Set(d.videos.map(v=>v.hook))];
+  let rows=[...d.videos];
+  if(state.hookFilter!=="all")rows=rows.filter(v=>v.hook===state.hookFilter);
+  rows.sort((a,b)=>{
+    const av=a[state.sortKey],bv=b[state.sortKey];
+    const an=parseFloat(String(av).replace(/[^\d.]/g,""))||0,bn=parseFloat(String(bv).replace(/[^\d.]/g,""))||0;
+    return (an-bn)*state.sortDir;
+  });
+  const th=(key,label)=>`<th data-k="${key}">${label}${state.sortKey===key?(state.sortDir<0?" ↓":" ↑"):""}</th>`;
+  return `<div class="card" style="padding:0;overflow:hidden"><div style="padding:16px 18px 0">
+    <div class="filters">
+      ${thFilter(d)}
+      <button class="btn ghost" style="padding:7px 12px;font-size:12px" onclick="toast('已加载示意数据')">刷新数据</button>
+    </div>
+  </div>
+  <table class="row-hover"><thead><tr>${th("id","序号")}<th>标题</th><th>钩子类型</th>${th("play","播放")}${th("done","完播")}${th("fav","收藏")}${th("score","爆款分")}<th>诊断</th></tr></thead>
+  <tbody>${rows.map(v=>`<tr data-id="${v.id}"><td>${v.id}</td><td>${esc(v.title)}</td><td>${v.hook}</td><td>${v.play}</td><td>${v.done}</td><td>${v.fav}</td><td><b>${v.score}</b></td><td><span class="pill ${v.tag}">${v.tagTxt}</span></td></tr>`).join("")}</tbody></table>
+  </div>`;}
+function thFilter(d){
+  const hooks=[...new Set(d.videos.map(v=>v.hook))];
+  return `<select class="sel" id="hookSel"><option value="all">全部钩子类型</option>${hooks.map(h=>`<option value="${h}" ${state.hookFilter===h?"selected":""}>${h}</option>`).join("")}</select>`;
+}
+function bindVideoTable(){
+  const hs=$("#hookSel");if(hs)hs.onchange=e=>{state.hookFilter=e.target.value;renderReport();};
+  $$("th[data-k]").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(state.sortKey===k)state.sortDir*=-1;else{state.sortKey=k;state.sortDir=-1;}renderReport();});
+  $$("tbody tr[data-id]").forEach(tr=>tr.onclick=()=>{
+    const v=DB[state.acc].videos.find(x=>x.id===tr.dataset.id);showSingle(v);
+  });
+}
+function bindBreak(){$$(".bk").forEach(b=>b.onclick=()=>b.classList.toggle("open"));}
+
+function actionHTML(d){return `<div class="card">${d.actions.map((a,i)=>`<div class="act"><span class="no">${i+1}</span><div class="tx">${a}</div></div>`).join("")}</div>`;}
+
+/* 单条诊断（可用示意数据演示，不依赖真实视频） */
+function renderSingle(){
+  const d=DB[state.acc];
+  $("#view").innerHTML=`<div class="crumb" style="font-size:12px;color:var(--sub);margin-bottom:14px">单条诊断 · 逐秒拆解与改稿单</div>
+  <h1>单条作品深度诊断</h1>
+  <p class="muted" style="font-size:13px;margin-top:4px">演示：点击体检报告中的任一条作品，或直接看下方示例</p>
+  ${section(1,"选择作品","点击查看详情",`<div class="card"><div class="filters">${d.videos.map(v=>`<button class="btn ghost" style="padding:8px 12px;font-size:12px" onclick="showSingle(DB['${state.acc}'].videos.find(x=>x.id==='${v.id}'))">${v.id} ${v.hook} · ${v.score}分</button>`).join("")}</div><p style="font-size:12px;color:var(--sub);margin-top:10px">或点上方「账号体检」→ 作品清单 → 点击任意一行。</p></div>`)}
+  ${section(2,"诊断包含什么","结构已就绪，等待接入真实抽帧/ASR/OCR",`<div class="card"><ul class="tight">
+    <li><b>逐秒拆解</b>：每一秒画面、口播文字、字幕/BGM 的时间轴标注</li>
+    <li><b>钩子识别</b>：前3秒归类到 8 大钩子并打分</li>
+    <li><b>人设/视觉锤/文字钉</b>：跨作品一致性比对</li>
+    <li><b>爆款分归因</b>：加分项 / 扣分项 / 预计改写提升</li>
+    <li><b>改稿单</b>：哪句话怎么改、删哪段、怎么剪辑（见弹窗示例）</li>
+  </ul></div>`)}
+  <div class="foot">单条诊断需要视频原片输入；当前为流程演示，接真实数据后自动填充。</div>`;
+}
+
+function showSingle(v){
+  if(!v)return;
+  const acc=DB[state.acc];
+  const isBad=v.score<50;
+  const box=`
+  <button class="modal-close" onclick="closeModal()">×</button>
+  <h3>${v.id} · ${v.hook}钩子 · 爆款分 ${v.score}</h3>
+  <div class="sub">${esc(v.title)} ｜ 播放 ${v.play} ｜ 完播 ${v.done} ｜ 收藏 ${v.fav}</div>
+  <div class="mscore"><div class="big">${v.score}</div><div class="why">
+    <b>评分归因</b>（示意）：${isBad?"标题党人设不符 −18；无收藏引导 −9；中段注水 −6；钩子强度弱 −5":"痛点钩子 +12；统一视觉锤 +9；收藏引导 +7；结构完整 +6"}<br>
+    预计优化后可达 <b>${isBad?"75+":"90+"}</b> 分区间。
+  </div></div>
+  <div class="sec2">逐秒结构（8大钩子检测）</div>
+  <div class="seg"><span class="hot">0–3s ${isBad?"标题党":"痛点钩子"}</span><span>3–12s ${isBad?"铺垫冗长":"信息增量"}</span><span>12–18s ${isBad?"注水段":"案例证据"}</span><span>18–45s 解决方案</span><span>45s+ ${isBad?"无引导":"收藏引导"}</span></div>
+  <div class="sec2">改稿单（可直接给剪辑）</div>
+  <div class="rewrite"><div class="old">① 开头原句：「${esc(v.title)}」</div><div class="new">建议改为：「设备又出故障？先别急着报修，90%是这个地方」</div><div class="why">依据：痛点钩子在该账号历史平均留存 58%，标题党仅 21%（样本 12 条）</div></div>
+  <div class="rewrite"><div class="old">② 中段：删除第 12–18 秒产品陈列段</div><div class="why">该段完播掉点最陡，3 条同类作品在此集中流失</div></div>
+  <div class="rewrite"><div class="old">③ 结尾：补充收藏引导</div><div class="new">「这三个检查点建议收藏，下次照着查」</div><div class="why">账号高收藏作品 100% 有明确收藏引导；收藏为 2026 第一权重</div></div>
+  <p style="font-size:11.5px;color:var(--sub);margin-top:12px">▸ 正式版将结合视频原片的 ASR/OCR/抽帧结果自动生成以上改稿单。</p>`;
+  $("#modalBox").innerHTML=box;$("#modal").classList.add("show");
+}
+
+function renderCurveOnly(){
+  const d=DB[state.acc];
+  $("#view").innerHTML=`<h1>要素进化曲线</h1><p class="muted" style="font-size:13px;margin-top:4px">${state.acc} · 全周期指标走势</p>${section(1,"核心要素进化曲线","悬停查看示意值",curveCardHTML(d))}
+  <div class="foot">正式版：每条曲线节点可点击查看该条作品的完整诊断。</div>`;
+}
+function renderTpl(){
+  const d=DB[state.acc];
+  $("#view").innerHTML=`<h1>报告文案模板</h1><p class="muted" style="font-size:13px;margin-top:4px">系统生成话术 · 兼顾专业与可读性 · 随账号切换</p>
+  ${section(1,"文案模板","可直接套用",`<div class="tpl">
+   <div class="h">▸ 综述模板</div>过去 <mark>{{周期}}</mark> 你共发布 <mark>{{N}}</mark> 条作品，账号健康分 <mark>${d.score}</mark>，处于<mark>${d.level}</mark>阶段。整体看，<mark>{{核心优势}}</mark>是你最突出的能力；但 <mark>{{核心短板}}</mark> 正在拖累增长。
+   <div class="h">▸ 做对了什么</div>第 <mark>{{序号}}</mark> 条你用了<mark>{{钩子类型}}</mark>开头，3秒留存达到 <mark>{{X}}%</mark>，明显高于你的平均水平 <mark>{{Y}}%</mark>。建议固化到内容公式。
+   <div class="h">▸ 走偏了什么</div>第 <mark>{{序号}}</mark> 条播放跌至 <mark>{{X}}</mark>，主要问题是<mark>{{归因}}</mark>。同期你的<mark>{{指标}}</mark>下滑了 <mark>{{幅度}}</mark>。
+   <div class="h">▸ 怎么改</div>① 把开头改为「<mark>{{建议句}}</mark>」；② 在第<mark>{{秒数}}</mark>秒插入收藏引导；③ 保持<mark>{{视觉锤}}</mark>不变。
+  </div>`)}<div class="foot">模板变量将在接入真实数据后自动填充。</div>`;
+}
+function showTpl(){state.view="tpl";$$(".nav a").forEach(x=>x.classList.toggle("on",x.dataset.v==="tpl"));render();window.scrollTo(0,0);}
+
+function renderOverview(){
+  $("#view").innerHTML=`<h1>概览</h1><p class="muted" style="font-size:13px;margin-top:4px">已接入 ${Object.keys(DB).length} 个示意账号</p>
+  ${section(1,"账号总览","点击卡片进入体检",`<div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${Object.keys(DB).map(k=>{const d=DB[k];return `<div class="kpi" style="cursor:pointer" onclick="state.acc='${k}';state.view='report';$('#accSel').value='${k}';$('#tbName').textContent='${k}';render();window.scrollTo(0,0)"><div class="lab">${d.type} <span class="delta flat">${d.level}</span></div><div class="val">${d.fans}</div><div class="note">${k} · 健康分 ${d.score} · ${d.works} 条作品</div></div>`;}).join("")}</div>`)}
+  <div class="foot">可运行原型 v0.2 · 所有数据为示意</div>`;
+}
+function renderAbout(){
+  $("#view").innerHTML=`<h1>关于本演示</h1>
+  ${section(1,"这是什么","可运行的产品原型",`<div class="card"><ul class="tight">
+   <li><b>形态</b>：单文件 HTML，双击即可运行，无需联网、无需安装依赖。</li>
+   <li><b>架构</b>：数据层（JS 对象）与视图层分离，替换为真实采集数据即可用。</li>
+   <li><b>已实现交互</b>：账号切换、图表悬停、作品筛选/排序、断点展开、单条诊断弹窗、报告文案随账号切换、导出/打印。</li>
+   <li><b>下一步</b>：接入本地采集工具输出的 JSON，即可用真实数据驱动整套界面。</li>
+   <li><b>合规</b>：仅诊断用户自有账号内容，不买卖数据、不碰私密数据。</li>
+  </ul></div>`)}
+  <div class="foot">抖测测 · MVP 可运行原型 v0.2</div>`;
+}
+
+/* ============ 图表悬停 ============ */
+function bindChartHover(){
+  const svg=$("#curveSvg"),hit=$("#hitArea"),tip=$("#tip"),line=$("#hoverLine");
+  if(!svg||!hit)return;
+  const labels=["3秒留存","收藏率","完播率","互动率"];
+  const colors=["#818CF8","#FBBF24","#34D399","#F87171"];
+  hit.addEventListener("mousemove",e=>{
+    const r=svg.getBoundingClientRect();
+    const vbX=(e.clientX-r.left)/r.width*1000;
+    const L=60,pw=1000-60-20,n=DB[state.acc].curve.s3.length;
+    let i=Math.round((vbX-L)/(pw/(n-1)));i=Math.max(0,Math.min(n-1,i));
+    if(line)line.setAttribute("x1",L+i*(pw/(n-1))),line.setAttribute("x2",L+i*(pw/(n-1))),line.setAttribute("opacity","1");
+    const d=DB[state.acc].curve;
+    const vals=[d.s3[i],d.fav[i],d.done[i],d.inter[i]];
+    tip.innerHTML=`<b>示意值 · 作品 #${i+1}</b><br>`+labels.map((l,k)=>`<span style="color:${colors[k]}">●</span> ${l}：${vals[k]}`).join("<br>");
+    tip.style.opacity="1";
+    tip.style.left=Math.min(e.clientX+16,window.innerWidth-190)+"px";
+    tip.style.top=(e.clientY+16)+"px";
+  });
+  hit.addEventListener("mouseleave",()=>{tip.style.opacity="0";if(line)line.setAttribute("opacity","0");});
+}
+
+/* ============ 启动 ============ */
+accInit();render();
+</script>
+</body>
+</html>

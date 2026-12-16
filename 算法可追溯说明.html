@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="抖测测算法可追溯说明：字节公开机制健康分+自有爆款预测分，24特征、8大钩子、指标权重与相关性归因边界。">
+<meta name="keywords" content="抖测测,抖音诊断,抖音账号体检,爆款预测,短视频分析,逐帧诊断,逐句改稿,抖音运营">
+<meta name="author" content="抖测测">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="抖测测">
+<meta property="og:title" content="抖测测 — 算法可追溯说明">
+<meta property="og:description" content="抖测测算法可追溯说明：字节公开机制健康分+自有爆款预测分，24特征、8大钩子、指标权重与相关性归因边界。">
+<meta property="og:url" content="https://xiaoendada123.github.io/算法可追溯说明.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="抖测测 — 算法可追溯说明">
+<meta name="twitter:description" content="抖测测算法可追溯说明：字节公开机制健康分+自有爆款预测分，24特征、8大钩子、指标权重与相关性归因边界。">
+<!-- TODO: 正式域名确定后，取消下行注释并把域名换成自有域名 -->
+<link rel="canonical" href="https://xiaoendada123.github.io/算法可追溯说明.html">
+
+<title>抖测测 — 算法可追溯说明</title>
+<style>
+:root{
+  --blue:#0071e3;--blue-l:#2997ff;--ink:#1d1d1f;--ink-80:rgba(0,0,0,.8);--ink-48:rgba(0,0,0,.48);
+  --gray:#f5f5f7;--gray2:#fafafc;--white:#fff;--line:rgba(0,0,0,.1);--dark:#000;
+  --shadow:0 3px 30px rgba(0,0,0,.10);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--white);line-height:1.5;letter-spacing:-.374px;-webkit-font-smoothing:antialiased;font-size:16px}
+.wrap{max-width:940px;margin:0 auto;padding:0 22px}
+a{color:var(--blue);text-decoration:none}
+nav{position:fixed;top:0;left:0;right:0;height:48px;z-index:100;background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line)}
+.nav-in{max-width:940px;margin:0 auto;padding:0 22px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.brand .mk{width:24px;height:24px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px}
+.back{font-size:13px;color:var(--blue)}
+.hero{padding:120px 0 60px;background:var(--gray);text-align:center}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.3px;color:var(--blue);text-transform:uppercase;margin-bottom:14px}
+h1.disp{font-size:clamp(34px,5.2vw,54px);font-weight:600;line-height:1.08;letter-spacing:-1.8px}
+h2.sec{font-size:clamp(26px,3.6vw,38px);font-weight:600;line-height:1.12;letter-spacing:-1.2px}
+.lead{font-size:18px;color:var(--ink-80);max-width:660px;margin:18px auto 0;line-height:1.5}
+section{padding:78px 0}
+.blue{color:var(--blue)}
+.sec-hd{margin-bottom:38px}
+.sec-hd p{font-size:15px;color:var(--ink-48);margin-top:10px;max-width:680px}
+/* 双轨 */
+.track-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.track{background:var(--gray);border-radius:18px;padding:30px 28px}
+.track.b{background:var(--ink);color:#fff}
+.track .lb{font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--blue);margin-bottom:12px}
+.track.b .lb{color:#64d2ff}
+.track h3{font-size:23px;font-weight:600;letter-spacing:-.5px;margin-bottom:12px}
+.track p{font-size:14px;color:var(--ink-80);line-height:1.55}
+.track.b p{color:rgba(255,255,255,.78)}
+.track .who{margin-top:18px;font-size:12px;padding-top:14px;border-top:.5px solid var(--line)}
+.track.b .who{border-top:.5px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6)}
+.track .who b{color:var(--blue)}.track.b .who b{color:#64d2ff}
+/* 权重表 */
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+th,td{text-align:left;padding:13px 12px;border-bottom:.5px solid var(--line)}
+th{font-size:12px;color:var(--ink-48);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+td.rank{font-weight:600;color:var(--blue);width:52px}
+td.w{font-variant-numeric:tabular-nums;font-weight:600;width:80px}
+.bars-mini{display:flex;align-items:center;gap:8px}
+.bars-mini .t{flex:1;height:6px;background:var(--gray);border-radius:6px;overflow:hidden;max-width:120px}
+.bars-mini .f{height:100%;background:var(--blue);border-radius:6px}
+.src{font-size:12px;color:var(--ink-48);margin-top:16px;line-height:1.6}
+.src b{color:var(--ink-80)}
+/* 特征表 */
+.feat{overflow-x:auto}
+.feat table{min-width:560px}
+.tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:980px;font-weight:600}
+.tag.chg{background:rgba(0,113,227,.1);color:var(--blue)}
+.tag.fix{background:rgba(0,0,0,.06);color:var(--ink-48)}
+/* 流程步骤 */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.fstep{background:var(--gray);border-radius:14px;padding:20px 18px;position:relative}
+.fstep .fn{font-size:11px;font-weight:600;color:var(--blue);margin-bottom:10px}
+.fstep b{font-size:15px;font-weight:600;display:block;margin-bottom:6px}
+.fstep p{font-size:12.5px;color:var(--ink-48);line-height:1.5}
+/* 归因/诚实区 */
+.honest{background:var(--gray);border-radius:18px;padding:30px 32px;margin-top:8px}
+.honest h4{font-size:17px;font-weight:600;margin-bottom:10px}
+.honest p{font-size:14px;color:var(--ink-80);line-height:1.6;margin-bottom:8px}
+.honest .warn{background:rgba(255,159,10,.12);border-radius:10px;padding:14px 16px;font-size:13px;color:#8a5a00;margin-top:16px}
+/* 版本时间线 */
+.ver{border-left:2px solid var(--blue);padding-left:22px;margin-top:8px}
+.ver .vi{position:relative;padding-bottom:22px}
+.ver .vi:before{content:"";position:absolute;left:-29px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--blue);border:2px solid var(--white)}
+.ver .vd{font-size:12px;color:var(--blue);font-weight:600}
+.ver vb{font-size:15px;font-weight:600;display:block;margin:3px 0 5px}
+.ver p{font-size:13px;color:var(--ink-48)}
+/* CTA返回 */
+.tail{text-align:center;padding:60px 0 90px;background:var(--white)}
+.tail .btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border-radius:980px;padding:13px 26px;font-size:16px;font-weight:600}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:820px){
+  .track-grid,.flow{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+  section{padding:60px 0}
+  .track-grid,.flow{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="nav-in">
+  <div class="brand"><div class="mk">抖</div>抖测测 · 算法说明</div>
+  <a href="官网_4A级.html" class="back">← 返回官网</a>
+</div></nav>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow rv">Algorithm Transparency</div>
+    <h1 class="disp rv">每个分数，<span class="blue">都能追到依据</span></h1>
+    <p class="lead rv">我们不把算法当黑箱。这一页公开：指标怎么算、权重从哪来、归因怎么做、哪些是真数据、哪些是测算。<br>专家可以逐条推敲，运营可以据此判断可信度。</p>
+  </div>
+</div>
+
+<!-- 双轨 -->
+<section><div class="wrap">
+  <div class="sec-hd rv"><h2 class="sec">两条评分轨道，<span class="blue">各司其职</span></h2><p>一条对齐平台公开规则、经得起推敲；一条来自账号自身历史数据、越用越准。两者按样本量自动调权。</p></div>
+  <div class="track-grid">
+    <div class="track rv">
+      <div class="lb">轨道 01 · 守正</div>
+      <h3>字节模型合规健康分</h3>
+      <p>依据抖音公开推荐机制与官方规则文档构建。回答"内容是否合规健康"，每项标注来源与版本，可追溯、可解释。不宣称掌握未公开算法，只用公开可查的机制做代理指标。</p>
+      <div class="who"><b>信任状：</b>专家认可（有据可查）· 用于冷启动和小样本账号</div>
+    </div>
+    <div class="track b rv">
+      <div class="lb">轨道 02 · 出奇</div>
+      <h3>自有爆款预测分</h3>
+      <p>用账号自己的全历史样本 + 同类账号对标样本训练。回答"这条能不能爆、为什么"。同一账号内，找出哪些钩子/封面/时长/发布组合在历史上更容易起飞。</p>
+      <div class="who"><b>信任状：</b>操盘手与老板买单（越用越准）· 样本越多权重越高</div>
+    </div>
+  </div>
+  <div class="src rv"><b>动态调权规则：</b>账号历史作品 &lt; 20 条 → 字节模型分占 80%；20–100 条 → 各 50%；&gt; 100 条 → 自有爆款分占 70%。避免小样本过拟合，也避免大样本浪费自有信号。</div>
+</div></section>
+
+<!-- 权重表 -->
+<section style="background:var(--gray)"><div class="wrap">
+  <div class="sec-hd rv"><h2 class="sec">轨道一 · <span class="blue">指标与权重口径</span></h2><p>依据平台公开推荐机制整理的代理指标排序。权重为内测标定值，会随平台规则变化更新并在此留痕。</p></div>
+  <div class="rv">
+  <table>
+    <thead><tr><th>排序</th><th>代理指标</th><th>参考权重</th><th>相对强度</th><th>数据可得性</th></tr></thead>
+    <tbody>
+      <tr><td class="rank">1</td><td>收藏率</td><td class="w">18%</td><td><div class="bars-mini"><div class="t"><div class="f" style="width:90%"></div></div></div></td><td>需授权</td></tr>
+      <tr><td class="rank">2</td><td>复访率 / 主页访问</td><td class="w">15%</td><td><div class="bars-mini"><div class="t"><div class="f" style="width:75%"></div></div></div></td><td>需授权</td></tr>
+      <tr><td class="rank">3</td><td>铁粉互动率</td><td class="w">14%</td><td><div class="bars-mini"><div class="t"><div class="f" style="width:70%"></div></div></div></td><td>需授权</td></tr>
+      <tr><td class="rank">4</td><td>5 秒完播率</td><td class="w">13%</td><td><div class="bars-mini"><div class="t"><div class="f" style="width:65%"></div></div></div></td><td>需授权</td></tr>
+      <tr><td class="rank">5</td><td>整体完播率</td><td class="w">12%</td><td><div class="bars-mini"><div class="t"><div class="f" style="width:60%"></div></div></div></td><td>需授权</td></tr>
+      <tr><td class="rank">6</td><td>评论质量</td><td class="w">10%</td><td><div class="bars-mini"><div class="t"><div class="f" style="width:50%"></div></div></div></td><td>公开/授权部分</td></tr>
+      <tr><td class="rank">7</td><td>点赞率</td><td class="w">9%</td><td><div class="bars-mini"><div class="t"><div class="f" style="width:45%"></div></div></div></td><td>公开可见</td></tr>
+      <tr><td class="rank">8</td><td>转发率</td><td class="w">9%</td><td><div class="bars-mini"><div class="t"><div class="f" style="width:45%"></div></div></div></td><td>需授权</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="src rv"><b>口径来源（可自查）：</b>① 抖音开放平台官方能力文档（视频/用户数据字段与授权范围）；② 平台公开的推荐机制说明与创作者规则；③ 行业公开的算法机制解读（权重排序参考，非官方逐项公布值）。<br><b>诚实声明：</b>上述权重为"代理指标标定值"，不是抖音官方公布的精确权重。平台未公开逐项权重，任何声称掌握精确权重的说法都不严谨。我们用公开机制做方向性对齐，并标注不确定性。</div>
+</div></section>
+
+<!-- 特征清单 -->
+<section><div class="wrap">
+  <div class="sec-hd rv"><h2 class="sec">轨道二 · <span class="blue">24 项特征清单</span></h2><p>自有爆款分的输入特征。"可改"项可直接进入改稿单，"不可改"项用于选题与定位决策。</p></div>
+  <div class="feat rv">
+  <table>
+    <thead><tr><th>维度</th><th>特征</th><th>是否可改</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="6">开头钩子</td><td>前 3 秒钩子类型（8 类）</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>前 3 秒信息密度</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>首句是否痛点/利益直给</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>开场人物/场景代入</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>悬念/反常识强度</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>数字清单结构</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td rowspan="4">标题封面</td><td>标题字数与句式</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>标题情绪词/关键词</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>封面文字钉有无与字数</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>封面人脸/结果/对比元素</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td rowspan="4">结构与节奏</td><td>视频时长</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>镜头切换频率</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>关键帧节奏（前中后）</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>结尾引导方式</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td rowspan="3">语音文字</td><td>口播语速与停顿</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>字幕覆盖率</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>关键词重复度</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td rowspan="3">音频</td><td>BGM 类型/情绪匹配</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>音量曲线与卡点</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>音效密度</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td rowspan="4">发布与定位</td><td>发布时段</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>发布频率/节奏</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>人设定位一致性</td><td><span class="tag chg">可改</span></td></tr>
+      <tr><td>选题赛道</td><td><span class="tag fix">不可改</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<!-- 打分流程 -->
+<section style="background:var(--gray)"><div class="wrap">
+  <div class="sec-hd rv"><h2 class="sec">从数据到改稿单 · <span class="blue">四步流程</span></h2></div>
+  <div class="flow">
+    <div class="fstep rv"><div class="fn">STEP 01</div><b>多通道取数</b><p>官方授权 API + 本地登录态采集 + 原片解析，汇聚到统一时间轴。</p></div>
+    <div class="fstep rv"><div class="fn">STEP 02</div><b>特征抽取</b><p>逐帧/ASR/OCR/BGM 识别，抽取 24 项特征，真实与测算分别标记。</p></div>
+    <div class="fstep rv"><div class="fn">STEP 03</div><b>双轨打分 + 归因</b><p>合规分 + 爆款分合成，输出"哪个特征带来多少变化"的可解释归因。</p></div>
+    <div class="fstep rv"><div class="fn">STEP 04</div><b>生成改稿单</b><p>把分数拆成具体动作：哪句怎么改、删哪段、怎么剪、结尾怎么引导。</p></div>
+  </div>
+</div></section>
+
+<!-- 归因与诚实 -->
+<section><div class="wrap">
+  <div class="sec-hd rv"><h2 class="sec">归因方法 <span class="blue">与诚实边界</span></h2><p>这一节专门回答专家最尖锐的质疑。</p></div>
+  <div class="honest rv">
+    <h4>Q：你说"是钩子带来了完播"，怎么证明不是选题的功劳？</h4>
+    <p>我们做的是<b>相关性强势 + 对照验证</b>，而非声称严格因果。同一账号内，控制选题赛道相近的一组作品，比较不同钩子类型下的完播表现差异；差异显著时标为"高置信关联"，否则标为"弱关联，仅供参考"。报告里每条归因都带置信度标签。</p>
+    <h4 style="margin-top:20px">Q：爆款预测分怎么验证准确率？</h4>
+    <p>两种验证并行：① <b>历史回测</b>——用前 80% 作品训练、后 20% 验证，看预测分与真实表现的相关性；② <b>A/B 实测</b>——采纳改稿建议前后的数据对比。准确率以实际回测结果披露，样本不足时明确标注"样本不足，暂不输出准确率"。</p>
+    <div class="warn"><b>我们不做的事：</b>不宣称"精确掌握抖音算法"、不把代理指标说成官方权重、不把相关性包装成因果、不在样本不足时硬给爆款分。这四条是产品诚信底线，也是能过专家关的原因。</div>
+  </div>
+</div></section>
+
+<!-- 版本留痕 -->
+<section style="background:var(--gray)"><div class="wrap">
+  <div class="sec-hd rv"><h2 class="sec">算法版本 <span class="blue">更新留痕</span></h2><p>平台规则会变，模型会迭代。每次变更在此记录，保证结论可追溯。</p></div>
+  <div class="ver rv">
+    <div class="vi"><div class="vd">v2.1 · 2026-12</div><vb>新增分层定价与合规模块</vb><p>算法口径不变；补充数据-use 边界说明与真/Demo 标注规范。</p></div>
+    <div class="vi"><div class="vd">v2.0 · 2026-12</div><vb>对齐 2026 推荐机制重构</vb><p>权重排序调整为收藏＞复访＞铁粉互动＞5秒完播＞整体完播＞评论＞点赞＞转发；引入 7 天慢推流与行为预测的代理指标。</p></div>
+    <div class="vi"><div class="vd">v1.0 · 2026-11</div><vb>初版双轨模型</vb><p>建立字节模型合规分 + 自有爆款分雏形，24 项特征清单成型。</p></div>
+  </div>
+</div></section>
+
+<div class="tail"><div class="wrap"><a href="官网_4A级.html" class="btn">← 返回官网首页</a></div></div>
+
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(Math.min(i%4,3)*60)+'ms';io.observe(el)});
+</script>
+</body>
+</html>

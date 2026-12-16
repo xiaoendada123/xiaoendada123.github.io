@@ -1,0 +1,10 @@
+# 抖测测 robots.txt
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /collect
+Disallow: /_data/
+
+# 正式域名确定后，把下面域名换成自有域名
+Sitemap: https://xiaoendada123.github.io/sitemap.xml

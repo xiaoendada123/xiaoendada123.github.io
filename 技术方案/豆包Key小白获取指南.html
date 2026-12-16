@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<meta name="keywords" content="抖测测,抖音诊断,抖音账号体检,爆款预测,短视频分析,逐帧诊断,逐句改稿,抖音运营">
+<meta name="author" content="抖测测">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="抖测测">
+<meta property="og:title" content="豆包 API Key 小白获取指南 · 抖测测">
+<meta property="og:description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<meta property="og:url" content="https://xiaoendada123.github.io/技术方案/豆包Key小白获取指南.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="豆包 API Key 小白获取指南 · 抖测测">
+<meta name="twitter:description" content="抖测测 — 抖音内容智能诊断系统。账号体检、爆款预测、逐帧诊断、逐句改稿，让每一条视频有据可依。">
+<!-- TODO: 正式域名确定后，取消下行注释并把域名换成自有域名 -->
+<link rel="canonical" href="https://xiaoendada123.github.io/技术方案/豆包Key小白获取指南.html">
+
+<title>豆包 API Key 小白获取指南 · 抖测测</title>
+<style>
+:root{--blue:#0071e3;--blue-d:#0058b0;--ink:#1d1d1f;--ink48:#6e6e73;--ink30:#a1a1a6;--line:#e5e5ea;--bg:#fff;--soft:#f5f5f7;--green:#1a8a4b;--amber:#a05a00;--red:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .wrap{height:52px;display:flex;align-items:center;justify-content:space-between}
+nav b{font-size:16px;letter-spacing:-.3px}
+nav span{font-size:12px;color:var(--ink48)}
+header{padding:76px 0 52px;text-align:center;background:linear-gradient(180deg,#fafafc 0%,#fff 100%);border-bottom:1px solid var(--line)}
+header .tag{display:inline-block;font-size:12px;color:var(--blue);background:#eaf3ff;padding:5px 12px;border-radius:20px;margin-bottom:18px}
+header h1{font-size:clamp(32px,6vw,54px);font-weight:650;letter-spacing:-1.8px;line-height:1.12}
+header p{margin:18px auto 0;max-width:620px;font-size:17px;color:var(--ink48)}
+header .meta{margin-top:22px;font-size:13px;color:var(--ink30)}
+section{padding:52px 0}
+section.alt{background:var(--soft)}
+h2{font-size:28px;font-weight:650;letter-spacing:-.8px;margin-bottom:8px}
+.sub{color:var(--ink48);font-size:15px;margin-bottom:26px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 0}
+.flow div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-size:12.5px;color:var(--ink48)}
+.flow div b{display:block;color:var(--blue);font-size:19px;margin-bottom:4px}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 28px;margin-bottom:14px;position:relative;overflow:hidden}
+.step:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue)}
+.step.g:before{background:var(--green)} .step.a:before{background:var(--amber)} .step.r:before{background:var(--red)}
+.step .no{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:9px;background:#eaf3ff;color:var(--blue);font-size:13px;font-weight:700;margin-right:8px}
+.step.g .no{background:#e8f7ee;color:var(--green)} .step.a .no{background:#fff4e0;color:var(--amber)} .step.r .no{background:#fdeceb;color:var(--red)}
+.step h3{display:inline;font-size:18px;font-weight:640;letter-spacing:-.3px}
+.step .time{float:right;font-size:11px;color:var(--ink30);background:var(--soft);padding:4px 9px;border-radius:8px}
+.step ul{margin:14px 0 0 4px;list-style:none}
+.step li{font-size:14px;color:#333;margin:7px 0;padding-left:18px;position:relative}
+.step li:before{content:"→";position:absolute;left:0;color:var(--blue);font-weight:700}
+.step li b{color:var(--ink)}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;background:var(--soft);padding:2px 6px;border-radius:5px;font-size:12.5px;color:#b3265b}
+.example{margin-top:14px;background:#f7f9fc;border:1px dashed #cfe0f5;border-radius:12px;padding:13px 15px;font-size:13px;color:#3a4a5e}
+.example b{color:var(--blue)}
+.warn{margin-top:14px;border-radius:12px;padding:13px 15px;font-size:13px}
+.warn.y{background:#fff8e6;border:1px solid #f3dc9c;color:#6b5418}
+.warn.g{background:#eefaf2;border:1px solid #bfe3cd;color:#1a6b3c}
+.warn.r{background:#fdeceb;border:1px solid #f3c4bf;color:#8e2f24}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);font-size:13.5px}
+th{background:#fafafc;text-align:left;padding:12px 14px;font-weight:600;color:var(--ink48);font-size:12px;border-bottom:1px solid var(--line)}
+td{padding:12px 14px;border-bottom:1px solid #f0f0f2;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600}
+.pill.b{background:#eaf3ff;color:var(--blue)} .pill.g{background:#e8f7ee;color:var(--green)} .pill.a{background:#fff4e0;color:var(--amber)} .pill.r{background:#fdeceb;color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.cards .c{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.cards .c b{font-size:14px;display:block;margin-bottom:8px}
+.cards .c code{display:block;font-size:12px;word-break:break-all;margin-top:6px}
+.cards .c p{font-size:12.5px;color:var(--ink48)}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-top:12px}
+summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--blue)}
+details ol{margin:14px 0 0 20px;font-size:13.5px;color:#444}
+details li{margin:6px 0}
+.qgroup{margin-top:16px}
+.qgroup b{font-size:13px;color:var(--ink);display:block;margin-bottom:6px}
+.big-cta{display:block;text-align:center;background:var(--ink);color:#fff;border-radius:18px;padding:26px;margin-top:22px;font-size:16px;font-weight:600}
+.big-cta span{display:block;font-size:13px;color:#c7c7cc;font-weight:400;margin-top:6px}
+footer{background:var(--ink);color:#86868b;text-align:center;padding:26px;font-size:12px}
+@media(max-width:640px){.flow{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}header{padding:52px 0 38px}section{padding:38px 0}.step{padding:20px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>豆包 Key 获取指南</b><span>抖测测 · 约 12 分钟</span></div></nav>
+
+<header><div class="wrap">
+  <div class="tag">小白专页 · 照着点就行</div>
+  <h1>豆包 API Key，<br>从零到手。</h1>
+  <p>豆包 Key 就是你调用豆包大模型的"钥匙"。没有它，AI 诊断只能演示；有了它，逐帧分析才会真的长出结论。这一页把每一步点哪里、看到什么、拿到什么都写清楚。</p>
+  <div class="meta">适用：个人实名账号 · 2026-12 官方流程 · 全程约 12 分钟 · 有免费额度可先跑</div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>先看整条路：8 步，12 分钟</h2>
+  <p class="sub">不要跳步。尤其是第 4 步"安心体验"，它决定你会不会被意外扣费。</p>
+  <div class="flow">
+    <div><b>1–2</b>注册 + 实名</div>
+    <div><b>3</b>进火山方舟</div>
+    <div><b>4</b>开安心体验</div>
+    <div><b>5</b>开通模型</div>
+    <div><b>6</b>创建 API Key</div>
+    <div><b>7</b>建接入点</div>
+    <div><b>8</b>在线测试</div>
+    <div><b>✓</b>拿到 3 个值</div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>逐步操作</h2>
+  <p class="sub">每一步都按"点哪里 → 看到什么 → 拿到什么"写。</p>
+
+  <div class="step">
+    <span class="time">2 分钟</span>
+    <h3><span class="no">1</span>注册火山引擎账号</h3>
+    <ul>
+      <li>打开 <a href="https://www.volcengine.com" target="_blank">volcengine.com</a>，点右上角「注册」。</li>
+      <li>用你常用的手机号注册，收验证码。建议用<b>企业邮箱或常用手机号</b>，后续找回密钥要用。</li>
+      <li>注册完登录，进到控制台首页（右上角显示你的账号名）。</li>
+    </ul>
+    <div class="example">看到什么：控制台首页有"搜索产品或文档"输入框，右上角有"账号管理 / 费用 / 备案"等菜单。</div>
+  </div>
+
+  <div class="step a">
+    <span class="time">3 分钟</span>
+    <h3><span class="no">2</span>实名认证（不做这步，后面全卡住）</h3>
+    <ul>
+      <li>右上角「账号管理」→「实名认证」→ 选<b>个人认证</b>（你是个人开发者就选个人，别选企业）。</li>
+      <li>按提示填姓名、身份证号，用<b>微信或抖音 App 扫脸</b>完成人脸识别。</li>
+      <li>审核通常几分钟内通过。个人认证足够调用豆包模型。</li>
+    </ul>
+    <div class="warn y"><b>为什么必须实名：</b>未实名的账号点"开通模型"会报 403，API Key 也创建不了。这是平台风控，不是我们系统的限制。</div>
+    <div class="example">看到什么：实名认证页状态从"未认证"变成"已认证"，头像旁出现认证标记。</div>
+  </div>
+
+  <div class="step">
+    <span class="time">1 分钟</span>
+    <h3><span class="no">3</span>进入火山方舟控制台</h3>
+    <ul>
+      <li>在控制台顶部搜索框输入<b>「火山方舟」</b>，点搜索结果进入（或直接访问 <a href="https://console.volcengine.com/ark" target="_blank">方舟控制台</a>）。</li>
+      <li>左上角区域选<b>「华北2（北京）」</b>，和我们后面对接的接口地址一致。</li>
+      <li>左侧菜单会看到：开通管理、模型广场、在线推理、API Key 管理、用量统计等。</li>
+    </ul>
+  </div>
+
+  <div class="step g">
+    <span class="time">1 分钟</span>
+    <h3><span class="no">4</span>开启"安心体验"模式（防扣费关键）</h3>
+    <ul>
+      <li>在「开通管理」页顶部，找到<b>「安心体验 免费用量，自动暂停」</b>开关，点<b>开启</b>。</li>
+      <li>开启后：调用只消耗平台送的 <b>50 万 tokens 免费额度</b>，快用完时<b>服务自动暂停</b>，不会产生一分钱账单。</li>
+      <li>这一步必须趁"还没开通任何模型"时做——<b>一旦关闭就再也打不开</b>。</li>
+    </ul>
+    <div class="warn g"><b>这是给小白的保险：</b>开安心体验 + 不勾联网插件，就算你乱点一天也不会欠费。等真要大量用、愿意付费了再关。</div>
+    <div class="warn r"><b>注意：</b>安心体验只抵扣模型推理 token，不抵扣联网插件、知识库费用。我们不用这两样，所以安全。</div>
+  </div>
+
+  <div class="step">
+    <span class="time">2 分钟</span>
+    <h3><span class="no">5</span>开通模型（先开这 2 个）</h3>
+    <ul>
+      <li>左侧「开通管理」→ 模型列表里找到 <code>Doubao-Seed-2.1-pro</code> → 点「开通服务」→ 勾选协议确定。</li>
+      <li><b>只需这一个模型。</b>Seed-2.1-pro 原生内置图片/视频理解（多模态），<b>不需要单独开通 Vision 模型</b>——控制台里搜「Doubao-Seed-Vision」是搜不到的，这是旧文档里的过时名字。</li>
+      <li><b>不要一次勾全部模型。</b>每个模型各送 50 万 tokens，先只开 2.1-pro 一个就够：既写诊断结论，也看逐帧画面。实测一个 ep- 接入点即可同时处理文字+图片。</li>
+    </ul>
+    <div class="example">看到什么：模型状态显示"已开通"，右侧显示"免费推理额度 500,000 / 500,000 tokens"。</div>
+    <div class="warn y"><b>开通后等 2 分钟再调用。</b>权限同步有延迟，刚开通立刻请求会报 403 AccessDenied，等两分钟就好。</div>
+  </div>
+
+  <div class="step a">
+    <span class="time">1 分钟</span>
+    <h3><span class="no">6</span>创建 API Key（只显示一次，立刻复制）</h3>
+    <ul>
+      <li>左侧「API Key 管理」→ 点「创建 API Key」。</li>
+      <li>所属项目保持默认 <code>default</code>，名称随便填（如 <code>douscope</code>），权限选<b>「全部」</b>。</li>
+      <li>点「创建」后，<b>立刻复制那串密钥</b>——它只完整显示这一次，关掉页面就再也找不回来。</li>
+    </ul>
+    <div class="warn r"><b>只显示一次！</b>建议先打开备忘录或密码管理器，创建成功那一刻直接粘贴保存。忘了只能删掉重建一把。</div>
+    <div class="example">拿到什么：一串长字符串（形如 <code>sk-xxxx...</code> 或数字串），这就是你要交给我的第一个值。</div>
+  </div>
+
+  <div class="step">
+    <span class="time">2 分钟</span>
+    <h3><span class="no">7</span>创建推理接入点（拿 Endpoint ID）</h3>
+    <ul>
+      <li>左侧「在线推理」→「接入点」→「创建推理接入点」。</li>
+      <li>名称随便填，推理模式选<b>「指定单一模型」</b>，选 <code>Doubao-Seed-2.1-pro</code>。</li>
+      <li>确定后，复制生成的接入点 ID，形如 <code>ep-20261216xxxxx</code>。</li>
+    </ul>
+    <div class="example">拿到什么：<code>ep-</code> 开头的 ID。调用时它告诉平台"我要用哪个模型"。一个接入点就能同时处理文字和图片，不用再建第二个。</div>
+  </div>
+
+  <div class="step g">
+    <span class="time">1 分钟</span>
+    <h3><span class="no">8</span>控制台在线测试（确认可用）</h3>
+    <ul>
+      <li>还在「在线推理」页，找到刚建的接入点，点「快速接入测试」或进体验中心。</li>
+      <li>发一句"你好，请回复 OK"。能收到回复，说明 Key、接入点、权限全通。</li>
+      <li>如果这里都跑不通，先别写代码——按下面的报错表排查。</li>
+    </ul>
+    <div class="warn g"><b>建议在控制台先测通。</b>后面 90% 的"调不通"都是模型没开通、Key 复制错、接入点没建好，在控制台就能排除。</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>你最终要交给我的 3 个值</h2>
+  <p class="sub">不用把 Key 贴在聊天里。填进我留好的配置位，或本地跑脚本时设为环境变量，Key 不经过我。</p>
+  <div class="cards">
+    <div class="c"><b>A · 豆包 API Key</b><code>sk-...</code><p>第 6 步拿到，身份凭证</p></div>
+    <div class="c"><b>B · 接入点 ID</b><code>ep-...</code><p>第 7 步拿到，指定模型</p></div>
+    <div class="c"><b>C · 接口地址</b><code>https://ark.cn-beijing.volces.com/api/v3</code><p>固定值，不用你找</p></div>
+  </div>
+  <div class="warn g" style="margin-top:18px"><b>我这边已就绪：</b>DataXAPI Key 已实测可用（余额 $0.096，无水印原片链路打通）。豆包三值到位后，我会用一条真实视频跑"抽帧 → ASR → AI 诊断"，把逐帧 Demo 换成真实结果。</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>免费额度与费用（心里有数）</h2>
+  <p class="sub">安心体验开启时，用完自动停，不欠费。</p>
+  <table>
+    <tr><th>项目</th><th>额度 / 价格</th><th>说明</th></tr>
+    <tr><td>新用户免费额度</td><td><span class="pill g">每个模型 50 万 tokens</span></td><td>Seed-2.1-pro 一份；不够可再开通别的模型各领一份</td></tr>
+    <tr><td>安心体验模式</td><td><span class="pill g">免费跑完自动暂停</span></td><td>只抵扣推理 token，不含联网插件</td></tr>
+    <tr><td>单条视频诊断估算</td><td>约 1–3 万 tokens</td><td>50 万 tokens 够跑 20–50 条，内测绰绰有余</td></tr>
+    <tr><td>lite 模型超出后</td><td>约 ¥0.0008 / 千 tokens 起</td><td>按输入长度分档，短输入更便宜</td></tr>
+    <tr><td>协作奖励计划</td><td>每日最高 500 万 tokens</td><td>授权平台采集推理数据换额度，介意可不参加</td></tr>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <h2>报错对照表（卡住时查这里）</h2>
+  <table>
+    <tr><th>报错</th><th>最常见原因</th><th>怎么解</th></tr>
+    <tr><td><code>403 AccessDenied</code></td><td>没实名 / 模型未开通 / 刚开通权限没同步</td><td>先实名，再开通模型，然后等 2 分钟重试</td></tr>
+    <tr><td><code>401 Unauthorized</code></td><td>API Key 复制错、有空格，或用了 AK/SK 当 Key</td><td>重新创建 Key，整串复制，别带引号</td></tr>
+    <tr><td><code>404 model not found</code></td><td>Endpoint ID 填错，或接入点没绑模型</td><td>回控制台复制 <code>ep-</code> 开头的完整 ID</td></tr>
+    <tr><td><code>429 Too Many Requests</code></td><td>请求太快，超过限频</td><td>降低并发，或申请提额</td></tr>
+    <tr><td>开通了但余额在掉</td><td>安心体验没开，或用了联网插件</td><td>检查安心体验开关；别勾插件/知识库</td></tr>
+  </table>
+  <div class="warn y" style="margin-top:18px"><b>安全底线：</b>Key 只放后端环境变量，永远不要写进网页前端——前端代码任何人都能看到，Key 泄露会被别人拿去刷你的账单。</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>三视角验收 · 30 问</h2>
+  <p class="sub">这一步不是走形式：每个视角问满 10 个，答不上来就说明还没准备好。</p>
+
+  <details><summary>用户视角（小白）· 10 问</summary>
+    <div class="qgroup"><ol>
+      <li>我能不能不看文档，只照截图点完 8 步？</li>
+      <li>"实名认证"和"开通模型"我分得清先后吗？</li>
+      <li>我知道 Key 只显示一次、现在存好了吗？</li>
+      <li>我开的"安心体验"开关，真的亮着吗？</li>
+      <li>我知道 50 万 tokens 大概能跑多少条视频吗？</li>
+      <li>我复制的是 API Key 还是 AK/SK？搞混了吗？</li>
+      <li>接入点 ID 是 <code>ep-</code> 开头，我确认过吗？</li>
+      <li>控制台测试那条"你好"收到回复了吗？</li>
+      <li>我知道 Key 不能贴进网页聊天框吗？</li>
+      <li>卡住时我会先查报错表，而不是乱点吗？</li>
+    </ol></div>
+  </details>
+
+  <details><summary>甲方视角（老板 / 采购）· 10 问</summary>
+    <div class="qgroup"><ol>
+      <li>这套东西跑在谁的账号下？归属清楚吗？</li>
+      <li>免费额度用完后，谁付钱、付多少？</li>
+      <li>Key 泄露造成损失，责任怎么划分？</li>
+      <li>安心体验自动暂停，会不会导致服务突然中断？</li>
+      <li>数据会不会被平台拿去训练？我介意吗？</li>
+      <li>换成企业实名后，发票和合同能开吗？</li>
+      <li>这条链路可复制吗？换个人也能跑通吗？</li>
+      <li>单条成本算得清吗？规模化后成本曲线怎样？</li>
+      <li>如果豆包涨价或改接口，我们的备选方案是什么？</li>
+      <li>验收标准是什么——跑通一条真实视频算不算？</li>
+    </ol></div>
+  </details>
+
+  <details><summary>专家视角（操盘手 / 技术）· 10 问</summary>
+    <div class="qgroup"><ol>
+      <li>视觉模型的帧采样频率和 token 消耗做了压测吗？</li>
+      <li>ASR 用豆包语音模型还是第三方，误差如何评估？</li>
+      <li>50 万 tokens 按最坏情况能撑几条？阈值怎么设？</li>
+      <li>API Key 存 Worker 环境变量还是密钥管理服务？</li>
+      <li>doubao 请求失败重试策略与幂等键设计了吗？</li>
+      <li>Endpoint ID 与模型版本绑定，模型升级怎么灰度？</li>
+      <li>诊断结论是相关性归因还是因果承诺，文案边界清楚吗？</li>
+      <li>缓存命中时是否仍扣次数、仍不算 token？</li>
+      <li>DataXAPI 余额守卫在并发下会不会被击穿？</li>
+      <li>内部测试与正式手机号登录，两套鉴权是否隔离？</li>
+    </ol></div>
+  </details>
+</div></section>
+
+<section><div class="wrap">
+  <a class="big-cta" href="https://console.volcengine.com/ark" target="_blank">现在就去火山方舟控制台<span>拿到 3 个值后回来，我帮你跑第一条真实视频</span></a>
+  <div style="text-align:center;margin-top:18px"><a href="../在线诊断_水印分享版.html">← 回到在线诊断</a>　·　<a href="20分钟注册指南.html">双平台注册指南 →</a></div>
+</div></section>
+
+<footer>抖测测 · 豆包 Key 小白获取指南 v1.0 · 2026-12-16 · 流程以火山引擎官方文档为准</footer>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>抖测测 · 搜索引擎收录落地方案</title>
+<style>
+:root{--blue:#0071e3;--ink:#1d1d1f;--i48:#86868b;--line:#e5e5ea;--bg:#f5f5f7;--red:#ff3b30;--ok:#34c759;--amber:#ff9f0a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:56px 24px 90px}
+h1{font-size:42px;letter-spacing:-1.3px;font-weight:700;margin-bottom:8px}
+.lead{font-size:18px;color:var(--i48);margin-bottom:44px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 32px;margin-bottom:20px}
+.card h2{font-size:22px;letter-spacing:-.5px;margin-bottom:6px;display:flex;align-items:center;gap:12px}
+.card h2 .n{display:inline-flex;width:30px;height:30px;background:var(--blue);color:#fff;border-radius:50%;font-size:14px;align-items:center;justify-content:center;flex-shrink:0}
+.card .sh{color:var(--i48);font-size:14px;margin-bottom:20px}
+.warn{background:#fff1f0;border:1px solid #ffcdc7;border-radius:14px;padding:18px 22px;color:#8a1c14;font-size:15px;margin:16px 0}
+.ok{background:#eefaf2;border:1px solid #b8e0c8;border-radius:14px;padding:18px 22px;color:#1a6b3c;font-size:15px;margin:16px 0}
+.amber{background:#fff8e6;border:1px solid #f5d98a;border-radius:14px;padding:18px 22px;color:#5a4b1f;font-size:15px;margin:16px 0}
+code{background:var(--bg);padding:2px 7px;border-radius:5px;font-size:13px;font-family:ui-monospace,monospace}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--i48);font-weight:500;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:12px;font-weight:500}
+.tag.no{background:#fff1f0;color:#c0392b}.tag.yes{background:#eefaf2;color:#1a8a3c}.tag.wait{background:#fff4e5;color:#b26b00}
+ol,ul{margin:12px 0 0 22px}li{margin:9px 0}
+.step{border-left:3px solid var(--blue);padding:2px 0 2px 18px;margin:20px 0}
+.step b{font-size:16px}
+.step p{color:#444;font-size:14px;margin-top:6px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin-top:10px;background:#fafafa}
+summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--ink)}
+details ol{margin:12px 0 4px 20px;font-size:14px;color:#444}
+.big{font-size:15px;color:var(--i48)}
+.hl{color:var(--blue);font-weight:600}
+a{color:var(--blue)}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.kpi{background:var(--bg);border-radius:14px;padding:18px;text-align:center}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.5px}.kpi .l{font-size:12px;color:var(--i48);margin-top:4px}
+@media(max-width:700px){.kpi-row{grid-template-columns:1fr}h1{font-size:32px}.card{padding:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>搜索引擎收录落地方案</h1>
+  <p class="lead">目标：让百度 / 360 / 搜狗 / 谷歌 / 必应都能搜到「抖测测」。先讲清现状，再给可执行的路。</p>
+
+  <div class="card">
+    <h2><span class="n">!</span>先看现状：为什么现在搜不到</h2>
+    <div class="warn">
+      <b>决定性障碍（实测确认）：</b>搜索引擎爬虫访问你现在的链接时<b>不会带 sharecode 访问凭据</b>，服务器直接返回「链接不完整」提示页，并且页面带 <code>noindex,nofollow</code> 禁止收录标记。<br><br>
+      换句话说——<b>爬虫根本看不到你的网站内容，只看到一个"链接不完整"的拦截页</b>。这种情况下，做再多 SEO 也不会被收录。
+    </div>
+    <table>
+      <tr><th>条件</th><th>当前状态</th><th>能否收录</th></tr>
+      <tr><td>爬虫能抓到真实页面</td><td>不带凭据=拦截页</td><td><span class="tag no">不满足</span></td></tr>
+      <tr><td>页面允许收录</td><td>noindex 禁止标记</td><td><span class="tag no">不满足</span></td></tr>
+      <tr><td>稳定独立的正式域名</td><td>沙箱测试域名（随时可能变）</td><td><span class="tag no">不满足</span></td></tr>
+      <tr><td>SEO 基础（meta/sitemap）</td><td>本轮已补齐</td><td><span class="tag yes">已就绪</span></td></tr>
+    </table>
+    <p class="big" style="margin-top:16px">结论：<b class="hl">前三条是硬门槛，必须在正式域名 + 公开托管下才能满足。</b>当前沙箱链接只能用于内测分享，不能作为 SEO 阵地。</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">1</span>收录的三个硬条件</h2>
+    <div class="ok">
+      <b>一句话：</b>自有域名 + 公开可访问（无凭据门槛）+ 主动提交给搜索引擎。三者缺一不可。
+    </div>
+    <ol>
+      <li><b>一个属于你的正式域名</b>：如 <code>doucece.com</code>。搜索引擎不会稳定收录临时/沙箱子域名。域名建议 .com（约 ¥60–80/年），简短、含品牌拼音。</li>
+      <li><b>部署到公开可见的托管平台</b>：让任何人（包括爬虫）打开域名就能看到真实页面，无需输入密码或凭据。推荐 Cloudflare Pages / Vercel / GitHub Pages（免费且稳定）。</li>
+      <li><b>主动提交给各搜索引擎站长平台</b>：光放上去还不够，新站要主动"报到的"，才会进入抓取队列。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>具体怎么落地（4 步）</h2>
+
+    <div class="step"><b>第 1 步 · 买域名</b>
+      <p>在阿里云 / 腾讯云 / Cloudflare / Namecheap 买一个 .com 域名（如 <code>doucece.com</code>）。国内平台买域名若要用国内服务器需备案；用海外托管（Cloudflare/Vercel）则<b>无需备案</b>，适合快速上线。<b>这一步需要你操作并付款</b>（域名是你的资产，必须实名在你名下）。</p>
+    </div>
+
+    <div class="step"><b>第 2 步 · 部署到公开托管</b>
+      <p>把《发布站点》整个目录部署到 Cloudflare Pages（免费），绑定你的域名。部署后，全球任何人打开 <code>https://你的域名</code> 都能直接看到首页，无 sharecode、无拦截页。<b>这一步我可以全程代你操作</b>——你把域名解析权限给我，或按我给的步骤点几下即可。</p>
+    </div>
+
+    <div class="step"><b>第 3 步 · 配置 SEO（已基本做好）</b>
+      <p>robots.txt、sitemap.xml、页面 meta（标题/描述/关键词）、Open Graph 已在本轮生成好。部署时只需把 sitemap 和 canonical 里的测试域名替换成你的正式域名即可（一条命令搞定）。</p>
+    </div>
+
+    <div class="step"><b>第 4 步 · 提交给搜索引擎</b>
+      <p>在各站长平台验证域名所有权（加一条 DNS 记录），然后提交 sitemap 或手动提交网址。验证我带你做，DNS 记录你在域名后台添加。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>各搜索引擎提交入口与周期</h2>
+    <table>
+      <tr><th>搜索引擎</th><th>站长平台</th><th>预期周期</th></tr>
+      <tr><td>百度</td><td>ziyuan.baidu.com（百度搜索资源平台）</td><td><span class="tag wait">1–4 周</span>新站较慢，可用"普通收录-API提交"加速</td></tr>
+      <tr><td>谷歌 Google</td><td>search.google.com/search-console</td><td><span class="tag wait">几天–2 周</span>相对最快</td></tr>
+      <tr><td>必应 Bing</td><td>bing.com/webmasters</td><td><span class="tag wait">1–2 周</span>可一键导入谷歌数据</td></tr>
+      <tr><td>360</td><td>zhanzhang.so.com</td><td><span class="tag wait">2–4 周</span></td></tr>
+      <tr><td>搜狗</td><td>zhanzhang.sogou.com</td><td><span class="tag wait">2–4 周</span></td></tr>
+    </table>
+    <div class="amber" style="margin-top:18px">
+      <b>预期管理：</b>收录不等于排名。提交后搜索引擎需要时间抓取和建立索引，"搜品牌词能搜到"通常几周内实现；"搜行业词能排在前面"则要持续 content + 外链积累，是长期工程。另外你截图里搜"抖测测"目前全是抖音的结果，说明这个词在抖音生态有噪声——建议品牌词加上独特后缀（如"抖测测官网""抖测测 抖音诊断"）来提高辨识度。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">4</span>我已经帮你做好的</h2>
+    <ul>
+      <li>全站页面加好 SEO meta：description / keywords / Open Graph / Twitter Card / robots</li>
+      <li>生成 <code>robots.txt</code>：放行所有页面，屏蔽后台与接口，声明 sitemap</li>
+      <li>生成 <code>sitemap.xml</code>：收录 14 个公开页面</li>
+      <li>品牌名已全站统一为"抖测测"</li>
+      <li>本方案文档</li>
+    </ul>
+    <p class="big" style="margin-top:12px">缺的就是你那一步：<b class="hl">一个正式域名 + 决定托管平台</b>。</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">5</span>三视角各 10 问（帮你想清楚）</h2>
+    <details><summary>👤 用户视角：10 个问题</summary><ol>
+      <li>你愿意为域名每年花约 ¥60–80 吗？还是先零成本用免费方案？</li>
+      <li>域名想叫什么？有没有备选（如 doucece.com / doucece.cn）？</li>
+      <li>你是想搜品牌词能找到，还是想搜行业词（如"抖音账号体检"）也有流量？</li>
+      <li>网站内容是要长期公开，还是内测期先藏、正式发布再公开？</li>
+      <li>你能接受从提交到能搜到需要几周时间吗？</li>
+      <li>你是否有企业资质？有的话可做百度认证，信任度更高。</li>
+      <li>网站后续的更新频率能保证吗？搜索引擎喜欢活跃站点。</li>
+      <li>你希望中文搜索优先（百度系）还是全球都要（谷歌）？</li>
+      <li>能不能接受为加速收录，在初期坚持发几篇配套内容（如公众号文章）指向官网？</li>
+      <li>你希望我代你操作到哪一步——只给方案，还是连部署提交一起做？</li>
+    </ol></details>
+    <details><summary>🏢 甲方/客户视角：10 个问题</summary><ol>
+      <li>客户会不会因为网址是陌生域名而怀疑可信度？（正式域名能显著提升信任）</li>
+      <li>官网被百度搜到，对销售转化有多大帮助？</li>
+      <li>有没有竞品已经占住了"抖音诊断"这类关键词？</li>
+      <li>品牌词"抖测测"是否与已有商标冲突，需要先查重吗？</li>
+      <li>客户搜索时用的是电脑还是手机？要不要针对移动端优化？</li>
+      <li>官网内容里的案例数据是否都经得起公开推敲？</li>
+      <li>是否需要备案以符合国内合规要求（面向国内企业客户时）？</li>
+      <li>网站打开速度会不会影响客户第一印象？（托管平台选择相关）</li>
+      <li>有没有打算做中文以外的版本（国际版）？</li>
+      <li>后续是否要把数据后台也放进官网，让客户自助查询？</li>
+    </ol></details>
+    <details><summary>🧑‍💻 专家视角：10 个问题</summary><ol>
+      <li>选择哪个托管：Cloudflare Pages（全球快、免备案）还是国内平台（快、需备案）？</li>
+      <li>域名 DNS 是否托管在支持 API 的平台（便于自动验证与续期）？</li>
+      <li>是否启用 HTTPS 与 HSTS（已是托管默认，但要确认）？</li>
+      <li>sitemap 与 canonical 的域名替换是否纳入部署脚本，避免手工遗漏？</li>
+      <li>页面是纯静态渲染，爬虫可读性好——是否需要加 JSON-LD 结构化数据提升富摘要？</li>
+      <li>是否设置合理的 <code>changefreq/priority</code>，避免被判定为过度提交？</li>
+      <li>百度对新站有"沙盒期"，是否配合百度站长"链接提交"API 主动推送？</li>
+      <li>是否需要配置 301 跳转，把带 www / 不带 www 统一到一个版本？</li>
+      <li>是否接入统计（已内置数据后台）来观察搜索引擎来源流量？</li>
+      <li>内测的 sharecode 站点与正式公开站如何并存——用子域名还是完全分开？</li>
+    </ol></details>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">✓</span>下一步：你只需做一个决定</h2>
+    <p class="big">告诉我两件事，我就能推进：<b class="hl">①要不要买正式域名（以及域名想叫什么）；②托管平台选 Cloudflare Pages 还是国内平台。</b></p>
+    <div class="ok">如果你暂时不想买域名，我也可以帮你用<b>免费托管 + 免费二级域名</b>（如 <code>xxx.pages.dev</code>）先跑通收录流程——同样能被搜索引擎抓到，只是域名不够"品牌化"。这是零成本的过渡方案。</div>
+  </div>
+</div>
+</body>
+</html>
