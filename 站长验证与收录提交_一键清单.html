@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>A 线实测结论 + 站长验证与收录提交清单 · 抖测测</title>
+<meta name="description" content="EdgeOne 国内镜像实测结论、中文文件名 404 修复、百度/360/搜狗/神马/Google/Bing 站长验证与 sitemap 提交一键清单。">
+<style>
+:root{--ink:#1d1d1f;--gray:#6e6e73;--blue:#0071e3;--panel:#f5f5f7;--line:#e5e5ea;--red:#d70015;--green:#1d7a45;--amber:#b25000}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:0;color:var(--ink);line-height:1.75;background:#fff;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:0 26px 90px}
+header{background:linear-gradient(180deg,#fafafa,#fff);border-bottom:1px solid var(--line);padding:26px 0 22px;margin-bottom:36px}
+header .wrap{padding-bottom:0}
+.brand{font-size:12px;letter-spacing:.14em;color:var(--gray);font-weight:700}
+h1{font-size:36px;margin:14px 0 8px;letter-spacing:-.02em}
+.sub{color:var(--gray);font-size:17px;margin:0}
+h2{font-size:24px;margin:52px 0 8px;padding-top:22px;border-top:1px solid var(--line)}
+h2 .no{display:block;color:var(--blue);font-size:12px;letter-spacing:.14em;margin-bottom:6px}
+h3{font-size:18px;margin:28px 0 10px}
+p{margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{background:var(--panel);text-align:left;padding:11px 13px;color:var(--gray);font-size:12.5px;font-weight:650;border-bottom:1px solid var(--line)}
+td{padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.card,.alert,.okbox,.bluebox{border-radius:16px;padding:20px 24px;margin:18px 0}
+.card{background:var(--panel)}.alert{background:#fff2f2;border:1px solid #ffd0d0}.okbox{background:#eefaf2;border:1px solid #c8ecd6}.bluebox{background:#f0f6ff;border:1px solid #cfe4ff}
+.big{font-size:19px;font-weight:650;line-height:1.55}
+.yes{color:var(--green);font-weight:650}.no{color:var(--red);font-weight:650}.warn{color:var(--amber);font-weight:650}
+code{background:#ececef;padding:2px 6px;border-radius:5px;font-size:12.5px;color:#c0392b;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.copy{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 9px;font-size:11.5px;color:var(--blue);cursor:pointer;margin-left:6px}
+.copy:hover{background:#f0f6ff}
+.q{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.q b{color:var(--blue);margin-right:6px}.q span{color:var(--gray)}
+details{background:var(--panel);border-radius:14px;padding:14px 20px;margin:14px 0}
+summary{cursor:pointer;font-weight:650;font-size:15px}
+.chk{list-style:none;padding:0}.chk li{padding:9px 0 9px 28px;border-bottom:1px solid var(--line);position:relative;font-size:14.5px}
+.chk li:before{content:"";position:absolute;left:4px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--gray);font-size:13px}
+@media(max-width:720px){h1{font-size:28px}.wrap{padding:0 16px 60px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">抖测测 / DOUCECE · 收录落地清单</div>
+  <h1>A 线实测结论 + 站长验证清单</h1>
+  <p class="sub">已替你实测国内镜像链接，修好 404，并把能自动做的全做完</p>
+</div></header>
+<div class="wrap">
+
+<div class="alert">
+  <div class="big">实测结论：这个 EdgeOne 链接目前<b>不能被搜索引擎收录</b>，不是我偷懒，是平台机制</div>
+  <p>你给的 <code>https://doucece-dp0jyl3dmerf.edgeone.run?eo_token=...</code> 是 EdgeOne Makers 的<b>限时预览链接</b>。实测：带 token 打开 HTTP 200（首页「抖测测 — 让每一条视频，有据可依」渲染正常，说明上传成功）；但<b>裸域名和百度爬虫 UA 均返回 HTTP 401 UNAUTHORIZED</b>，且 eo_token 有效期仅 <b>3 小时</b>（Max-Age=10800）。官方文档明确：中国大陆网络环境下，<code>*.edgeone.run</code> 等免费默认域名只提供 3 小时限时预览，<b>无法通过配置改为长期公开链接</b>，稳定对外入口必须绑定自定义域名。所以在这条链接上做 SEO / 站长验证 / 收录提交，结果只能是「验证失败、抓不到」。详见 <a href="https://edgeone.cloud.tencent.com/pages/document/162936836982489088">EdgeOne 域名管理文档</a>。</p>
+  <p style="margin-bottom:0"><b>还发现第二个问题并已修好：</b>EdgeOne 解压 ZIP 时把中文文件名弄乱，实测所有中文名页面（含首页导航链接）全部 404，只有 <code>index.html</code>/<code>robots.txt</code>/<code>sitemap.xml</code> 能打开。我已生成<b>纯 ASCII 文件名</b>的 <code>国内镜像站_ASCII上传版.zip</code>（25 条目、全英文路径、内链零缺失），重新部署即可全站正常打开。</p>
+</div>
+
+<div class="okbox">
+  <div class="big">所以「全包」这样落地：稳定的收录主站放在 C 线，A 线做国内演示</div>
+  <p><b>C 线 <code>https://xiaoendada123.github.io/</code></b> 是已验证的稳定公开入口（HTTP 200、无 sharecode 拦截、爬虫可直抓、sitemap 已列 21 个 URL、IndexNow 已推），<b>所有 SEO、站长验证、收录提交、内容同步都以它为准</b>。A 线在你换传 ASCII 版后，可作国内打开更快的演示/分享站；若要让它也承担收录，再绑一个自有域名即可。</p>
+</div>
+
+<h2><span class="no">PART 01</span>我已完成的（不用你操作）</h2>
+<ul class="chk">
+  <li>实测 A 线链接：确认部署成功、定位 401 限时预览与中文文件名 404 两个根因，并给出官方依据</li>
+  <li>修复中文文件名 404：产出 <code>国内镜像站_ASCII上传版.zip</code>，全英文文件名、首页内链全部重写且零缺失</li>
+  <li>修复首页站长验证位：原来 4 个 meta 是写在 HTML 注释里的（填了也不生效），已改为<b>真实 meta 标签</b></li>
+  <li>内容同步：C 线新增《大陆身份实名与备案适配方案》《上传位置图解》《本清单》，sitemap 同步更新</li>
+  <li>IndexNow 推送：新 URL 已推 <code>api.indexnow.org</code>（HTTP 200），加速必应/谷歌收录</li>
+  <li>canonical / og:url / JSON-LD 统一指向稳定主站 <code>https://xiaoendada123.github.io/</code>，避免权重分散</li>
+</ul>
+
+<h2><span class="no">PART 02</span>需要你本人拿 code 的 6 个平台（拿到发我，我填好并部署）</h2>
+<p class="lead">验证所有权必须你本人登录平台（我无法代持账号）。每个平台只需两步：<b>添加网址 → 选「HTML 标签验证」→ 把 code 发我</b>。首页 meta 已就位，我填完 content 重新部署即可通过。</p>
+<table>
+  <tr><th>平台</th><th>入口（点开即到）</th><th>验证方式 / 给我的东西</th><th>提交 sitemap</th></tr>
+  <tr><td><b>百度</b><br>最重要</td><td><a href="https://ziyuan.baidu.com/" target="_blank">ziyuan.baidu.com</a><span class="copy" onclick="cp('https://ziyuan.baidu.com/',this)">复制</span></td><td>普通收录 → 添加网站 <code>xiaoendada123.github.io</code> → HTML 标签验证 → 把 <code>baidu-site-verification</code> 的 code 发我</td><td>普通收录 → sitemap → 填 <code>https://xiaoendada123.github.io/sitemap.xml</code></td></tr>
+  <tr><td><b>360</b></td><td><a href="https://zhanzhang.so.com/" target="_blank">zhanzhang.so.com</a><span class="copy" onclick="cp('https://zhanzhang.so.com/',this)">复制</span></td><td>添加网站 → HTML 标签验证 → 把 <code>360-site-verification</code> 的 code 发我</td><td>站点管理 → sitemap 提交</td></tr>
+  <tr><td><b>搜狗</b></td><td><a href="https://zhanzhang.sogou.com/" target="_blank">zhanzhang.sogou.com</a><span class="copy" onclick="cp('https://zhanzhang.sogou.com/',this)">复制</span></td><td>添加网站 → HTML 标签验证 → 把 <code>sogou_site_verification</code> 的 code 发我</td><td>站点管理 → sitemap</td></tr>
+  <tr><td><b>神马</b></td><td><a href="https://zhanzhang.sm.cn/" target="_blank">zhanzhang.sm.cn</a><span class="copy" onclick="cp('https://zhanzhang.sm.cn/',this)">复制</span></td><td>添加网站 → HTML 标签验证 → 把 <code>shenma-site-verification</code> 的 code 发我</td><td>站点管理 → sitemap</td></tr>
+  <tr><td><b>Google</b></td><td><a href="https://search.google.com/search-console" target="_blank">Search Console</a><span class="copy" onclick="cp('https://search.google.com/search-console',this)">复制</span></td><td>添加资源 → 网址前缀 → HTML 标签验证 → code 发我</td><td>站点地图 → 填 <code>sitemap.xml</code></td></tr>
+  <tr><td><b>Bing</b></td><td><a href="https://www.bing.com/webmasters" target="_blank">Bing Webmasters</a><span class="copy" onclick="cp('https://www.bing.com/webmasters',this)">复制</span></td><td>可「从 Google Search Console 导入」最省事，或 HTML 标签</td><td>IndexNow 已自动推送；也可手动提交 sitemap</td></tr>
+</table>
+<div class="card"><b>一句话给我：</b>把各平台给你的 <code>code</code>（形如 <code>xxxxxxxx</code> 的一串字符）连同平台名发我，例如「百度：abc123 / 360：def456」，我批量填进 4 个 meta 重新部署，10 分钟内回你验证结果。</div>
+
+<h2><span class="no">PART 03</span>A 线怎么转正（如果你想让它也能被收录）</h2>
+<table>
+  <tr><th>选项</th><th>做法</th><th>成本</th><th>备案</th><th>适合</th></tr>
+  <tr><td><b>① 保持现状</b><br>推荐先这样</td><td>C 线做正式收录主站，A 线换 ASCII 版后做国内演示</td><td class="yes">¥0</td><td class="yes">不涉及</td><td>先上免费的、快速把「抖测测」品牌词跑起来</td></tr>
+  <tr><td><b>② A 线绑自有域名</b><br>加速区域含大陆</td><td>买域名 → 项目「域名管理」添加 → TXT 归属验证 + CNAME + 免费 HTTPS 证书</td><td>域名约 ¥60-80/年</td><td class="no">必须 ICP 备案（2-3 周）</td><td>要国内节点加速 + 正式长期运营</td></tr>
+  <tr><td><b>③ A 线绑自有域名</b><br>加速区域不含大陆</td><td>同上，但保持「全球（不含中国大陆）」区域</td><td>域名约 ¥60-80/年</td><td class="yes">免备案</td><td>不想备案，接受大陆访问走境外节点</td></tr>
+</table>
+<p class="lead">注意：官方注明「选了直接上传后无法切换到 Git 集成」，且加速区域创建后通常不可改；若要改区域需删项目重建。确定域名后告诉我，我把 canonical / sitemap / JSON-LD / 首页链接一次性换成新域名。</p>
+
+<details><summary>三视角各 10 问（用户 / 甲方 / 专家，共 30 问）</summary>
+<h3>用户视角</h3>
+<div class="q"><b>1.</b> 我上传成功了吗？<br><span>成功了。带 token 打开 HTTP 200，首页标题、16 处「抖测测」、robots/sitemap 都在。</span></div>
+<div class="q"><b>2.</b> 为什么这个链接不能直接给别人长期用？<br><span>它是 3 小时限时预览链接，带 eo_token，过期即 401。</span></div>
+<div class="q"><b>3.</b> 裸域名为什么 401？<br><span>大陆网络下免费默认域名强制走鉴权预览，官方合规设计，不是故障。</span></div>
+<div class="q"><b>4.</b> 为什么中文页面全 404？<br><span>EdgeOne 解压 ZIP 时中文文件名编码异常；已改全 ASCII 文件名修复。</span></div>
+<div class="q"><b>5.</b> 我要重新传一次吗？<br><span>要。换传 <code>国内镜像站_ASCII上传版.zip</code>，在项目里点「新建部署」即可，不用删项目。</span></div>
+<div class="q"><b>6.</b> 解压后再拖文件夹行吗？<br><span>行，但直接拖这个 zip 最省事；记得 index.html 在最外层。</span></div>
+<div class="q"><b>7.</b> 验证码是什么、去哪拿？<br><span>各站长平台「HTML 标签验证」给的一串 code，你把 code 发我即可。</span></div>
+<div class="q"><b>8.</b> 我不用自己改代码吧？<br><span>不用，meta 标签已就位，我填 content 并部署。</span></div>
+<div class="q"><b>9.</b> 现在搜「抖测测」能搜到吗？<br><span>C 线已上线且 IndexNow 已推，谷歌/必应先出结果；百度/360 需站长验证后 2-8 周。</span></div>
+<div class="q"><b>10.</b> 最省事的路径是什么？<br><span>先以 C 线为主站，A 线换 ASCII 版做国内演示，站长 code 发我，其他全包。</span></div>
+<h3>甲方 / 老板视角</h3>
+<div class="q"><b>1.</b> 国内镜像这步白做了吗？<br><span>没白做：验证了中国大陆身份可实名、可部署、国内可打开，且筑起了 A/C 双线。</span></div>
+<div class="q"><b>2.</b> 为什么还要买域名？<br><span>免费默认域名依法只能限时预览，稳定公开入口必须有自己的域名。</span></div>
+<div class="q"><b>3.</b> 不买域名能收录吗？<br><span>能，走 C 线 <code>xiaoendada123.github.io</code> 这个已公开的免费域名。</span></div>
+<div class="q"><b>4.</b> 买域名会不会牵出备案？<br><span>加速区域含大陆才需备案；不含大陆免备案但国内走境外节点。</span></div>
+<div class="q"><b>5.</b> 品牌词排名靠什么？<br><span>站内锚点 + JSON-LD + 站长提交 + 《抖测测_品牌词内容包》6 篇站外文章。</span></div>
+<div class="q"><b>6.</b> 多久能看到效果？<br><span>必应/谷歌通常数天；百度/360 站长验证后约 2-8 周。</span></div>
+<div class="q"><b>7.</b> 内容同步会不会漏？<br><span>已做清单化自检：C 线 21 URL、ASCII 包 25 条目、内链零缺失。</span></div>
+<div class="q"><b>8.</b> 换域名会不会丢权重？<br><span>现在还没积累权重，用 canonical 指向唯一主站即可避免分散。</span></div>
+<div class="q"><b>9.</b> 合规风险在哪？<br><span>境内服务涉及备案与经营性许可；当前阶段用免备案通道做展示与收录，不触碰红线。</span></div>
+<div class="q"><b>10.</b> 下一步谁做什么？<br><span>你：换传 ASCII 版 + 拿 6 个平台 code；我：填验证、提交 sitemap、同步内容、实测回收。</span></div>
+<h3>专家 / 平台机制视角</h3>
+<div class="q"><b>1.</b> 401 响应里的提示是什么？<br><span><code>Access Restricted or Authentication Expired</code>，Site Owner 提示点「预览」刷新链接。</span></div>
+<div class="q"><b>2.</b> eo_token 有效期多少？<br><span>Set-Cookie <code>Max-Age=10800</code>，即 3 小时，官方预览链接时效。</span></div>
+<div class="q"><b>3.</b> 能否配置默认域名长期公开？<br><span>不能。官方文档写明默认域名仅 3 小时限时预览，需自定义域名建立稳定通道。</span></div>
+<div class="q"><b>4.</b> 加速区域与备案关系？<br><span>含中国大陆 / 全球可用区：绑定自定义域名须 ICP 备案；全球（不含中国大陆）：不要求备案。</span></div>
+<div class="q"><b>5.</b> 直接上传能否改 Git 集成？<br><span>不能，官方「选择直接上传后无法切换到 Git 集成」，需新建项目。</span></div>
+<div class="q"><b>6.</b> 中文文件名 404 机理？<br><span>ZIP UTF-8 标志已置位，平台侧解压对中文路径映射异常，ASCII 路径不受影响。</span></div>
+<div class="q"><b>7.</b> 原生 meta 验证位为何必须真实标签？<br><span>爬虫只解析 DOM 中的 meta 节点，注释内的文本不生效。</span></div>
+<div class="q"><b>8.</b> IndexNow 覆盖哪些引擎？<br><span>Bing / Yandex / Seznam 等参与，Google 不参与（需 GSC 提交 sitemap）。</span></div>
+<div class="q"><b>9.</b> canonical 指向主站的作用？<br><span>把多入口权重收敛到唯一权威 URL，避免重复内容稀释。</span></div>
+<div class="q"><b>10.</b> 收录三硬条件？<br><span>稳定公开域名 + 无凭据门槛（裸抓 200）+ 主动提交站长平台；A 线当前缺前两条。</span></div>
+</details>
+
+<footer>
+  抖测测 · A 线实测与收录落地清单 · 依据：EdgeOne 域名管理文档、直接上传文档、各站长平台规则<br>
+  关联文件：国内镜像站_ASCII上传版.zip、上传位置图解.html、大陆身份实名与备案适配方案.html、抖测测_品牌词内容包.html
+</footer>
+</div>
+<script>
+function cp(t,el){navigator.clipboard&&navigator.clipboard.writeText(t).then(function(){var o=el.textContent;el.textContent='已复制';setTimeout(function(){el.textContent=o},1200)})}
+</script>
+</body>
+</html>

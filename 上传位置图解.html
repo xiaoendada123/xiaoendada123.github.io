@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>哪里上传 · 图解 · 抖测测</title>
+<meta name="description" content="腾讯云 EdgeOne Makers 控制台「直接上传」入口图解，含项目名称、加速区域、拖拽区、开始部署与常见 404 坑。">
+<style>
+:root{--ink:#1d1d1f;--gray:#6e6e73;--blue:#0071e3;--panel:#f5f5f7;--line:#e5e5ea;--red:#d70015;--green:#1d7a45;--amber:#b25000}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;margin:0;background:#fff;color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px 80px}
+header{background:linear-gradient(180deg,#fafafa,#fff);border-bottom:1px solid var(--line);padding:26px 0 22px;margin-bottom:34px}
+header .wrap{padding-bottom:0}
+.brand{font-size:12px;letter-spacing:.14em;color:var(--gray);font-weight:700}
+h1{font-size:36px;margin:14px 0 8px;letter-spacing:-.02em}
+.sub{color:var(--gray);font-size:17px;margin:0}
+h2{font-size:23px;margin:52px 0 6px;padding-top:22px;border-top:1px solid var(--line)}
+h2 .no{display:block;color:var(--blue);font-size:12px;letter-spacing:.14em;margin-bottom:6px}
+.lead{color:var(--gray);font-size:15px;margin:8px 0 18px}
+.answer{background:#eefaf2;border:1px solid #c8ecd6;border-radius:18px;padding:22px 26px;margin:24px 0;font-size:19px;font-weight:650}
+.answer span{color:var(--green)}
+/* 模拟控制台 */
+.console{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.06);margin:20px 0}
+.cbar{height:40px;background:#1b1d29;color:#fff;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:12px}
+.cbar b{font-size:14px;letter-spacing:.02em}
+.cbar .sb{background:#2b2e3d;border-radius:6px;padding:4px 14px;color:#a8adc0;margin-left:auto;font-size:11px}
+.cbody{display:flex;min-height:330px}
+.side{width:150px;flex:0 0 150px;background:#fafafa;border-right:1px solid var(--line);padding:14px 0;font-size:11.5px;color:#555}
+.side div{padding:6px 14px}
+.side .on{background:#e8effd;color:var(--blue);font-weight:700}
+.main{flex:1;padding:16px 20px}
+.tabs{font-size:12px;color:var(--gray);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.tabs b{color:var(--ink);border-bottom:2px solid var(--blue);padding-bottom:9px;margin-right:14px}
+.pill{display:inline-block;background:#e8effd;color:var(--blue);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;margin-bottom:12px}
+.tt{text-align:center;font-weight:700;font-size:15px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cell{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fff;position:relative;min-height:96px}
+.cell.dim{opacity:.42;background:#fafafa}
+.cell .ic{font-size:20px;color:var(--blue);line-height:1}
+.cell b{display:block;font-size:13.5px;margin:8px 0 3px}
+.cell p{margin:0;font-size:11px;color:var(--gray)}
+.cell.hit{border:2.5px solid var(--blue);background:#f0f6ff;box-shadow:0 6px 22px rgba(0,113,227,.18)}
+.badge{position:absolute;top:-11px;right:-8px;background:var(--blue);color:#fff;border-radius:100px;padding:4px 12px;font-size:11px;font-weight:700;box-shadow:0 4px 12px rgba(0,113,227,.35)}
+.no-tag{position:absolute;top:8px;right:10px;color:var(--red);font-size:10.5px;font-weight:700}
+.arrow{position:absolute;right:-2px;bottom:-26px;font-size:22px;color:var(--blue)}
+/* 表单示意 */
+.form{background:var(--panel);border-radius:16px;padding:22px 24px;margin:18px 0}
+.frow{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.frow:last-of-type{border-bottom:none}
+.frow label{flex:0 0 110px;color:var(--gray);font-size:13px}
+.fval{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;flex:1;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.fval.hi{border-color:var(--blue);color:var(--blue);font-weight:700}
+.drop{border:2px dashed var(--blue);border-radius:12px;background:#fff;text-align:center;padding:22px;margin:14px 0;color:var(--blue);font-weight:650;font-size:14px}
+.drop small{display:block;color:var(--gray);font-weight:400;margin-top:5px;font-size:12px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border-radius:9px;padding:10px 24px;font-size:14px;font-weight:650}
+.num{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-right:8px}
+.step{background:var(--panel);border-radius:14px;padding:14px 18px;margin:10px 0;font-size:14.5px}
+.step b{font-size:15px}
+.warn{background:#fff2f2;border:1px solid #ffd0d0;border-radius:16px;padding:20px 24px;margin:18px 0}
+.warn li{padding:7px 0;font-size:14.5px}
+code{background:#ececef;padding:2px 6px;border-radius:5px;color:#c0392b;font-size:13px}
+.ok{background:#eefaf2;border:1px solid #c8ecd6;border-radius:16px;padding:18px 24px;margin:18px 0;font-size:15px}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--gray);font-size:13px}
+@media(max-width:720px){h1{font-size:27px}.grid{grid-template-columns:1fr}.side{display:none}.wrap{padding:0 16px 60px}.frow{flex-wrap:wrap}.frow label{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">抖测测 / DOUCECE · 操作图解</div>
+  <h1>哪里上传？点这一下</h1>
+  <p class="sub">你截图里的页面已经是对的，只差右下角那个卡片</p>
+</div></header>
+
+<div class="wrap">
+
+<div class="answer">你截图「开始创建第一个项目」四个卡片里 → 点<span>右下角「直接上传」</span>（副标题：上传项目资产，一键部署站点）。</div>
+
+<h2><span class="no">STEP 1</span>在你现在的页面上，点这里</h2>
+<p class="lead">下面按你的截图位置复刻，蓝色高亮的就是要点的那个卡片，其他三个都不要点。</p>
+
+<div class="console">
+  <div class="cbar"><b>腾讯云</b><span style="color:#8a90a6">控制台</span><span style="color:#8a90a6">服务总览 › Makers › 项目</span><span class="sb">搜索云产品、资源与 API</span></div>
+  <div class="cbody">
+    <div class="side">
+      <div class="on">■ 服务总览</div><div>数据分析</div><div>站点分析</div><div>Web 安全分析</div><div>工具箱</div><div>刷新缓存</div><div>预热缓存</div><div>IP 组</div><div>计费管理</div>
+    </div>
+    <div class="main">
+      <div class="tabs"><b>项目</b><span>Agents</span><span>Modules</span><span>存储</span><span>可观测</span><span>用量</span><span>设置</span></div>
+      <div class="pill">Makers › 项目</div>
+      <div class="tt">开始创建第一个项目</div>
+      <div class="grid">
+        <div class="cell dim"><div class="ic">◇</div><b>导入 Git 仓库</b><p>从您的 Git 服务商添加一个仓库</p><span class="no-tag">不要点</span></div>
+        <div class="cell dim"><div class="ic">▦</div><b>从模板开始</b><p>使用 Makers 预置模板快速开始</p><span class="no-tag">不要点</span></div>
+        <div class="cell dim"><div class="ic">At</div><b>创建 Agent</b><p>开始即用的 Agent 开发平台</p><span class="no-tag">不要点</span></div>
+        <div class="cell hit"><span class="badge">① 点这个</span><div class="ic">▤</div><b>直接上传</b><p>上传项目资产，一键部署站点</p><span class="arrow">↖</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2><span class="no">STEP 2</span>点完之后会出现这个表单，照填 4 项</h2>
+<p class="lead">官方文档《直接上传》：填项目名称与加速区域 → 把资产拖到指定区域 → 点「开始部署」→ 跳部署详情页 → 用预览链接访问。</p>
+
+<div class="form">
+  <div class="frow"><span class="num">1</span><label>项目名称</label><div class="fval hi">doucece</div><span style="font-size:12px;color:var(--gray)">只能小写字母 / 数字 / 连字符，5-50 字符</span></div>
+  <div class="frow"><span class="num">2</span><label>加速区域</label><div class="fval">保持默认即可</div><span style="font-size:12px;color:var(--gray)">先别添加自定义域名</span></div>
+  <div class="frow"><span class="num">3</span><label>项目资产</label><div class="fval hi" style="border-style:dashed">把 国内镜像部署包_上传版.zip 拖到虚线区域</div></div>
+  <div class="drop">⬆ 拖拽上传区域<small>仅支持单个文件夹 / 单个 ZIP 压缩包 / 单个 HTML 文件；不支持一次选多个零散文件</small></div>
+  <div class="frow"><span class="num">4</span><label>然后点</label><span class="btn">开始部署</span><span style="font-size:12px;color:var(--gray)">→ 部署详情页 → 预览链接</span></div>
+</div>
+
+<div class="ok"><b>部署成功后</b>：在构建部署页右上角或项目概览右上角点「预览」，生成预览链接（形如 <code>https://doucece.edgeone.app</code>）。<b>把这个网址发我</b>，剩下的 SEO、站长验证、收录提交、内容同步我全包。</div>
+
+<h2><span class="no">STEP 3</span>三个会让你白忙一场的坑</h2>
+<div class="warn"><ul style="margin:0;padding-left:20px">
+  <li><b>只传「国内镜像部署包_上传版.zip」这一个文件</b>。官方硬性要求：<code>index.html</code> 必须在压缩包最外层。我之前给的 <code>国内镜像部署包.zip</code> 里多套了一层 <code>国内镜像部署包/</code> 目录，传它会导致首页 404。上传版已把 24 个条目平铺到根目录，147KB。</li>
+  <li><b>别点「导入 Git 仓库」</b>：官方注明「选择直接上传后无法切换到 Git 集成」，选错得删掉重建一个项目。</li>
+  <li><b>别一次框选一堆文件拖进去</b>：直接上传只收单个文件夹 / 单个 ZIP / 单个 HTML；也别在这一步添加自定义域名（会牵出备案要求）。</li>
+</ul></div>
+
+<div class="step"><b>如果部署完页面还是 404</b><br>按官方排障指南：先查上传文件夹根目录下有没有 <code>index.html</code>。用上传版 zip 就不会有这个问题；真遇到了把部署详情页截图发我。</div>
+
+<footer>
+  依据：腾讯云官方文档《直接上传》<a href="https://cloud.tencent.com/document/product/457/127371">cloud.tencent.com/document/product/457/127371</a>、《快速部署网站》<a href="https://edgeone.ai/zh/document/70404">edgeone.ai/zh/document/70404</a><br>
+  关联文件：国内镜像部署包_上传版.zip、国内镜像部署包/_上传指引.html、大陆身份实名与备案适配方案.html
+</footer>
+</div>
+</body>
+</html>
