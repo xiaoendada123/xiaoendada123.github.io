@@ -55,6 +55,17 @@ footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:v
   <p style="margin-bottom:0"><b>还发现第二个问题并已修好：</b>EdgeOne 解压 ZIP 时把中文文件名弄乱，实测所有中文名页面（含首页导航链接）全部 404，只有 <code>index.html</code>/<code>robots.txt</code>/<code>sitemap.xml</code> 能打开。我已生成<b>纯 ASCII 文件名</b>的 <code>国内镜像站_ASCII上传版.zip</code>（25 条目、全英文路径、内链零缺失），重新部署即可全站正常打开。</p>
 </div>
 
+<div class="alert" style="border-color:#e5484d;background:#fff5f5">
+  <div class="big" style="color:#c9272d">2026-12-25 实测补充：百度站长「添加网站」对 <code>github.io</code> 永久不可用</div>
+  <p>你按清单在百度点「下一步」时看到红字：<b>「该主域可添加站点数量超过限制，无法添加更多站点」</b>。这不是你操作错、也不是账号问题，是<b>百度按「主域」计站点数</b>：你填 <code>xiaoendada123.github.io</code>，百度取的主域是 <code>github.io</code>——这是 GitHub 的公共主域，全球几十万个 <code>*.github.io</code> 免费站点共用同一份配额，<b>早已被占满</b>。因此：</p>
+  <ul style="margin:6px 0 8px 20px">
+    <li>换百度账号、删自己已添加站点、清缓存重试<b>全部无效</b>（配额按公共主域算，不按个人账号算）；</li>
+    <li><code>github.io</code> 在百度站长平台<b>永久加不进去</b>，百度主动提交 sitemap / API 推送这条路对免费域名关闭；</li>
+    <li>但 <b>Google / Bing / 360 / 搜狗 / 神马</b> 对 <code>github.io</code> 无此限制，仍可正常验证与提交（Bing 已由 IndexNow 自动推送）。</li>
+  </ul>
+  <p style="margin-bottom:0"><b>两条能走通的路：</b>① <b>买一个自有独立域名</b>（约 ¥60-80/年，如 <code>doucece.com</code>），主域是你自己的，百度/360/搜狗/神马/谷歌/必应全部可验证可提交，且顺带让 A 线 EdgeOne 转正（解除 3 小时限时预览）——这是让「百度也能搜到、搜抖测测靠前」真正成立的唯一办法；② <b>不买域名，继续 0 成本</b>：放弃百度站长主动提交，走 Google/Bing/IndexNow + 站外品牌词文章（知乎、公众号、百家号、搜狐、CSDN 等发「抖测测」），百度仍会从站外内容自然带出品牌词。详见 PART 04。</p>
+</div>
+
 <div class="okbox">
   <div class="big">所以「全包」这样落地：稳定的收录主站放在 C 线，A 线做国内演示</div>
   <p><b>C 线 <code>https://xiaoendada123.github.io/</code></b> 是已验证的稳定公开入口（HTTP 200、无 sharecode 拦截、爬虫可直抓、sitemap 已列 21 个 URL、IndexNow 已推），<b>所有 SEO、站长验证、收录提交、内容同步都以它为准</b>。A 线在你换传 ASCII 版后，可作国内打开更快的演示/分享站；若要让它也承担收录，再绑一个自有域名即可。</p>
@@ -74,7 +85,7 @@ footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:v
 <p class="lead">验证所有权必须你本人登录平台（我无法代持账号）。每个平台只需两步：<b>添加网址 → 选「HTML 标签验证」→ 把 code 发我</b>。首页 meta 已就位，我填完 content 重新部署即可通过。</p>
 <table>
   <tr><th>平台</th><th>入口（点开即到）</th><th>验证方式 / 给我的东西</th><th>提交 sitemap</th></tr>
-  <tr><td><b>百度</b><br>最重要</td><td><a href="https://ziyuan.baidu.com/" target="_blank">ziyuan.baidu.com</a><span class="copy" onclick="cp('https://ziyuan.baidu.com/',this)">复制</span></td><td>普通收录 → 添加网站 <code>xiaoendada123.github.io</code> → HTML 标签验证 → 把 <code>baidu-site-verification</code> 的 code 发我</td><td>普通收录 → sitemap → 填 <code>https://xiaoendada123.github.io/sitemap.xml</code></td></tr>
+  <tr style="background:#fff5f5"><td><b>百度</b><br><span style="color:#c9272d">github.io 主域超限</span></td><td><a href="https://ziyuan.baidu.com/" target="_blank">ziyuan.baidu.com</a><span class="copy" onclick="cp('https://ziyuan.baidu.com/',this)">复制</span></td><td><b style="color:#c9272d">实测加不进去</b>：公共主域 <code>github.io</code> 配额已满。仅当绑定<b>自有独立域名</b>后，才用该域名添加 → HTML 标签验证 → 把 <code>baidu-site-verification</code> 的 code 发我</td><td>同样需自有域名后：普通收录 → sitemap → 填 <code>https://你的域名/sitemap.xml</code></td></tr>
   <tr><td><b>360</b></td><td><a href="https://zhanzhang.so.com/" target="_blank">zhanzhang.so.com</a><span class="copy" onclick="cp('https://zhanzhang.so.com/',this)">复制</span></td><td>添加网站 → HTML 标签验证 → 把 <code>360-site-verification</code> 的 code 发我</td><td>站点管理 → sitemap 提交</td></tr>
   <tr><td><b>搜狗</b></td><td><a href="https://zhanzhang.sogou.com/" target="_blank">zhanzhang.sogou.com</a><span class="copy" onclick="cp('https://zhanzhang.sogou.com/',this)">复制</span></td><td>添加网站 → HTML 标签验证 → 把 <code>sogou_site_verification</code> 的 code 发我</td><td>站点管理 → sitemap</td></tr>
   <tr><td><b>神马</b></td><td><a href="https://zhanzhang.sm.cn/" target="_blank">zhanzhang.sm.cn</a><span class="copy" onclick="cp('https://zhanzhang.sm.cn/',this)">复制</span></td><td>添加网站 → HTML 标签验证 → 把 <code>shenma-site-verification</code> 的 code 发我</td><td>站点管理 → sitemap</td></tr>
@@ -92,6 +103,14 @@ footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:v
 </table>
 <p class="lead">注意：官方注明「选了直接上传后无法切换到 Git 集成」，且加速区域创建后通常不可改；若要改区域需删项目重建。确定域名后告诉我，我把 canonical / sitemap / JSON-LD / 首页链接一次性换成新域名。</p>
 
+<h2><span class="no">PART 04</span>百度「主域超限」后，两条能走通的路</h2>
+<table>
+  <tr><th>路线</th><th>具体做法</th><th>百度站长验证</th><th>成本</th><th>适合</th></tr>
+  <tr><td><b>① 买自有域名</b><br>一劳永逸</td><td>注册 <code>doucece.com</code> / <code>doucece.cn</code> 等（约 ¥60-80/年），既可绑 C 线 GitHub Pages（CNAME，免备案），也可绑 A 线 EdgeOne；绑定后主域是你自己的</td><td class="yes">✅ 可正常添加、HTML 标签验证、提 sitemap / API 推送</td><td>¥60-80/年</td><td>要让「百度也能搜到、搜抖测测靠前」真正落地，这是唯一解</td></tr>
+  <tr><td><b>② 继续 0 成本</b><br>先跑免费</td><td>主站继续用 <code>xiaoendada123.github.io</code>；Google / Bing / 360 / 搜狗 / 神马照常验证提交；百度靠站外《抖测测_品牌词内容包》6 篇文章（知乎/公众号/百家号/搜狐/CSDN）自然带出品牌词</td><td class="no">❌ github.io 永久加不进百度站长</td><td class="yes">¥0</td><td>先上免费的、快速验证品牌词，等有起色再补域名</td></tr>
+</table>
+<div class="card"><b>补充事实：</b>百度按「主域」限额，且公开文档明确 <code>github.io</code> 属共享主域（GitHub 对百度 spider 抓取本就不友好），所以免费子域在百度既加不进站长平台、自然收录也慢。这不阻碍 Google / Bing / 360 / 搜狗 / 神马，也不阻碍站外品牌词内容被百度收录——只是「百度站长主动推送」这一项对免费域名关闭。决定买域名后把域名发我，我一次性把 canonical / sitemap / JSON-LD / 4 个验证 meta / 全站内链切过去。</div>
+
 <details><summary>三视角各 10 问（用户 / 甲方 / 专家，共 30 问）</summary>
 <h3>用户视角</h3>
 <div class="q"><b>1.</b> 我上传成功了吗？<br><span>成功了。带 token 打开 HTTP 200，首页标题、16 处「抖测测」、robots/sitemap 都在。</span></div>
@@ -102,12 +121,12 @@ footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:v
 <div class="q"><b>6.</b> 解压后再拖文件夹行吗？<br><span>行，但直接拖这个 zip 最省事；记得 index.html 在最外层。</span></div>
 <div class="q"><b>7.</b> 验证码是什么、去哪拿？<br><span>各站长平台「HTML 标签验证」给的一串 code，你把 code 发我即可。</span></div>
 <div class="q"><b>8.</b> 我不用自己改代码吧？<br><span>不用，meta 标签已就位，我填 content 并部署。</span></div>
-<div class="q"><b>9.</b> 现在搜「抖测测」能搜到吗？<br><span>C 线已上线且 IndexNow 已推，谷歌/必应先出结果；百度/360 需站长验证后 2-8 周。</span></div>
+<div class="q"><b>9.</b> 现在搜「抖测测」能搜到吗？<br><span>C 线已上线且 IndexNow 已推，谷歌/必应先出结果；360/搜狗/神马需站长验证后 2-8 周；<b>百度对 github.io 加不进站长平台</b>，需自有域名或靠站外品牌词文章带出。</span></div>
 <div class="q"><b>10.</b> 最省事的路径是什么？<br><span>先以 C 线为主站，A 线换 ASCII 版做国内演示，站长 code 发我，其他全包。</span></div>
 <h3>甲方 / 老板视角</h3>
 <div class="q"><b>1.</b> 国内镜像这步白做了吗？<br><span>没白做：验证了中国大陆身份可实名、可部署、国内可打开，且筑起了 A/C 双线。</span></div>
 <div class="q"><b>2.</b> 为什么还要买域名？<br><span>免费默认域名依法只能限时预览，稳定公开入口必须有自己的域名。</span></div>
-<div class="q"><b>3.</b> 不买域名能收录吗？<br><span>能，走 C 线 <code>xiaoendada123.github.io</code> 这个已公开的免费域名。</span></div>
+<div class="q"><b>3.</b> 不买域名能收录吗？<br><span>Google/Bing/360/搜狗/神马能，走 C 线 <code>xiaoendada123.github.io</code>；<b>百度不行</b>（公共主域 github.io 超限额），百度要靠自有域名或站外品牌词文章。</span></div>
 <div class="q"><b>4.</b> 买域名会不会牵出备案？<br><span>加速区域含大陆才需备案；不含大陆免备案但国内走境外节点。</span></div>
 <div class="q"><b>5.</b> 品牌词排名靠什么？<br><span>站内锚点 + JSON-LD + 站长提交 + 《抖测测_品牌词内容包》6 篇站外文章。</span></div>
 <div class="q"><b>6.</b> 多久能看到效果？<br><span>必应/谷歌通常数天；百度/360 站长验证后约 2-8 周。</span></div>
@@ -125,7 +144,7 @@ footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:v
 <div class="q"><b>7.</b> 原生 meta 验证位为何必须真实标签？<br><span>爬虫只解析 DOM 中的 meta 节点，注释内的文本不生效。</span></div>
 <div class="q"><b>8.</b> IndexNow 覆盖哪些引擎？<br><span>Bing / Yandex / Seznam 等参与，Google 不参与（需 GSC 提交 sitemap）。</span></div>
 <div class="q"><b>9.</b> canonical 指向主站的作用？<br><span>把多入口权重收敛到唯一权威 URL，避免重复内容稀释。</span></div>
-<div class="q"><b>10.</b> 收录三硬条件？<br><span>稳定公开域名 + 无凭据门槛（裸抓 200）+ 主动提交站长平台；A 线当前缺前两条。</span></div>
+<div class="q"><b>10.</b> 收录三硬条件？<br><span>稳定公开域名 + 无凭据门槛（裸抓 200）+ 主动提交站长平台；A 线当前缺前两条，C 线在百度缺第三条（共享主域 github.io 超限），故百度需独立主域。</span></div>
 </details>
 
 <footer>
