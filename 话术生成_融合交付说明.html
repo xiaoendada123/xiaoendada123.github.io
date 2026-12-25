@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>话术生成 · 融合交付说明｜抖测测</title>
+<style>
+:root{--blue:#0071e3;--ink:#1d1d1f;--ink-80:rgba(0,0,0,.8);--ink-48:rgba(0,0,0,.48);--gray:#f5f5f7;--gray2:#fafafc;--line:rgba(0,0,0,.1);--warn:#c9272d;--ok:#1b7a33;--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:#fff;line-height:1.6;letter-spacing:-.25px;font-size:15.5px}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header{background:var(--gray);padding:64px 0 52px}
+h1{font-size:clamp(30px,4.5vw,44px);font-weight:600;letter-spacing:-1.5px;line-height:1.12}
+.eyebrow{font-size:12px;font-weight:600;color:var(--blue);margin-bottom:12px}
+.lead{font-size:17px;color:var(--ink-80);margin-top:12px}
+section{padding:44px 0;border-top:.5px solid var(--line)}
+h2{font-size:22px;font-weight:600;letter-spacing:-.6px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.no{font-size:11px;font-weight:600;color:var(--blue);background:rgba(0,113,227,.08);padding:3px 9px;border-radius:980px}
+h3{font-size:16px;font-weight:600;margin:18px 0 8px}
+p{margin-bottom:10px;color:var(--ink-80)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--gray);padding:2px 6px;border-radius:5px}
+pre{background:#1d1d1f;color:#f5f5f7;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.65;margin:10px 0 16px}
+pre code{background:none;color:inherit;padding:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:.5px solid var(--line);vertical-align:top}
+th{background:var(--gray2);color:var(--ink-48);font-size:12px;font-weight:600}
+.card{background:var(--gray2);border:.5px solid var(--line);border-radius:14px;padding:15px 18px;margin:10px 0}
+.ok{color:var(--ok);font-weight:600}.warn{color:var(--warn);font-weight:600}
+ul{margin:6px 0 12px 22px;font-size:14px;color:var(--ink-80)}
+li{margin-bottom:6px}
+footer{padding:32px 0 50px;border-top:.5px solid var(--line);font-size:12px;color:var(--ink-48)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">DOUCECE · 交付说明</div>
+  <h1>话术生成融合交付说明</h1>
+  <p class="lead">A 方案已落地：抖测测第二产品线「招商加盟 · 留资线索」接入豆包 AI、融合进官网、预留二期字段。</p>
+</div></header>
+
+<section><div class="wrap">
+  <h2><span class="no">01</span>三项落地总览</h2>
+  <table>
+    <tr><th>项</th><th>交付物</th><th>状态</th></tr>
+    <tr><td>① 接 AI 生成</td><td><code>话术生成_AI服务/app.py</code>（Flask 代理，持 Key 调豆包 <code>ep-20261216112513-9q9dx</code>）+ 前端 AI/模板双模式自动降级</td><td class="ok">已就绪，配 Key 即用</td></tr>
+    <tr><td>② 融合官网（A 方案）</td><td>首页四处入口 + 独立页 <code>话术生成.html</code>（C 线）/ <code>script-generator.html</code>（ASCII 版），共用 Apple 白设计系统</td><td class="ok">已上线</td></tr>
+    <tr><td>③ 二期字段预留</td><td>品牌话术库 / 多门店下发 / 留资线索统计，前端随请求透传、后端回显</td><td class="ok">已预留，未启用 UI</td></tr>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="no">02</span>怎么把 AI 生成打开（3 步）</h2>
+  <p>当前线上是<b>模板演示模式</b>（静态站无后端，不暴露 Key）。要让不同行业/城市生成更自然、不重复，把 AI 代理跑起来即可：</p>
+  <pre><code># 1. 把代理脚本放到任意有 Python+Flask 的服务器（本地 / 云主机 / Serverless 均可）
+cd 话术生成_AI服务
+pip install flask
+
+# 2. 设置豆包方舟 API Key（只留在服务端，绝不下发浏览器）
+export ARK_KEY="你的豆包方舟APIKey"
+export ARK_ENDPOINT="ep-20261216112513-9q9dx"   # 默认即此接入点
+python3 app.py 8080
+
+# 3. 打开话术生成页，在顶部「AI 代理地址」填代理公网地址并点「连接」
+#    如 https://your-proxy.example.com  → 显示「AI 生成已就绪」即切换成功
+#    不填或代理不可用时，自动回落内置模板，页面照常可用</code></pre>
+  <div class="card"><b>安全与成本：</b>Key 只在服务端环境变量；内置单 IP 每分钟 20 次限流（<code>RATE_PER_MIN</code> 可调）与禁用词二次校验；AI 报错/超时自动回落模板，不会白屏。代理接口 <code>GET /health</code> 可查 AI 是否配置、<code>POST /api/generate</code> 生成话术。</div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="no">03</span>A 方案：与诊断主站如何不打架</h2>
+  <ul>
+    <li><b>定位分工</b>：诊断主站 <code>https://xiaoendada123.github.io/</code> 仍是「抖音内容智能诊断」权威入口；话术生成作为第二产品线独立页，服务「还没开始拍」的门店/招商老板，两者前后衔接、互相导流。</li>
+    <li><b>canonical 独立</b>：首页 canonical 指向首页自身，<code>话术生成.html</code> canonical 指向自身，各自收敛权重，不互相稀释。</li>
+    <li><b>导航一致</b>：菜单、导航按钮、Hero、页脚四处入口，共用同一套 Apple Design Token；页顶注明「官网仍不放留资弹窗」，与既有约束一致。</li>
+    <li><b>收录同步</b>：sitemap 21 → 22 URL，IndexNow 已推新页与首页（HTTP 200）。</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="no">04</span>二期预留字段清单（当前不启用 UI）</h2>
+  <table>
+    <tr><th>字段组</th><th>字段</th><th>二期用途</th></tr>
+    <tr><td><code>brand_library</code><br>总部品牌话术库</td><td><code>brand_id</code>、<code>unified_selling_points</code>、<code>forbidden_terms</code>、<code>tone_guide</code></td><td>连锁总部统一卖点/禁用词/语气规范，门店只能在模板内填空，管住品牌口径</td></tr>
+    <tr><td><code>multi_store</code><br>多门店下发</td><td><code>store_ids</code>、<code>district</code>、<code>template_id</code></td><td>总部给多门店/多区域批量下发模板，按席位或项目收费</td></tr>
+    <tr><td><code>lead_stats</code><br>留资线索统计</td><td><code>hook</code>、<code>platform</code>、<code>generated_at</code>、<code>source_page</code></td><td>统计哪个留资钩子、哪个平台带来的线索最多，用数据决定二期迭代</td></tr>
+  </table>
+  <p>前端 <code>PHASE2</code> 对象随每次生成请求透传，代理 <code>/api/generate</code> 回显到 <code>phase2</code>；二期接数据库与团队后台时，直接落库即可，无需改前端结构。</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="no">05</span>文件清单</h2>
+  <ul>
+    <li><code>/workspace/话术生成_AI服务/app.py</code> — 豆包 AI 代理</li>
+    <li><code>/workspace/GitHubPages版/话术生成.html</code> — C 线融合页（中文名）</li>
+    <li><code>/workspace/GitHubPages版/index.html</code> — C 线首页（已加四处入口）</li>
+    <li><code>/workspace/国内镜像站_ASCII版/script-generator.html</code> + <code>index.html</code> — A 线纯 ASCII 版</li>
+    <li><code>/workspace/国内镜像站_ASCII上传版.zip</code> — A 线重打包（27 条目、全 ASCII、根目录含 index.html 与 script-generator.html）</li>
+    <li><code>/workspace/抖测测_MVP原型_招商加盟留资.html</code> — 本地可体验版（同双模式）</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">抖测测 / DOUCECE · 话术生成融合交付说明 · A 方案 · 首个场景：招商加盟 / 留资线索 · AI Key 由持有者在服务端配置</div></footer>
+</body>
+</html>
