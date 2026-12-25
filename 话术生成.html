@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="抖测测话术生成 · 招商加盟/留资线索场景：填门店信息，生成口播脚本、朋友圈私聊话术与拍摄提示，内置招商合规禁用词检查。">
+<meta name="keywords" content="抖测测,招商加盟话术,留资线索,口播脚本,加盟招商文案,门店话术生成">
+<link rel="canonical" href="https://xiaoendada123.github.io/%E8%AF%9D%E6%9C%AF%E7%94%9F%E6%88%90.html">
+<meta property="og:title" content="招商加盟 · 留资线索话术生成｜抖测测">
+<meta property="og:description" content="填门店信息，生成招商留资口播脚本、朋友圈私聊话术与拍摄提示，内置招商合规禁用词检查。">
+<meta property="og:url" content="https://xiaoendada123.github.io/%E8%AF%9D%E6%9C%AF%E7%94%9F%E6%88%90.html">
+<title>招商加盟 · 留资线索话术生成｜抖测测</title>
+<style>
+:root{
+  --blue:#0071e3;--blue-d:#0066cc;--blue-l:#2997ff;
+  --ink:#1d1d1f;--ink-80:rgba(0,0,0,.8);--ink-48:rgba(0,0,0,.48);
+  --gray:#f5f5f7;--gray2:#fafafc;--white:#fff;--line:rgba(0,0,0,.1);
+  --warn:#c9272d;--ok:#1b7a33;--b:#bf6000;
+  --shadow:0 3px 30px rgba(0,0,0,.08);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--white);line-height:1.55;letter-spacing:-.28px;-webkit-font-smoothing:antialiased;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+section{padding:70px 0}
+section + section{border-top:.5px solid var(--line)}
+a{color:var(--blue);text-decoration:none}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--gray);padding:1px 6px;border-radius:5px}
+h1.disp{font-size:clamp(34px,5vw,54px);font-weight:600;line-height:1.09;letter-spacing:-1.9px}
+h2.sec{font-size:clamp(25px,3.6vw,36px);font-weight:600;line-height:1.15;letter-spacing:-1.1px}
+h3{font-size:19px;font-weight:600;letter-spacing:-.4px}
+.lead{font-size:18px;color:var(--ink-80);line-height:1.38}
+.eyebrow{font-size:12px;font-weight:600;color:var(--blue);margin-bottom:12px}
+.muted{color:var(--ink-48);font-size:13px}
+.blue{color:var(--blue)}
+nav{position:sticky;top:0;z-index:100;height:48px;background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line)}
+.nav-in{max-width:980px;margin:0 auto;padding:0 22px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.brand .mk{width:24px;height:24px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.menu{display:flex;gap:20px;font-size:12px;color:var(--ink-80)}
+.menu a:hover{color:var(--blue)}
+.status{font-size:11px;color:var(--b);background:rgba(191,96,0,.1);padding:4px 10px;border-radius:980px;font-weight:600;white-space:nowrap}
+.notice{background:#fff8ec;border-bottom:.5px solid rgba(191,96,0,.22)}
+.notice .wrap{padding:11px 22px;font-size:12.5px;color:#7a3d00;line-height:1.5}
+.notice b{color:#5c2d00}
+.hero{padding:76px 0 64px;background:var(--gray);text-align:center}
+.hero h1{margin:0 auto 18px;max-width:800px}
+.hero .lead{max-width:640px;margin:0 auto 28px}
+.badges{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.badge{font-size:12px;padding:6px 13px;border-radius:980px;background:var(--white);border:.5px solid var(--line);color:var(--ink-80)}
+.badge.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.head{display:flex;align-items:baseline;gap:13px;margin-bottom:24px;flex-wrap:wrap}
+.no{font-size:12px;font-weight:600;color:var(--blue);background:rgba(0,113,227,.08);padding:4px 10px;border-radius:980px}
+.head .lead{margin:0;flex-basis:100%;font-size:15.5px;color:var(--ink-48)}
+
+/* 留资逻辑三步 */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:720px){.steps{grid-template-columns:1fr}.menu{display:none}}
+.step{background:var(--gray2);border:.5px solid var(--line);border-radius:16px;padding:18px 20px}
+.step .sn{font-size:11px;font-weight:600;color:var(--blue);margin-bottom:8px}
+.step h4{font-size:16px;font-weight:600;margin-bottom:6px}
+.step p{font-size:13px;color:var(--ink-80);line-height:1.6}
+.step .ex{font-size:12px;color:var(--ink-48);margin-top:9px;padding-top:9px;border-top:.5px solid var(--line)}
+
+/* 原型工作台 */
+.app{background:var(--gray2);border:.5px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.app-bar{height:44px;background:var(--white);display:flex;align-items:center;gap:7px;padding:0 18px;border-bottom:.5px solid var(--line)}
+.app-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.app-bar i:nth-child(1){background:#ff5f57}.app-bar i:nth-child(2){background:#febc2e}.app-bar i:nth-child(3){background:#28c840}
+.app-bar span{margin-left:auto;font-size:11px;color:var(--ink-48)}
+.app-body{display:grid;grid-template-columns:340px 1fr}
+@media(max-width:820px){.app-body{grid-template-columns:1fr}}
+.form{padding:22px;background:var(--white);border-right:.5px solid var(--line)}
+@media(max-width:820px){.form{border-right:none;border-bottom:.5px solid var(--line)}}
+.form h4{font-size:15px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.form h4 .dot{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:12px;font-weight:600;color:var(--ink-80);margin-bottom:6px}
+.fld label .req{color:var(--warn)}
+.fld input,.fld select,.fld textarea{width:100%;font-family:var(--font);font-size:13.5px;color:var(--ink);background:var(--gray2);border:.5px solid var(--line);border-radius:10px;padding:9px 11px;outline:none;transition:border .15s,background .15s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--blue);background:var(--white)}
+.fld textarea{resize:vertical;min-height:62px;line-height:1.5}
+.fld .hint{font-size:11px;color:var(--ink-48);margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:980px;font-size:14px;font-weight:600;padding:11px 18px;cursor:pointer;border:1px solid transparent;transition:background .2s,transform .15s}
+.btn:hover{transform:scale(1.01)}
+.btn-b{background:var(--blue);color:#fff;width:100%}
+.btn-b:hover{background:var(--blue-d)}
+.btn-g{background:var(--white);color:var(--blue);border-color:var(--line);font-size:12px;padding:6px 12px}
+.btn-g:hover{border-color:var(--blue)}
+.out-pane{padding:22px 24px;min-height:420px}
+.out-top{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.out-top h4{font-size:15px;font-weight:600}
+.tone{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tone button{font-size:12px;padding:5px 12px;border-radius:980px;border:.5px solid var(--line);background:var(--white);color:var(--ink-80);cursor:pointer}
+.tone button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.warnbox{background:#fff5f5;border:.5px solid rgba(201,39,45,.25);border-radius:12px;padding:12px 15px;margin-bottom:16px;font-size:12.5px;line-height:1.6;color:#8a2226}
+.warnbox.clean{background:#f0f9f2;border-color:rgba(27,122,51,.25);color:#1b7a33}
+.warnbox b{font-weight:600}
+.ocards{display:grid;gap:13px}
+.ocard{background:var(--white);border:.5px solid var(--line);border-radius:14px;padding:15px 17px}
+.ocard .oh{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.ocard .oh b{font-size:13px;font-weight:600;color:var(--blue)}
+.ocard .oh .cp{margin-left:auto;font-size:11px;color:var(--blue);background:rgba(0,113,227,.08);padding:3px 10px;border-radius:980px;cursor:pointer;border:none}
+.ocard .oh .cp:hover{background:rgba(0,113,227,.16)}
+.ocard .otxt{font-size:13.5px;line-height:1.72;color:var(--ink);white-space:pre-wrap}
+.ocard .otxt .tag{display:inline-block;font-size:11px;font-weight:600;color:var(--blue);background:rgba(0,113,227,.08);padding:1px 7px;border-radius:5px;margin-right:5px}
+.ocard .otxt .lead-mark{color:var(--warn);font-weight:600}
+.strategy{background:var(--gray);border-radius:12px;padding:12px 15px;font-size:12px;color:var(--ink-80);line-height:1.6}
+.strategy b{color:var(--ink)}
+.empty{text-align:center;padding:70px 20px;color:var(--ink-48);font-size:14px}
+.empty .big{font-size:40px;margin-bottom:12px;opacity:.35}
+
+/* 合规与问答 */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:11px 13px;border-bottom:.5px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--ink-48);background:var(--gray2);font-weight:600}
+.red{color:var(--warn);font-weight:600}
+.green{color:var(--ok);font-weight:600}
+details{background:var(--gray2);border:.5px solid var(--line);border-radius:14px;padding:13px 19px;margin-top:11px}
+summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'+';color:var(--blue);font-size:17px;font-weight:400;width:12px}
+details[open] summary::before{content:'−'}
+h3.qh{font-size:14px;color:var(--blue);margin:18px 0 9px}
+.q{font-size:12.5px;line-height:1.6;margin-bottom:8px;padding-bottom:8px;border-bottom:.5px solid var(--line)}
+.q:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.q b{font-weight:600}
+.q span{color:var(--ink-80)}
+footer{padding:34px 0 50px;border-top:.5px solid var(--line);font-size:12px;color:var(--ink-48);line-height:1.75}
+</style>
+</head>
+<body>
+<nav><div class="nav-in">
+  <div class="brand"><a href="index.html" style="color:inherit"><span class="mk">抖</span> 抖测测</a></div>
+  <div class="menu"><a href="index.html#engine">核心能力</a><a href="index.html#matrix">适用账号</a><a href="index.html#pricing">定价</a></div>
+  <a href="index.html" class="nav-back">← 返回诊断主站</a>
+</div></nav>
+<div class="notice"><div class="wrap"><b>抖测测第二产品线 · 首个场景：</b>「留资线索」指脚本帮门店/总部从意向加盟商处获取联系方式，是话术业务目标；<b>官网仍不放留资弹窗</b>。本页与诊断主站共用品牌与设计系统，canonical 独立指向本页，不分散权重。</div></div>
+<div class="aibar"><div class="wrap">
+  <span class="dot2" id="aiDot"></span>
+  <span class="mode" id="aiModeTxt">模板演示模式（未配置 AI 代理）</span>
+  <span style="opacity:.7">|</span>
+  <span>AI 代理地址（可选，留空即用内置模板）：</span>
+  <input id="apiBase" placeholder="https://your-proxy.example.com" onchange="saveApiBase()">
+  <button onclick="saveApiBase()">连接</button>
+</div></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">SCENE 01 · 招商加盟 / 留资线索</div>
+    <h1 class="disp">让意向加盟商<br><span class="blue">主动留下联系方式</span></h1>
+    <p class="lead">高客单、长决策，不指望一条视频当场成交。<br>把「为什么值得聊」讲清楚，把「下一步怎么联系」铺顺，线索才留得下来。</p>
+    <div class="badges">
+      <span class="badge on">首个落地场景</span>
+      <span class="badge">A 方案 · 抖测测第二产品线</span>
+      <span class="badge">可填 · 可生成 · 可复制</span>
+      <span class="badge">含招商合规禁用词检查</span>
+    </div>
+  </div>
+</header>
+
+<section id="flow">
+  <div class="wrap">
+    <div class="head"><span class="no">PART 01</span><h2 class="sec">招商留资的三步逻辑</h2>
+      <p class="lead">和单店促销「到店消费」不同，招商的目标只有一个：拿到意向加盟商的联系方式，交给招商人员跟进。</p></div>
+    <div class="steps">
+      <div class="step"><div class="sn">STEP 01 · 勾出兴趣</div><h4>招商钩子</h4><p>用「低门槛切入 + 真实经营场景」打动正在找项目的人，不喊口号、不画大饼。</p><div class="ex">例：「不想打工又怕踩坑？先看看一家社区店一天是怎么跑起来的」</div></div>
+      <div class="step"><div class="sn">STEP 02 · 给足理由</div><h4>政策与卖点</h4><p>主推一项讲透（选址/培训/供应链/区域保护），说清「总部帮到哪一步」，不堆料。</p><div class="ex">例：「主推一项：选址评估 + 带店 15 天，新手也能把开业这一步走稳」</div></div>
+      <div class="step"><div class="sn">STEP 03 · 铺顺动作</div><h4>留资钩子 + 承接</h4><p>给一个低压力动作（领资料/做评估/约考察），并备好加上微信后的第一句话。</p><div class="ex">例：「评论打『资料』，发你一份加盟成本清单；加过来我先问你预算和城市」</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="proto">
+  <div class="wrap">
+    <div class="head"><span class="no">PART 02</span><h2 class="sec">可交互 MVP 原型</h2>
+      <p class="lead">左边填门店/项目信息，右边即时生成招商留资话术。切「亲切 / 专业 / 招商冲刺」三种语气，可编辑、可一键复制。可配置顶部 AI 代理走豆包生成，未配置时自动回落模板规则，保证静态站也能用。</p></div>
+    <div class="app">
+      <div class="app-bar"><i></i><i></i><i></i><span>招商加盟 · 留资线索生成器（原型）</span></div>
+      <div class="app-body">
+        <div class="form">
+          <h4><span class="dot"></span>填写项目信息</h4>
+          <div class="fld"><label>品牌 / 项目名 <span class="req">*</span></label><input id="f_brand" placeholder="如：巷口小面 / 某某茶饮" value="巷口小面"></div>
+          <div class="two">
+            <div class="fld"><label>所属行业</label><select id="f_ind"><option>餐饮小吃</option><option>茶饮咖啡</option><option>美业</option><option>零售便利</option><option>养生滋补</option><option>其他实体</option></select></div>
+            <div class="fld"><label>发布平台</label><select id="f_plat"><option>抖音口播</option><option>视频号</option><option>朋友圈</option><option>小红书</option></select></div>
+          </div>
+          <div class="fld"><label>主推加盟政策（主推一项） <span class="req">*</span></label><input id="f_policy" placeholder="如：选址评估 + 带店15天" value="选址评估 + 带店15天"></div>
+          <div class="fld"><label>核心卖点</label><input id="f_point" placeholder="如：社区小店、两人就能开" value="社区小店，两人就能开"></div>
+          <div class="fld"><label>目标加盟商</label><input id="f_who" placeholder="如：想开第一间店的上班族、想拓二店的个体老板" value="想开第一间店、怕踩坑的新手"></div>
+          <div class="fld"><label>留资钩子</label><select id="f_hook">
+            <option value="资料">领《加盟成本与流程清单》</option>
+            <option value="评估">免费做一次开店可行性评估</option>
+            <option value="考察">预约到总部 / 样板店实地考察</option>
+            <option value="名额">本期限额招商名额</option>
+          </select></div>
+          <div class="fld"><label>语气版本</label><select id="f_tone"><option value="warm">亲切（聊天感）</option><option value="pro">专业（讲逻辑）</option><option value="push">招商冲刺（促动作）</option></select><div class="hint">生成后也可在右侧随时切换</div></div>
+          <button class="btn btn-b" id="gen">生成招商留资话术 →</button>
+        </div>
+        <div class="out-pane" id="out">
+          <div class="empty"><div class="big">✦</div>填好左边信息，点「生成」<br>这里会出：口播脚本 / 朋友圈 / 私聊 / 拍摄提示 + 合规检查<br><span style="font-size:12px">配置顶部 AI 代理地址即切豆包生成；留空自动用模板演示</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compliance">
+  <div class="wrap">
+    <div class="head"><span class="no">PART 03</span><h2 class="sec">招商加盟合规红线（内置检查）</h2>
+      <p class="lead">招商是广告与《商业特许经营管理条例》高风险区，收益承诺、绝对化用语一律不预置，并在生成时实时提醒。</p></div>
+    <table>
+      <tr><th>高危措辞（禁止出现）</th><th>风险</th><th>合规改写方向</th></tr>
+      <tr><td class="red">稳赚 / 包赚 / 躺赚 / 稳赚不赔 / 零风险</td><td>收益承诺，违反广告法及特许经营规定</td><td class="green">讲清成本构成与经营支持，明说「经营有风险，收益看个人与选址」</td></tr>
+      <tr><td class="red">月入过万 / 保底 / 多久回本 / 包回本</td><td>承诺收益与回本周期</td><td class="green">只提供已开门店的真实经营数据参考，不作承诺</td></tr>
+      <tr><td class="red">第一 / 最好 / 顶级 / 国家级 / 100%</td><td>绝对化用语</td><td class="green">用可核实的具体事实替代，如「已开 X 家店」「提供 X 天带店」</td></tr>
+      <tr><td class="red">无门槛 / 零投入 / 免费用</td><td>与实际加盟条件不符，易引发纠纷</td><td class="green">如实列明加盟费、保证金、首批进货等全部投入项</td></tr>
+    </table>
+    <p class="muted" style="margin-top:12px">提示：涉及商业特许经营（商标/经营资源授权 + 统一经营模式 + 收取加盟费）时，还需核验「两店一年」资质、履行信息披露与备案义务；正式收费前请按法务节奏补齐主体与资质。本原型只做话术层提醒，不替代法律审查。</p>
+  </div>
+</section>
+
+<section id="qa">
+  <div class="wrap">
+    <div class="head"><span class="no">PART 04</span><h2 class="sec">三视角各 10 问（招商加盟留资专项）</h2>
+      <p class="lead">这个场景成交链长、合规敏感，按三个角度各追问十句，确认原型没跑偏。</p></div>
+    <details open><summary>用户视角 · 10 问</summary>
+      <h3 class="qh">用户视角（想加盟的人 / 招商负责人）</h3>
+      <div class="q"><b>1.</b> <span>填几项能出稿？我忙着招商，填太多就直接关了。</span></div>
+      <div class="q"><b>2.</b> <span>留资钩子能不能换？我想用「到店考察」而不是「领资料」。</span></div>
+      <div class="q"><b>3.</b> <span>出来的话术会不会把加盟费和投入讲清楚，别到头来被甲方投诉？</span></div>
+      <div class="q"><b>4.</b> <span>会不会写出「稳赚」「包回本」这种违规词？</span></div>
+      <div class="q"><b>5.</b> <span>评论打「资料」之后，加微信第一句说什么，能不能一起给我？</span></div>
+      <div class="q"><b>6.</b> <span>抖音、视频号、朋友圈的稿子长度和语气是不是不一样？</span></div>
+      <div class="q"><b>7.</b> <span>我想多备几种开头钩子 A/B 测，能不能一键换说法？</span></div>
+      <div class="q"><b>8.</b> <span>能自己改完存下来吗？下次同一个项目别让我重填。</span></div>
+      <div class="q"><b>9.</b> <span>手机上能直接看、直接复制吗？字别太小。</span></div>
+      <div class="q"><b>10.</b> <span>留资来的线索我填的联系方式会不会被别人看到？</span></div>
+    </details>
+    <details><summary>甲方 / 老板视角 · 10 问</summary>
+      <h3 class="qh">甲方 / 老板视角</h3>
+      <div class="q"><b>1.</b> <span>这套话术是帮我多拿线索，还是只图好看？怎么衡量？</span></div>
+      <div class="q"><b>2.</b> <span>留资钩子哪个转化高（资料/评估/考察/名额），有没有数据支撑？</span></div>
+      <div class="q"><b>3.</b> <span>招商合规是红线，出了违规词算谁的？工具能不能兜住？</span></div>
+      <div class="q"><b>4.</b> <span>不同城市、不同预算的加盟商，话术能不能分开？</span></div>
+      <div class="q"><b>5.</b> <span>总部和加盟商各说各的，怎么保证口径统一？</span></div>
+      <div class="q"><b>6.</b> <span>一条招商稿能不能同时出抖音 + 视频号 + 朋友圈，别让我逐个改？</span></div>
+      <div class="q"><b>7.</b> <span>招商人员拿到线索后跟进慢，工具能不能顺带给跟进话术？</span></div>
+      <div class="q"><b>8.</b> <span>这个和抖测测的账号诊断怎么配合，是不是一个客户两次收费？</span></div>
+      <div class="q"><b>9.</b> <span>第一个场景只做招商加盟，会不会太窄、用户量不够？</span></div>
+      <div class="q"><b>10.</b> <span>做出来之后先给谁用、怎么验证有人愿意为它付钱？</span></div>
+    </details>
+    <details><summary>专家 / 合规机制视角 · 10 问</summary>
+      <h3 class="qh">专家 / 平台机制视角</h3>
+      <div class="q"><b>1.</b> <span>「留资」放在脚本业务目标里、官网不设留资弹窗，产品边界是否清晰？</span></div>
+      <div class="q"><b>2.</b> <span>收益承诺类禁用词用规则匹配还是模型校验，老板手动改稿怎么拦？</span></div>
+      <div class="q"><b>3.</b> <span>《商业特许经营管理条例》两店一年、信息披露、备案，工具层要不要做提示位？</span></div>
+      <div class="q"><b>4.</b> <span>「评论打资料/私信资料」的留资动作是否符合各平台导流规则，会不会限流？</span></div>
+      <div class="q"><b>5.</b> <span>加盟成本、扶持政策等强事实字段，如何避免模型编造？</span></div>
+      <div class="q"><b>6.</b> <span>主推一项 + 辅助卖点的输入约束，怎么保证输出不堆料？</span></div>
+      <div class="q"><b>7.</b> <span>口播脚本的重音、停顿、时长标注，如何让 50+ 用户也能照着念？</span></div>
+      <div class="q"><b>8.</b> <span>门店/项目档案存哪些字段，顾客与加盟商隐私边界怎么划？</span></div>
+      <div class="q"><b>9.</b> <span>与诊断主站共用域名时，导航与 canonical 怎么安排才不分散权重？</span></div>
+      <div class="q"><b>10.</b> <span>从模板规则演示切到 AI 生成，如何做效果回归与成本控制？</span></div>
+    </details>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  抖测测 / DOUCECE · 第二产品线首个场景「招商加盟 · 留资线索」第二产品线 · 已融合（AI/模板双模式）<br>
+  canonical 独立指向本页 · 二期预留字段：品牌话术库 / 多门店下发 / 留资线索统计 · AI 代理地址在页面顶部配置
+</div></footer>
+
+<script>
+var BAN = ["稳赚","包赚","躺赚","稳赚不赔","零风险","月入过万","保底","包回本","回本","最好","顶级","国家级","100%","无门槛","零投入","免费用","绝对"];
+var BAN_PATTERN = [/(?:行业|全国|全网|中国|世界|市场|品类|本地)第一/, /第一(?:品牌|名|强|好|家)/, /最佳|最强|最赚/];
+var HOOK = {
+  warm: {
+    open: function(b,who){return "如果你正琢磨着开一家自己的小店，又怕一脚踩进坑里，先别急着交钱。今天拿【"+b+"】举个实在的例子，你自己判断合不合适。";},
+    body: function(p,pt){return "我们不画大饼，就讲一件事：总部帮你把最难的开头扛过去——"+p+"。加上"+pt+"，把开业这一步走稳，比什么都强。";},
+    cta: function(hook){return HOOKCTA[hook].warm;}
+  },
+  pro: {
+    open: function(b,ind){return "聊【"+b+"】的加盟，我先讲清楚三件事：投什么、给什么、怎么控风险。适合想进"+ind+"、但要算明白账的人。";},
+    body: function(p,pt){return "总部支持集中在一点："+p+"；门店模型是"+pt+"。投入项、扶持边界都摊开讲，不承诺收益，能不能做，看完清单你自己算。";},
+    cta: function(hook){return HOOKCTA[hook].pro;}
+  },
+  push: {
+    open: function(b,who){return "给正在找项目的一句实在话：别光看热闹，先看清"+b+"到底怎么跑。本期只放少量名额，先说清规则。";},
+    body: function(p,pt){return "这一期主推"+p+"，门店"+pt+"。名额有限不是催你，是带店精力得跟上，进来的人我们才负责带到底。";},
+    cta: function(hook){return HOOKCTA[hook].push;}
+  }
+};
+var HOOKCTA = {
+  "资料": {warm:"想要成本清单的，评论打「资料」，我发你一份，先对着算，不着急决定。",pro:"需要《加盟成本与流程清单》的，评论打「资料」，按城市发对应版本。",push:"评论打「资料」领本期成本清单，看完再决定要不要往下聊。"},
+  "评估": {warm:"拿不准自己城市能不能做，评论打「评估」，我帮你先过一遍预算和选址。",pro:"想做一次开店可行性评估的，评论打「评估」，我们按你的城市与预算给结论。",push:"评论打「评估」，本期免费名额有限，先报先排。"},
+  "考察": {warm:"眼见为实，想看真实门店的，评论打「考察」，约个时间到店转一圈再聊。",pro:"建议实地看样板店再决定，评论打「考察」，安排到总部与门店实地对接。",push:"评论打「考察」，本期可约到店名额不多，先约先安排。"},
+  "名额": {warm:"这期招商有名额，想先了解条件的，评论打「加盟」，我把细则发你。",pro:"本期招商名额与区域开放情况，评论打「加盟」，发你对应区域的政策说明。",push:"本期名额有限，评论打「加盟」，我先看你的城市还在不在开放范围。"}
+};
+var FOLLOW = "（加过来第一句）你好，看到你了解【品牌】加盟～方便说下打算在哪个城市、预算大概多少、有没有店铺吗？我先按你的情况给个实在建议，不合适也会直说。";
+var PITCH = {
+  warm: function(b,pt,who){return "最近在看项目的话，说句实在的：【"+b+"】是"+pt+"，比较适合"+who+"。不催你，先把成本和流程发你，你对着算清楚再说。想要的话回我个「资料」，或者我直接发你？";},
+  pro: function(b,p,pt){return "【"+b+"】本期加盟说明：总部支持为"+p+"，门店模型为"+pt+"。全部投入项与扶持边界见《成本与流程清单》，不承诺收益。需要清单回「资料」，需要开店可行性评估回「评估」。";},
+  push: function(b,p,hook){return "【"+b+"】本期招商名额开放中，主推"+p+"。想先看清成本和条件的，回「资料」；想直接约实地考察的，回「考察」。名额有限，先对接先安排，合适再定。";}
+};
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function checkBan(text){
+  var hit=[];
+  for(var i=0;i<BAN.length;i++){ if(text.indexOf(BAN[i])!==-1) hit.push(BAN[i]); }
+  for(var j=0;j<BAN_PATTERN.length;j++){
+    var m=text.match(BAN_PATTERN[j]);
+    if(m && hit.indexOf(m[0])===-1) hit.push(m[0]);
+  }
+  return hit;
+}
+function markCta(s){return esc(s).replace(/(评论打「[^」]+」[^。]*。)/g,'<span class="lead-mark">$1</span>');}
+
+var curTone="warm", lastData=null;
+
+function build(tone,d){
+  var T=HOOK[tone];
+  var script=T.open(d.brand,d.who)+"\n\n"+T.body(d.policy,d.point)+"\n\n"+T.cta(d.hook);
+  var mom=PITCH[tone](d.brand,d.policy,d.point,d.who,d.hook)+"\n\n"+FOLLOW.replace("【品牌】",d.brand);
+  var plat = d.plat;
+  var shoot = "【平台】"+plat+"｜建议时长 30–45 秒\n"
+    +"【机位】手机竖屏，站在门店门口或操作台前，背景露出真实店面\n"
+    +"【开头 3 秒】「"+d.brand+"」+ 一句钩子，别铺垫，直接说给谁听\n"
+    +"【重音】「"+d.policy+"」与留资动作放慢、加重，其余口语带过\n"
+    +"【画面】讲政策时切 2–3 个真实经营镜头（备料/接待/带店）\n"
+    +"【结尾】留资动作配字幕，字幕只放关键词，不堆卖点";
+  var strategy = "策略说明：主打「"+d.who+"」，用「"+d.policy+"」作主推降低起步顾虑，留资钩子为「"+HOOKLABEL[d.hook]+"」。招商不承诺收益，先拿联系方式再由招商人员按城市与预算跟进。";
+  return {script:script,mom:mom,shoot:shoot,strategy:strategy};
+}
+var HOOKLABEL={"资料":"领成本清单","评估":"开店可行性评估","考察":"到店实地考察","名额":"限额招商名额"};
+
+function render(){
+  if(!lastData) return;
+  var d=lastData, o=build(curTone,d);
+  var all=o.script+"\n"+o.mom+"\n"+o.shoot;
+  var hits=checkBan(all);
+  var warn = hits.length
+    ? '<div class="warnbox"><b>⚠ 检测到 '+hits.length+' 处招商高危词：'+hits.join("、")+'</b><br>请改为可核实的事实表述，勿承诺收益、回本或绝对化结论（详见下方合规红线）。</div>'
+    : '<div class="warnbox clean"><b>✓ 禁用词检查通过</b>：未命中收益承诺、绝对化等高危措辞。发布前仍请人工复核事实与当地加盟资质。</div>';
+  var tones=['warm','pro','push'], tnames={warm:'亲切',pro:'专业',push:'招商冲刺'};
+  var tbtns=tones.map(function(t){return '<button class="'+(t===curTone?'on':'')+'" onclick="setTone(\''+t+'\')">'+tnames[t]+'</button>';}).join('');
+  var html = '<div class="out-top"><h4>生成结果 · 招商留资话术</h4><div class="tone">'+tbtns+'</div></div>'
+    + warn
+    + '<div class="ocards">'
+    + card('口播脚本（'+d.plat+'）', markCta(o.script), 'cpScript')
+    + card('朋友圈 / 私聊话术（含留资承接）', markCta(o.mom), 'cpMom')
+    + card('拍摄提示', esc(o.shoot), 'cpShoot')
+    + '</div>'
+    + '<div class="strategy" style="margin-top:13px"><b>策略说明：</b>'+esc(o.strategy.replace(/^策略说明：/,''))+'</div>';
+  document.getElementById('out').innerHTML=html;
+}
+function card(title,body,id){
+  return '<div class="ocard"><div class="oh"><b>'+title+'</b><button class="cp" id="'+id+'">复制</button></div><div class="otxt">'+body+'</div></div>';
+}
+function setTone(t){curTone=t;if(curData) renderAi(templateResult(t,curData),t);}
+function copyText(id){
+  var el=document.getElementById(id); if(!el||!curData) return;
+  var o=templateResult(curTone,curData);
+  var map={cpScript:o.script,cpMom:o.mom,cpShoot:o.shoot};
+  var txt=map[id]||"";
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){var b=el.textContent;el.textContent='已复制';setTimeout(function(){el.textContent=b},1200);});
+  }else{
+    var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    var b2=el.textContent;el.textContent='已复制';setTimeout(function(){el.textContent=b2},1200);
+  }
+}
+document.getElementById('gen').addEventListener('click',function(){ generateFlow(); document.getElementById('out').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+document.addEventListener('click',function(e){
+  if(e.target&&e.target.id&&e.target.id.indexOf('cp')===0&&['cpScript','cpMom','cpShoot'].indexOf(e.target.id)!==-1){copyText(e.target.id);}
+});
+
+/* ===== 二期字段预留（当前不启用 UI，随请求透传，供后端落库） =====
+   brand_library : 总部品牌话术库 { brand_id, unified_selling_points, forbidden_terms, tone_guide }
+   multi_store   : 多门店下发     { store_ids, district, template_id }
+   lead_stats    : 留资线索统计   { hook, platform, generated_at, source_page }
+*/
+var PHASE2 = {
+  brand_library: { brand_id: "", unified_selling_points: [], forbidden_terms: [], tone_guide: "" },
+  multi_store:   { store_ids: [], district: "", template_id: "franchise-lead-v1" },
+  lead_stats:    { hook: "", platform: "", generated_at: "", source_page: "script-generator" }
+};
+var API_BASE = "";   // 部署 AI 代理后填入，如 "https://your-proxy.example.com"；留空走模板降级
+var AI_READY = false;
+
+function setAiDot(){
+  var d=document.getElementById('aiDot'), m=document.getElementById('aiModeTxt');
+  if(!d) return;
+  d.className = 'dot2' + (AI_READY?' on':'');
+  m.textContent = AI_READY ? 'AI 生成已就绪' : '模板演示模式（未配置 AI 代理）';
+}
+function saveApiBase(){
+  API_BASE = document.getElementById('apiBase').value.trim().replace(/\/$/,'');
+  try{ localStorage.setItem('ds_api_base', API_BASE); }catch(e){}
+  detectAi();
+}
+async function detectAi(){
+  if(!API_BASE){ AI_READY=false; setAiDot(); return; }
+  try{
+    var r=await fetch(API_BASE+'/health',{signal:abortTimeout(4000)});
+    var j=await r.json();
+    AI_READY=!!(j && j.ok && j.ai_configured);
+  }catch(e){ AI_READY=false; }
+  setAiDot();
+}
+function abortTimeout(ms){ var c=new AbortController(); setTimeout(function(){c.abort();},ms); return c.signal; }
+function renderAi(obj, tone){
+  var hits = obj.ban_hits || checkBan(obj.script+'\n'+obj.moments+'\n'+obj.shoot+'\n'+obj.strategy);
+  var warn = hits.length
+    ? '<div class="warnbox"><b>⚠ 检测到 '+hits.length+' 处招商高危词：'+hits.join('、')+'</b><br>请改为可核实的事实表述，勿承诺收益、回本或绝对化结论。</div>'
+    : '<div class="warnbox clean"><b>✓ 禁用词检查通过</b>：未命中收益承诺、绝对化等高危措辞。发布前仍请人工复核事实与当地加盟资质。</div>';
+  var tones=['warm','pro','push'], tnames={warm:'亲切',pro:'专业',push:'招商冲刺'};
+  var tbtns=tones.map(function(t){return '<button class="'+(t===tone?'on':'')+'" onclick="setTone(\''+t+'\')">'+tnames[t]+'</button>';}).join('');
+  var badge = obj.mode==='ai' ? ' · AI 生成' : ' · 模板演示';
+  document.getElementById('out').innerHTML =
+    '<div class="out-top"><h4>生成结果 · 招商留资话术'+badge+'</h4><div class="tone">'+tbtns+'</div></div>'
+    + warn
+    + '<div class="ocards">'
+    + card('口播脚本（'+curData.plat+'）', markCta(obj.script), 'cpScript')
+    + card('朋友圈 / 私聊话术（含留资承接）', markCta(obj.moments), 'cpMom')
+    + card('拍摄提示', esc(obj.shoot), 'cpShoot')
+    + '</div>'
+    + '<div class="strategy" style="margin-top:13px"><b>策略说明：</b>'+esc(obj.strategy)+'</div>'
+    + (obj.compliance_note ? '<div class="strategy" style="margin-top:8px"><b>合规提示：</b>'+esc(obj.compliance_note)+'</div>' : '')
+    + '<div class="gen-status">生成方式：'+(obj.mode==='ai'?'豆包 AI 代理':'内置模板规则（降级）')+'　|　二期字段已随请求预留（品牌话术库 / 多门店下发 / 留资线索统计）</div>';
+}
+var curData=null;
+function templateResult(tone,d){
+  var o=build(tone,d);
+  return {script:o.script, moments:o.mom, shoot:o.shoot, strategy:o.strategy, mode:'template'};
+}
+async function generateFlow(){
+  var d={
+    brand:document.getElementById('f_brand').value.trim()||'你的品牌',
+    ind:document.getElementById('f_ind').value,
+    plat:document.getElementById('f_plat').value,
+    policy:document.getElementById('f_policy').value.trim()||'总部选址与带店支持',
+    point:document.getElementById('f_point').value.trim()||'社区小店、起步轻',
+    who:document.getElementById('f_who').value.trim()||'想开第一间店的新手',
+    hook:document.getElementById('f_hook').value,
+    hook_name:HOOKLABEL[document.getElementById('f_hook').value],
+    tone:curTone,
+    tone_name:({warm:'亲切',pro:'专业',push:'招商冲刺'})[curTone],
+    extra:'',
+    phase2: Object.assign({}, PHASE2, {
+      lead_stats:{hook:document.getElementById('f_hook').value, platform:document.getElementById('f_plat').value, generated_at:new Date().toISOString(), source_page:'script-generator'}
+    })
+  };
+  curData=d;
+  var out=document.getElementById('out');
+  out.innerHTML='<div class="empty"><div class="big">✦</div>正在生成招商留资话术…</div>';
+  if(API_BASE && AI_READY){
+    try{
+      var r=await fetch(API_BASE+'/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:abortTimeout(65000)});
+      if(r.ok){
+        var obj=await r.json();
+        if(obj && obj.script && obj.moments){ renderAi(obj,curTone); return; }
+      }
+    }catch(e){ /* 自动回落模板 */ }
+  }
+  renderAi(templateResult(curTone,d), curTone);
+}
+
+try{var saved=localStorage.getItem('ds_api_base');if(saved){document.getElementById('apiBase').value=saved;API_BASE=saved.replace(/\/$/,'');}}catch(e){}
+detectAi();
+</script>
+</body>
+</html>
